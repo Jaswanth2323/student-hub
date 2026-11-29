@@ -398,10 +398,36 @@ async function saveCloudDataNow(){
 window.studentHubSaveCloud=()=>{if(!currentUser)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudDataNow,500)};
 if(SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.length > 20&&window.supabase){
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- $('#authForm').onsubmit=async e=>{e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value,name=$('#authName').value.trim();if(authMode==='signup'&&!name){$('#authName').setCustomValidity('Please enter your full name.');$('#authName').reportValidity();return}$('#authName').setCustomValidity('');$('#authSubmit').disabled=true;$('#authSubmit').textContent='Please wait…';authMessage('');
-  try{if(authMode==='signup'){const name=$('#authName').value.trim();const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(data.session){authMessage('Account created. Signing you in…',false)}else{setAuthMode('login');showConfirmation(email)}}
-  else{const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error}}
-  catch(err){const msg=err.message||'Authentication failed';if(/email not confirmed|confirm your email|email confirmation/i.test(msg)){showConfirmation($('#authEmail').value.trim())}else{authMessage(msg)}}finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='signup'?'Create account':'Log in'}
+ // Give auth requests a visible timeout so the form never stays in a silent waiting state.
+ async function authRequest(request){
+  let timer;
+  try{return await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Sign-in is taking too long. Check your connection and try again.')),15000)})])}
+  finally{clearTimeout(timer)}
+ }
+ $('#authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value,name=$('#authName').value.trim();
+  if(authMode==='signup'&&!name){$('#authName').setCustomValidity('Please enter your full name.');$('#authName').reportValidity();return}
+  $('#authName').setCustomValidity('');
+  $('#authSubmit').disabled=true;$('#authSubmit').textContent=authMode==='signup'?'Creating account…':'Signing in…';authMessage('Connecting securely to your account…',false);
+  try{
+   if(authMode==='signup'){
+    const {data,error}=await authRequest(supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}}));
+    if(error)throw error;
+    if(data.session&&data.user){showSignedIn(data.user);authMessage('Account created. Opening your dashboard…',false);setTimeout(()=>loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.'))),0)}
+    else{setAuthMode('login');showConfirmation(email)}
+   }else{
+    const {data,error}=await authRequest(supabaseClient.auth.signInWithPassword({email,password}));
+    if(error)throw error;
+    if(data.user){showSignedIn(data.user);authMessage('Signed in. Opening your dashboard…',false);setTimeout(()=>loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.'))),0)}
+    else throw new Error('Sign-in returned no user. Please try again.')
+   }
+  }catch(err){
+   const msg=err.message||'Authentication failed';
+   if(/email not confirmed|confirm your email|email confirmation/i.test(msg)){showConfirmation($('#authEmail').value.trim())}
+   else if(/failed to fetch|network|timeout|too long/i.test(msg)){authMessage('Could not reach the sign-in service. Check your internet connection, then try again. Details: '+msg)}
+   else{authMessage(msg)}
+  }finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='signup'?'Create account':'Log in'}
  };
  $('#signOutBtn').onclick=async()=>{await saveCloudDataNow();const {error}=await supabaseClient.auth.signOut();if(error)toast(error.message)};
  // Keep the auth-state callback synchronous. Awaiting a Supabase query inside
@@ -409,7 +435,7 @@ if(SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.l
  supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
    showSignedIn(session.user); // Reveal the dashboard immediately.
-   if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){
+   if(event==='INITIAL_SESSION'){
     setTimeout(()=>{loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.')))},0);
    }
   }else showSignedOut();
