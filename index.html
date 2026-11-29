@@ -82,6 +82,10 @@ html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkM
  .auth-visual{padding:24px!important}
  .auth-visual-art{transform:scale(.82);transform-origin:center}
 }
+
+/* Visibility state must override the fixed auth-screen grid. */
+.auth-screen.hidden{display:none!important}
+.app.hidden{display:none!important}
 </style>
 </head>
 <body>
