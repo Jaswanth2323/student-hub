@@ -350,8 +350,16 @@ if(SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.l
   catch(err){const msg=err.message||'Authentication failed';if(/email not confirmed|confirm your email|email confirmation/i.test(msg)){showConfirmation($('#authEmail').value.trim())}else{authMessage(msg)}}finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='signup'?'Create account':'Log in'}
  };
  $('#signOutBtn').onclick=async()=>{await saveCloudDataNow();const {error}=await supabaseClient.auth.signOut();if(error)toast(error.message)};
- supabaseClient.auth.onAuthStateChange(async(event,session)=>{if(session?.user){showSignedIn(session.user);if(event==='SIGNED_IN'||event==='INITIAL_SESSION')await loadCloudData()}else showSignedOut()});
- supabaseClient.auth.getSession().then(async({data,error})=>{if(error){authMessage(error.message);return}if(data.session){showSignedIn(data.session.user);await loadCloudData()}else showSignedOut()});
+ // Keep the auth-state callback synchronous. Awaiting a Supabase query inside
+ // this callback can hold the auth lock and stall the app after login.
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+   showSignedIn(session.user); // Reveal the dashboard immediately.
+   if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){
+    setTimeout(()=>{loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.')))},0);
+   }
+  }else showSignedOut();
+ });
 }else{
  showSignedOut();
  $('#authSubmit').disabled=true;
