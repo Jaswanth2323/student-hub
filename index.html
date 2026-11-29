@@ -203,7 +203,24 @@ html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkM
 </div></main></div><nav class="mobile-dock" aria-label="Primary navigation"><button class="active" data-page="dashboard"><span>⌂</span><span>Home</span></button><button data-page="learn"><span>▤</span><span>Learn</span></button><button data-page="planner"><span>☷</span><span>Planner</span></button><button data-page="practice"><span>✎</span><span>Practice</span></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreSheet"><span>•••</span><span>More</span></button></nav><section class="more-sheet" id="mobileMoreSheet" aria-label="More Student Hub sections"><h3>More in Student Hub</h3><div class="more-grid"><button data-page="career"><span>↗</span>Career</button><button data-page="upsc"><span>🇮🇳</span>UPSC</button><button data-page="tools"><span>⌘</span>Tools</button><button data-page="opportunities"><span>✦</span>Scholarships</button><button data-page="profile"><span>◎</span>Profile</button><button id="moreMenuAll" type="button"><span>☰</span>All sections</button></div></section><div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Add your Supabase project URL and anon/public key here after creating the project.
+/* Visible diagnostics: prevent JavaScript failures from leaving a silent blank screen. */
+(function(){
+ function showStudentHubError(message){
+  let panel=document.getElementById('studentHubRuntimeError');
+  if(!panel){
+   panel=document.createElement('section');panel.id='studentHubRuntimeError';
+   panel.style.cssText='position:fixed;inset:16px;z-index:99999;overflow:auto;padding:24px;border:2px solid #b42318;border-radius:18px;background:#fff;color:#202124;font:14px/1.55 system-ui;box-shadow:0 20px 70px #0003';
+   document.body.appendChild(panel);
+  }
+  panel.innerHTML='<h2 style="margin:0 0 10px;color:#b42318">Student Hub encountered an error</h2><p>The page stopped while starting or signing in. This error is captured so it can be fixed instead of showing a blank screen.</p><pre id="studentHubErrorText" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:14px;border-radius:10px"></pre><button id="studentHubReload" style="padding:10px 16px;border:0;border-radius:10px;background:#176b5d;color:white;font-weight:700">Reload page</button>';
+  const out=document.getElementById('studentHubErrorText');if(out)out.textContent=String(message||'Unknown JavaScript error');
+  const btn=document.getElementById('studentHubReload');if(btn)btn.onclick=()=>location.reload();
+ }
+ window.addEventListener('error',function(e){showStudentHubError((e.message||'Script error')+'\n'+(e.filename||'')+':'+(e.lineno||''))});
+ window.addEventListener('unhandledrejection',function(e){const r=e.reason;showStudentHubError(r?.stack||r?.message||r)});
+ window.studentHubShowRuntimeError=showStudentHubError;
+})();
+ // Add your Supabase project URL and anon/public key here after creating the project.
 const SUPABASE_URL = "https://ttnsmesbgnhwhfztxoaa.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_NV5A94pZPLm8XdlbzsKkvQ_i6dfm9D7";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
