@@ -816,6 +816,57 @@ body{background-image:radial-gradient(ellipse at 8% 5%,#e6dcff 0,transparent 36%
  #studentApp:not(.hidden) .dash-intro h1{font-size:28px!important}
 }
 
+
+/* MOBILE HEADER/SCROLL REPAIR — final override */
+@media(max-width:760px){
+ html,body{margin:0!important;padding:0!important;min-height:100%!important;overflow-x:hidden!important}
+ body:before,body:after{pointer-events:none}
+ #studentApp:not(.hidden){display:block!important;position:relative!important;margin:0!important;padding:0!important;min-height:100dvh!important;transform:none!important}
+ #studentApp:not(.hidden)>.main{display:block!important;position:relative!important;margin:0!important;padding:0!important;min-height:100dvh!important;overflow:visible!important}
+ #studentApp:not(.hidden)>.main>.topbar{
+  position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+  display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;
+  grid-template-areas:"menu crumb avatar" "theme theme logout"!important;
+  align-items:center!important;gap:7px!important;
+  width:auto!important;height:auto!important;min-height:0!important;
+  margin:10px 12px 0!important;padding:10px!important;
+  border:1px solid #ffffffd9!important;border-radius:23px!important;
+  background:rgba(255,255,255,.58)!important;
+  box-shadow:0 12px 34px rgba(48,37,87,.10),inset 0 1px 0 #fff!important;
+  backdrop-filter:blur(30px) saturate(180%)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(180%)!important;
+ }
+ #studentApp:not(.hidden)>.main>.topbar .mobile-menu{grid-area:menu}
+ #studentApp:not(.hidden)>.main>.topbar .crumb{grid-area:crumb;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #studentApp:not(.hidden)>.main>.topbar .avatar{grid-area:avatar}
+ #studentApp:not(.hidden)>.main>.topbar .top-actions{display:contents!important}
+ #studentApp:not(.hidden)>.main>.topbar .theme-switch{grid-area:theme;justify-self:start;max-width:100%;display:flex!important}
+ #studentApp:not(.hidden)>.main>.topbar .search{display:none!important}
+ #studentApp:not(.hidden)>.main>.topbar .user-menu{display:contents!important}
+ #studentApp:not(.hidden)>.main>.topbar .user-email{display:none!important}
+ #studentApp:not(.hidden)>.main>.topbar .signout-btn{grid-area:logout;justify-self:end;min-height:36px!important}
+ #studentApp:not(.hidden)>.main>.content{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:20px 13px calc(112px + env(safe-area-inset-bottom))!important;
+  overflow:visible!important;transform:none!important;
+ }
+ #studentApp:not(.hidden)>.main>.content>.page{display:none!important}
+ #studentApp:not(.hidden)>.main>.content>.page.active{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:100%!important;min-height:0!important;height:auto!important;
+  visibility:visible!important;opacity:1!important;overflow:visible!important;
+ }
+ #studentApp:not(.hidden) .page-title{margin:8px 0 18px!important}
+ #studentApp:not(.hidden) .page-title h1{font-size:clamp(27px,7vw,36px)!important}
+ #studentApp:not(.hidden) .mobile-dock{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;z-index:100!important}
+}
+@media(max-width:390px){
+ #studentApp:not(.hidden)>.main>.topbar{margin:8px 9px 0!important;padding:8px!important;grid-template-columns:38px minmax(0,1fr) auto!important}
+ #studentApp:not(.hidden)>.main>.content{padding-left:10px!important;padding-right:10px!important}
+ #studentApp:not(.hidden)>.main>.topbar .theme-choice{font-size:8px!important;padding:5px 6px!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
