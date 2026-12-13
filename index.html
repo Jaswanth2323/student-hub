@@ -1290,7 +1290,27 @@ function resetAppViewport(){
  document.documentElement.scrollTop=0;
  document.body.scrollTop=0;
 }
-function showSignedIn(user){currentUser=user;authScreen.classList.add('hidden');studentApp.classList.remove('hidden');resetAppViewport();requestAnimationFrame(()=>{resetAppViewport();requestAnimationFrame(resetAppViewport)});setTimeout(resetAppViewport,80);$('#userEmail').textContent=user.email||'';$('#profileEmail').value=user.email||'';$('#avatar').textContent=((user.user_metadata?.display_name||profile?.name||user.email||'S').trim()[0]||'S').toUpperCase()}
+function showSignedIn(user){
+ currentUser=user;
+ // Mobile browsers can retain focus on the login submit/input after the auth
+ // overlay is hidden. That can auto-scroll the newly revealed app far below
+ // the viewport. Blur the auth control before revealing the workspace.
+ try{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur()}catch(e){}
+ authScreen.classList.add('hidden');
+ studentApp.classList.remove('hidden');
+ function placeWorkspaceAtTop(){
+  try{
+   window.scrollTo({top:0,left:0,behavior:'instant'});
+   document.documentElement.scrollTop=0;
+   document.body.scrollTop=0;
+   studentApp.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  }catch(e){window.scrollTo(0,0)}
+ }
+ placeWorkspaceAtTop();
+ requestAnimationFrame(()=>{placeWorkspaceAtTop();requestAnimationFrame(placeWorkspaceAtTop)});
+ setTimeout(placeWorkspaceAtTop,100);
+ setTimeout(placeWorkspaceAtTop,350);
+ $('#userEmail').textContent=user.email||'';$('#profileEmail').value=user.email||'';$('#avatar').textContent=((user.user_metadata?.display_name||profile?.name||user.email||'S').trim()[0]||'S').toUpperCase()}
 function showSignedOut(){currentUser=null;studentApp.classList.add('hidden');authScreen.classList.remove('hidden');$('#userEmail').textContent=''}
 async function loadCloudData(){
  if(!currentUser)return;
