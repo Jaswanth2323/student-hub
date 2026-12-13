@@ -1,0 +1,34 @@
+name: Student Hub UI smoke tests
+
+on:
+  push:
+    branches:
+      - "rebuild/**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  responsive-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/student-hub-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Verify desktop and mobile layouts
+        run: node tests/layout-smoke.cjs
+      - name: Upload layout screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-hub-layout-screenshots
+          path: artifacts/
+          if-no-files-found: ignore
