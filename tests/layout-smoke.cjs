@@ -28,12 +28,16 @@ const path = require('node:path');
       const content = document.querySelector('.content');
       const active = document.querySelector('.page.active');
       const dock = document.querySelector('.mobile-dock');
+      const profile = document.querySelector('#profilePopover');
+      const focusSettings = document.querySelector('.dash-focus-settings');
       const rect = element => {
         const r = element.getBoundingClientRect();
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width), height: Math.round(r.height) };
       };
       return {
-        authDisplay: getComputedStyle(auth).display, app: rect(app), topbar: rect(topbar), content: rect(content), active: rect(active),
+        authDisplay: getComputedStyle(auth).display, profileDisplay: getComputedStyle(profile).display,
+        profileAriaHidden: profile.getAttribute('aria-hidden'), focusSettingsBg: getComputedStyle(focusSettings).backgroundColor,
+        app: rect(app), topbar: rect(topbar), content: rect(content), active: rect(active),
         dock: dock ? rect(dock) : null,
         scrollY: window.scrollY,
         scrollWidth: document.documentElement.scrollWidth,
@@ -44,6 +48,8 @@ const path = require('node:path');
     });
 
     if (initial.authDisplay !== 'none') failures.push(viewport.name + ': hidden auth overlay still intercepts the app');
+    if (initial.profileDisplay !== 'none' || initial.profileAriaHidden !== 'true') failures.push(viewport.name + ': profile preview is visible before the avatar is clicked');
+    if (initial.focusSettingsBg === 'rgba(0, 0, 0, 0)' || initial.focusSettingsBg === 'transparent') failures.push(viewport.name + ': dashboard focus settings control is missing its visual styling');
     if (initial.scrollY > 5) failures.push(viewport.name + ': page starts scrolled (' + initial.scrollY + ')');
     if (initial.scrollWidth > initial.viewportWidth) failures.push(viewport.name + ': horizontal overflow (' + initial.scrollWidth + ' > ' + initial.viewportWidth + ')');
     if (initial.topbar.top > 8) failures.push(viewport.name + ': header is displaced down the page (' + initial.topbar.top + 'px)');
@@ -52,6 +58,12 @@ const path = require('node:path');
     if (viewport.mobile && (!initial.dock || initial.dock.bottom > viewport.height + 2)) failures.push(viewport.name + ': mobile navigation dock is missing or outside viewport');
 
     await page.screenshot({ path: path.join('artifacts', viewport.name + '.png'), fullPage: true });
+    await page.locator('#avatar').click();
+    const profileOpens = await page.locator('#profilePopover').evaluate(el => el.classList.contains('open') && getComputedStyle(el).display !== 'none' && el.getAttribute('aria-hidden') === 'false');
+    if (!profileOpens) failures.push(viewport.name + ': avatar does not open the profile preview');
+    await page.locator('#closeProfilePopover').click();
+    const profileCloses = await page.locator('#profilePopover').evaluate(el => !el.classList.contains('open') && getComputedStyle(el).display === 'none' && el.getAttribute('aria-hidden') === 'true');
+    if (!profileCloses) failures.push(viewport.name + ': profile preview does not close cleanly');
     if (viewport.mobile) {
       await page.locator('.mobile-dock [data-page="planner"]').click();
       await page.waitForTimeout(100);
