@@ -731,6 +731,91 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
  #studentApp:not(.hidden) .mobile-dock{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 }
 
+
+/* === FINAL MOBILE LIQUID-GLASS LAYOUT OVERRIDE ===
+   Replaces the flat peach treatment with translucent layered glass.
+   Also prevents the dashboard shell from collapsing behind the mobile dock.
+*/
+:root{
+ --bg:#f6f3fb;--ink:#201b2d;--muted:#777187;--line:#ffffffa8;
+ --green:#6952bd;--green-soft:#eee9ff;--shadow:0 18px 50px rgba(49,34,91,.10);
+ --plum:#37265f;--ease:cubic-bezier(.2,.7,.25,1);
+}
+html,body{min-height:100%;background:#f6f3fb!important;color:#201b2d}
+body{background-image:radial-gradient(ellipse at 8% 5%,#e6dcff 0,transparent 36%),radial-gradient(ellipse at 95% 20%,#f9e0e9 0,transparent 34%),linear-gradient(145deg,#f7f5fc,#f1eff9 60%,#f8f3f8)!important;background-attachment:fixed}
+#studentApp:not(.hidden){display:grid!important;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;width:100%;overflow:visible}
+#studentApp:not(.hidden)>.main{display:block!important;min-width:0;width:100%;min-height:100dvh;overflow:visible}
+#studentApp:not(.hidden)>.main>.content{display:block!important;width:100%;max-width:1560px;height:auto!important;min-height:calc(100dvh - 72px);margin:0 auto;overflow:visible!important;padding:30px clamp(16px,3vw,42px) 70px!important}
+#studentApp:not(.hidden)>.main>.content>.page{display:none!important}
+#studentApp:not(.hidden)>.main>.content>.page.active{display:block!important;min-height:1px;visibility:visible!important;opacity:1!important;transform:none!important;animation:none!important}
+#studentApp:not(.hidden) .dash-intro,
+#studentApp:not(.hidden) .dash-stat-row,
+#studentApp:not(.hidden) .dash-workspace{display:grid;visibility:visible!important;opacity:1!important}
+#studentApp:not(.hidden) .dash-intro{display:flex!important}
+#studentApp:not(.hidden) .dash-stat-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+#studentApp:not(.hidden) .dash-workspace{grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr)}
+/* Real liquid-glass surfaces */
+.sidebar{background:linear-gradient(160deg,rgba(35,26,62,.94),rgba(67,48,112,.91))!important;border-right:1px solid #ffffff26!important;backdrop-filter:blur(28px) saturate(160%)}
+.topbar{background:rgba(255,255,255,.58)!important;border-bottom:1px solid #ffffffb8!important;backdrop-filter:blur(28px) saturate(180%)!important}
+.dash-intro,.market-hero{background:linear-gradient(125deg,rgba(255,255,255,.78),rgba(239,233,255,.56) 52%,rgba(255,231,241,.55))!important;border:1px solid #ffffffd9!important;box-shadow:0 22px 55px rgba(65,48,112,.11),inset 0 1px 0 #fff!important;backdrop-filter:blur(28px) saturate(170%)!important}
+.dash-intro h1{color:#29243f!important}
+.dash-intro h1 em,.market-hero h2 em{background:linear-gradient(90deg,#7258c8,#b07bd5,#cb789e)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.dash-intro p{color:#777187!important}
+.dash-date{background:#ffffff85!important;border:1px solid #ffffffd9!important;backdrop-filter:blur(18px)}
+.dash-stat,.dash-panel,.card,.feature-card,.market-card,.market-product,.market-metric,.market-step{
+ background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.55))!important;
+ border:1px solid #ffffffd9!important;border-radius:23px!important;
+ box-shadow:0 14px 36px rgba(54,42,91,.075),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(22px) saturate(155%)!important;
+}
+.dash-stat:hover,.feature-card:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(54,42,91,.12),inset 0 1px 0 #fff!important}
+.dash-stat-value,.dash-panel h2,.page-title h1,.feature-card h3{color:#29243f!important}
+.dash-stat-foot,.dash-stat-label,.dash-panel p,.page-title p,.feature-card p{color:#777187!important}
+.stat-symbol,.feature-card .bigicon,.launch-icon{background:linear-gradient(145deg,#eee9ff,#fbeaf3)!important;color:#705ac1!important}
+.launch-tile{border:1px solid #ffffffd9!important;border-radius:19px!important;box-shadow:0 9px 24px rgba(54,42,91,.07),inset 0 1px 0 #fff!important;backdrop-filter:blur(18px)}
+.tile-lilac{background:linear-gradient(145deg,#f3edffcc,#e7e0ffad)!important}
+.tile-peach{background:linear-gradient(145deg,#fff0f3d9,#f9dfe8b8)!important}
+.tile-blue{background:linear-gradient(145deg,#edf3ffdb,#dfe9ffb8)!important}
+.tile-mint{background:linear-gradient(145deg,#eaf8f3d9,#d9f0e8b8)!important}
+.inspiration-panel{background:linear-gradient(145deg,#3d2b68,#6550a0 65%,#8669b4)!important;color:#fff!important}
+.btn{background:linear-gradient(115deg,#8069d1,#624bb2)!important;border:1px solid #ffffff80!important;box-shadow:0 9px 22px #6c55bd35!important}
+.btn.secondary{background:#eee9ff!important;color:#6650b3!important;border:1px solid #ffffff!important}
+.btn.ghost{background:#ffffff9c!important;color:#746d87!important;border:1px solid #ffffff!important}
+.field,.search,input.field,select.field,textarea.field{background:#ffffff9c!important;border:1px solid #ffffff!important;box-shadow:inset 0 1px 3px #55468a0b!important}
+.quiz-option,.resource,.mini-resource{background:#ffffff8c!important;border:1px solid #ffffff!important;backdrop-filter:blur(16px)}
+.mobile-dock,.more-sheet,.profile-popover{background:rgba(255,255,255,.68)!important;border:1px solid #ffffff!important;box-shadow:0 18px 48px rgba(46,34,84,.16),inset 0 1px 0 #fff!important;backdrop-filter:blur(32px) saturate(190%)!important;-webkit-backdrop-filter:blur(32px) saturate(190%)!important}
+.mobile-dock button.active{background:linear-gradient(145deg,#eee9ff,#e9e1fb)!important;color:#624bb2!important}
+.theme-switch{background:#ffffff82!important;border:1px solid #ffffff!important;backdrop-filter:blur(16px)}
+.theme-choice[aria-pressed=true]{background:#6b55b9!important;color:white!important}
+.auth-screen{background:radial-gradient(ellipse at 10% 10%,#b9a8ef88,transparent 38%),radial-gradient(ellipse at 90% 90%,#eab8d577,transparent 35%),linear-gradient(140deg,#f4f0ff,#f9f3fa)!important}
+.auth-card{background:#ffffffa8!important;border:1px solid #ffffff!important;backdrop-filter:blur(32px) saturate(180%)!important;box-shadow:0 28px 90px #3b2c671f!important}
+.auth-visual{background:linear-gradient(145deg,#3b2a66,#6d55b2 62%,#a274b9)!important}
+@media(max-width:760px){
+ #studentApp:not(.hidden){display:block!important;min-height:100dvh;width:100%}
+ #studentApp:not(.hidden)>.main{display:block!important;width:100%;min-height:100dvh;padding:0}
+ #studentApp:not(.hidden)>.main>.topbar{position:sticky!important;top:0!important;display:flex!important;min-height:60px;height:auto;padding:7px 10px!important;flex-wrap:nowrap;gap:7px;z-index:30}
+ #studentApp:not(.hidden)>.main>.content{display:block!important;min-height:calc(100dvh - 60px);height:auto!important;padding:15px 12px calc(112px + env(safe-area-inset-bottom))!important;margin:0!important;overflow:visible!important}
+ #studentApp:not(.hidden)>.main>.content>.page.active{display:block!important;min-height:1px!important;visibility:visible!important;opacity:1!important}
+ #studentApp:not(.hidden) .dash-intro{display:flex!important;flex-direction:column;gap:14px;padding:22px 18px!important;margin:0 0 13px!important;border-radius:25px!important}
+ #studentApp:not(.hidden) .dash-intro h1{font-size:clamp(29px,8vw,38px)!important;line-height:1.08}
+ #studentApp:not(.hidden) .dash-stat-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0 0 13px!important}
+ #studentApp:not(.hidden) .dash-workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #studentApp:not(.hidden) .dash-panel{display:block!important;padding:16px!important;margin-bottom:0!important}
+ #studentApp:not(.hidden) .launch-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #studentApp:not(.hidden) .dash-orbit{display:none!important}
+ #studentApp:not(.hidden) .mobile-dock{display:grid!important;position:fixed!important;left:10px!important;right:10px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;z-index:80!important}
+ #studentApp:not(.hidden) .top-actions{margin-left:auto;gap:4px}
+ #studentApp:not(.hidden) .theme-choice{padding:5px 5px;font-size:8px}
+ #studentApp:not(.hidden) .user-email,#studentApp:not(.hidden) .search{display:none!important}
+ #studentApp:not(.hidden) .signout-btn{font-size:9px;padding:6px 7px;min-height:33px}
+ .dash-stat,.dash-panel,.card,.feature-card{border-radius:19px!important}
+}
+@media(max-width:390px){
+ #studentApp:not(.hidden)>.main>.content{padding-left:10px!important;padding-right:10px!important}
+ #studentApp:not(.hidden) .theme-choice{padding:4px 3px;font-size:7px}
+ #studentApp:not(.hidden) .dash-intro h1{font-size:28px!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
