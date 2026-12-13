@@ -381,6 +381,159 @@ html[data-theme="night"] .profile-popover *{color:#edf0f8}
 @media(max-width:900px){.market-hero{padding:26px}.market-hero-art{transform:scale(.86);transform-origin:right center;margin-left:-20px}.market-grid-three{grid-template-columns:repeat(2,minmax(0,1fr))}.market-risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.market-hero{display:block;min-height:0;padding:23px 20px;border-radius:23px}.market-hero h2{font-size:30px}.market-hero p{font-size:11px}.market-hero-art{width:100%;max-width:210px;height:125px;margin:20px auto 0;transform:none}.market-section-head{margin:23px 0 12px}.market-section-head h2{font-size:18px}.market-grid-three,.market-grid-two,.market-steps,.market-resource-list{grid-template-columns:1fr}.market-card{padding:17px}.market-product{min-height:0;padding:17px}.market-risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-risk-grid article{padding:13px}.market-resource-list a{padding:12px}.market-disclaimer{font-size:9px}}
 
+
+/* LIQUID GLASS DESIGN SYSTEM — full application-wide visual pass */
+:root{
+ --bg:#f2f2fb;--ink:#211f35;--muted:#77758d;--line:#ffffffa8;
+ --glass:rgba(255,255,255,.66);--glass-strong:rgba(255,255,255,.82);
+ --violet:#7461e8;--blue:#5a9fe8;--cyan:#5bc8d3;--pink:#ec8eb9;
+ --mint:#64cdb0;--amber:#efb46b;--shadow-lg:0 22px 65px rgba(59,48,112,.12);
+ --shadow-sm:0 8px 28px rgba(55,48,103,.07);
+ --ease:cubic-bezier(.2,.75,.25,1);
+}
+html{background:#f2f2fb;scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);background:
+ radial-gradient(ellipse at 8% 4%,rgba(170,153,255,.19),transparent 34%),
+ radial-gradient(ellipse at 91% 14%,rgba(103,211,218,.16),transparent 31%),
+ radial-gradient(ellipse at 76% 92%,rgba(246,171,203,.13),transparent 34%),
+ linear-gradient(145deg,#f7f6ff 0%,#f2f5ff 48%,#fdf4fa 100%);
+ background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.48}
+body:before{width:340px;height:340px;top:22%;left:-210px;background:radial-gradient(circle,#b5a8ff66,transparent 70%)}
+body:after{width:420px;height:420px;right:-250px;bottom:4%;background:radial-gradient(circle,#91e4dc55,transparent 70%)}
+button,a,.card,.feature-card,.quick,.resource,.market-card,.market-product,.market-step,.market-metric{transition:background .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease),transform .28s var(--ease),color .22s var(--ease)}
+button:active,.quick:active,.feature-card:active{transform:scale(.985)}
+.app{grid-template-columns:258px minmax(0,1fr);background:transparent}
+.sidebar{
+ position:sticky;isolation:isolate;margin:14px 0 14px 14px;height:calc(100vh - 28px);
+ padding:25px 15px 18px;border:1px solid #ffffffb8;border-radius:30px;
+ background:linear-gradient(155deg,rgba(42,37,79,.91),rgba(65,57,117,.84) 56%,rgba(48,83,111,.82));
+ box-shadow:0 20px 55px rgba(45,39,91,.19),inset 0 1px 0 #ffffff38;
+ backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%);
+}
+.sidebar:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 12% 0%,#b5a3ff35,transparent 37%),radial-gradient(circle at 100% 70%,#70d8d133,transparent 38%)}
+.brand{padding:0 10px 30px;color:#fff;font-size:19px;letter-spacing:-.65px}
+.brand-mark{width:39px;height:39px;border:1px solid #ffffff72;border-radius:14px;background:linear-gradient(145deg,#c1b3ff,#7967e8 55%,#55bfd0);box-shadow:0 7px 22px #9a8cff55,inset 0 1px 0 #ffffffa8}
+.nav-label{padding:16px 12px 9px;color:#c3bddf;font-size:9px;letter-spacing:1.8px}
+.nav{gap:6px}
+.nav button{position:relative;min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:15px;background:transparent;color:#dedaf1;font-size:12px;font-weight:680;letter-spacing:.05px}
+.nav button .ico{width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:#ffffff12;color:#d8d0ff;font-size:15px}
+.nav button:hover{transform:translateX(3px);background:#ffffff13;color:#fff}
+.nav button.active{border-color:#ffffff30;background:linear-gradient(105deg,#ffffff30,#ffffff12);color:#fff;box-shadow:inset 0 1px 0 #ffffff35,0 8px 18px #17132f1c}
+.nav button.active:after{content:"";position:absolute;right:11px;width:6px;height:6px;border-radius:50%;background:#8ce9d3;box-shadow:0 0 0 4px #8ce9d322}
+.nav button.active .ico{background:linear-gradient(145deg,#b6a9ff,#7967e9);color:white}
+.sidebar-bottom{border-color:#ffffff2b;color:#c5c0db}
+.main{min-width:0}
+.topbar{
+ top:10px;height:64px;margin:10px 18px 0;padding:0 19px;border:1px solid #ffffffc9;border-radius:21px;
+ background:rgba(255,255,255,.62);box-shadow:0 8px 30px rgba(57,49,103,.06),inset 0 1px 0 #fff;
+ backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);
+}
+.crumb{color:#302b4b;font-size:14px;font-weight:820}
+.search{border:1px solid #ffffffd9;border-radius:14px;background:#ffffff8c;box-shadow:inset 0 1px 3px #554b8810;color:#403b5b}
+.search:focus{border-color:#9e91f3;background:#fff;box-shadow:0 0 0 4px #9889ed1c}
+.user-email{color:#85819b}
+.avatar{border:1px solid #ffffffd9;background:linear-gradient(145deg,#eeeaff,#dcd5ff);color:#6754d4;box-shadow:0 5px 14px #7968db20}
+.signout-btn{border:1px solid #ffffffd9;border-radius:13px;background:#ffffffa8;color:#6556bf;box-shadow:0 4px 14px #4b3c8b0b}
+.signout-btn:hover{background:#fff;border-color:#c9c0ff;box-shadow:0 7px 18px #7968db20}
+.content{max-width:1600px;padding-top:27px}
+.page.active{animation:liquidPageIn .48s var(--ease) both}
+@keyframes liquidPageIn{0%{opacity:0;transform:translateY(13px) scale(.994);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.page-title{margin-bottom:22px}
+.page-title h1{color:#28243f;letter-spacing:-1.2px}
+.page-title p{color:#88849d}
+.eyebrow{color:#8170dd;letter-spacing:1.7px}
+.card,.feature-card,.dash-panel,.dash-stat,.market-card,.market-product,.market-metric,.market-step{
+ border:1px solid #ffffffd9!important;border-radius:23px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.61))!important;
+ box-shadow:0 12px 35px rgba(57,49,103,.065),inset 0 1px 0 #ffffff!important;
+ backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+.card:hover,.feature-card:hover,.market-card:hover,.market-product:hover,.market-step:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(57,49,103,.11),inset 0 1px 0 #fff!important}
+.btn{border:1px solid #ffffff70!important;border-radius:14px!important;background:linear-gradient(120deg,#8674f0,#6858d8 62%,#5e8fe5)!important;color:#fff!important;box-shadow:0 8px 20px #7968df30!important}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #7968df45!important}
+.btn.secondary{border:1px solid #ffffff!important;background:linear-gradient(120deg,#f1eeff,#e9f2ff)!important;color:#6656ca!important;box-shadow:0 5px 15px #6e5cde10!important}
+.btn.ghost{border:1px solid #ffffff!important;background:#ffffffa6!important;color:#756c9a!important}
+.field,.search,input.field,select.field,textarea.field{border:1px solid #ffffff!important;border-radius:14px!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 4px #51458b0c!important}
+.field:focus{outline:none;border-color:#a99bf4!important;box-shadow:0 0 0 4px #9889ed20!important}
+.tag{background:#efecff;color:#6f5bd2}
+.priority-high{background:#ffe9e8!important;color:#d15c57!important}
+.priority-normal{background:#eeeaff!important;color:#725fd5!important}
+.priority-low{background:#e8f4ff!important;color:#4d8dc8!important}
+.progress{background:#e9e6f6}
+.progress span{background:linear-gradient(90deg,#9c8bf4,#6b5bdd,#65c7d4)}
+/* Dashboard cards and hero */
+.dash-intro{border:1px solid #ffffffd9!important;border-radius:30px!important;background:linear-gradient(115deg,rgba(231,225,255,.9),rgba(245,239,255,.72) 52%,rgba(222,246,249,.72))!important;box-shadow:0 18px 50px #7162b51a,inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(150%)}
+.dash-intro h1{color:#29243f!important}.dash-intro h1 em{background:linear-gradient(90deg,#705bd9,#a16bdc,#4f9fc8);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.dash-intro p{color:#77738e!important}.dash-intro .eyebrow{color:#7969d3!important}
+.dash-date{border:1px solid #ffffffd9!important;background:#ffffff8c!important;color:#756b9a!important}
+.orbit-core{background:linear-gradient(145deg,#ffffffed,#e5e0ffdd)!important;box-shadow:0 20px 45px #7464d82a,inset 0 1px 0 #fff!important}
+.dash-stat{transition:transform .3s var(--ease),box-shadow .3s var(--ease)!important}
+.dash-stat:hover{transform:translateY(-5px);box-shadow:0 20px 38px #50458a17,inset 0 1px 0 #fff!important}
+.symbol-purple{background:linear-gradient(145deg,#f0eaff,#ded7ff)!important;color:#705bd9!important}
+.symbol-orange{background:linear-gradient(145deg,#fff4e8,#ffe1ca)!important;color:#d78d52!important}
+.symbol-blue{background:linear-gradient(145deg,#edf6ff,#dcecff)!important;color:#548fd2!important}
+.symbol-green{background:linear-gradient(145deg,#e8faf3,#d1f1e5)!important;color:#45a88a!important}
+.launch-tile{border:1px solid #ffffffd9!important;box-shadow:0 8px 22px #524b8010,inset 0 1px 0 #fff!important;backdrop-filter:blur(15px)}
+.tile-lilac{background:linear-gradient(140deg,#f1edffdd,#e6e0ffb8)!important}
+.tile-peach{background:linear-gradient(140deg,#fff1e8dd,#ffe2d2b8)!important}
+.tile-blue{background:linear-gradient(140deg,#edf6ffdd,#dcecffb8)!important}
+.tile-mint{background:linear-gradient(140deg,#eaf9f1dd,#d6f2e5b8)!important}
+.launch-tile:hover{transform:translateY(-5px)!important;box-shadow:0 17px 32px #51458a19!important}
+.inspiration-panel{background:linear-gradient(145deg,#403766,#6253a1 58%,#427e92)!important;border:1px solid #ffffff55!important;box-shadow:0 16px 36px #44377a25!important}
+.consistency-panel{background:linear-gradient(145deg,#ffffffdc,#f2efffbb)!important}
+.mini-resource{border-color:#ece9f5!important}
+/* Learning, career, planner, tools, quiz, opportunities and profile collections */
+.feature-card{position:relative;overflow:hidden}
+.feature-card:before{content:"";position:absolute;top:0;left:18px;right:18px;height:3px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#9a88f0,#6fc8d3,#f0a8c8);opacity:.7}
+.feature-card .bigicon{border:1px solid #fff;background:linear-gradient(145deg,#eeeaff,#e5f4ff)!important;color:#735fd7!important;box-shadow:0 5px 14px #7869d51a}
+.resource,.mini-resource{border-color:#ffffff!important;background:#ffffff9c!important;backdrop-filter:blur(14px)}
+.task{border-color:#eeebf5!important}
+.task input{accent-color:#7867df}
+.quiz-option{background:#ffffffa8!important;border:1px solid #ffffff!important;border-radius:15px!important}
+.quiz-option:hover,.quiz-option.selected{border-color:#9d90ed!important;background:#f1eeff!important;box-shadow:0 5px 16px #7868db14!important}
+.market-hero{border:1px solid #ffffff!important;background:linear-gradient(115deg,#e8e1ffdd,#f6edffcc 52%,#def4f4cc)!important;box-shadow:0 18px 44px #7162b51a,inset 0 1px 0 #fff!important;backdrop-filter:blur(22px)}
+.market-hero h2 em{background:linear-gradient(90deg,#725bd8,#a16bdc,#4b9ec3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.market-hero-art{border:1px solid #ffffff!important;background:#ffffff8c!important;backdrop-filter:blur(18px);box-shadow:0 16px 35px #6e5cde12,inset 0 1px 0 #fff}
+.market-product-warning{background:linear-gradient(145deg,#fff9f2,#fff1ed)!important}
+.market-callout{border:1px solid #ffe3ca!important;background:linear-gradient(120deg,#fff7ec,#fff0ed)!important}
+/* Auth screen: polished glass panel */
+.auth-screen{background:radial-gradient(ellipse at 10% 10%,#b5a7ff55,transparent 35%),radial-gradient(ellipse at 90% 90%,#8be0d855,transparent 35%),linear-gradient(140deg,#f4f1ff,#f0f6ff 55%,#fff2f7)!important}
+.auth-card{border:1px solid #ffffff!important;border-radius:30px!important;background:#ffffffa8!important;box-shadow:0 30px 90px #443b771f,inset 0 1px 0 #fff!important;backdrop-filter:blur(28px) saturate(155%)}
+.auth-visual{background:linear-gradient(145deg,#40356e,#6b59b0 60%,#398b9c)!important}
+.auth-form-panel{background:transparent}
+.auth-card .field{background:#ffffffb8!important}
+/* Mobile navigation: floating glass dock and sheet */
+.mobile-dock{border:1px solid #ffffff!important;border-radius:25px!important;background:rgba(255,255,255,.72)!important;box-shadow:0 14px 40px #3d346b22,inset 0 1px 0 #fff!important;backdrop-filter:blur(30px) saturate(180%)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important}
+.mobile-dock button{border-radius:17px!important;color:#88839f!important;transition:all .28s var(--ease)!important}
+.mobile-dock button.active{background:linear-gradient(145deg,#eeeaff,#e2ddff)!important;color:#6e5bd5!important;box-shadow:inset 0 1px 0 #fff,0 5px 13px #7060d51a!important}
+.mobile-dock button:active{transform:scale(.94)}
+.more-sheet{border:1px solid #ffffff!important;border-radius:26px!important;background:rgba(255,255,255,.84)!important;box-shadow:0 20px 55px #33274d24,inset 0 1px 0 #fff!important;backdrop-filter:blur(30px) saturate(180%)!important}
+.more-grid button{border:1px solid #ffffff!important;background:linear-gradient(145deg,#f5f2ff,#f0f8ff)!important;box-shadow:0 5px 16px #51458a0c!important}
+.profile-popover{border:1px solid #ffffff!important;background:#ffffffdf!important;box-shadow:0 24px 70px #33274d28!important;backdrop-filter:blur(28px)!important}
+.toast{border:1px solid #ffffff30!important;border-radius:16px!important;background:linear-gradient(120deg,#4b3c83,#365f79)!important;box-shadow:0 12px 30px #29204430!important;backdrop-filter:blur(18px)}
+/* Consistent hover, keyboard and motion behavior */
+.nav button:focus-visible,.mobile-dock button:focus-visible,.more-grid button:focus-visible{outline:3px solid #a99af5;outline-offset:3px}
+a:hover{color:#6e5bd6}
+@media(max-width:900px){
+ .sidebar{top:10px;left:10px;bottom:10px;width:min(84vw,310px);height:calc(100dvh - 20px);margin:0;border-radius:27px;box-shadow:0 25px 70px #211b4b44}
+ .topbar{top:7px;margin:7px 10px 0;height:60px;border-radius:18px}
+ .content{padding-top:20px}
+}
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ .topbar{background:rgba(255,255,255,.76)}
+ .content{padding-top:15px}
+ .dash-intro,.market-hero{box-shadow:0 12px 32px #7162b516,inset 0 1px 0 #fff!important}
+ .dash-stat,.dash-panel,.card,.feature-card{border-radius:20px!important}
+ .mobile-dock{bottom:calc(8px + env(safe-area-inset-bottom));}
+ .more-sheet{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .auth-card{border-radius:25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
