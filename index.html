@@ -128,7 +128,7 @@ html[data-theme="night"] .mobile-dock,html[data-theme="night"] .more-sheet{backg
   <p class="confirm-note">Can’t find it? Check your spam or promotions folder. The link may expire.</p>
  </div>
 </div>
-</div>
+
 <div class="app hidden" id="studentApp">
 <aside class="sidebar" id="sidebar">
   <div class="brand"><span class="brand-mark">S</span> Student Hub</div>
@@ -533,25 +533,19 @@ function resetAppViewport(){
 }
 function showSignedIn(user){
  currentUser=user;
- // Mobile browsers can retain focus on the login submit/input after the auth
- // overlay is hidden. That can auto-scroll the newly revealed app far below
- // the viewport. Blur the auth control before revealing the workspace.
+ // Reveal the app without asking the browser to scroll an off-screen element into view.
+ // The authenticated shell is now in normal document flow; reset the document once.
  try{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur()}catch(e){}
  authScreen.classList.add('hidden');
  studentApp.classList.remove('hidden');
- function placeWorkspaceAtTop(){
-  try{
-   window.scrollTo({top:0,left:0,behavior:'instant'});
-   document.documentElement.scrollTop=0;
-   document.body.scrollTop=0;
-   studentApp.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
-  }catch(e){window.scrollTo(0,0)}
- }
- placeWorkspaceAtTop();
- requestAnimationFrame(()=>{placeWorkspaceAtTop();requestAnimationFrame(placeWorkspaceAtTop)});
- setTimeout(placeWorkspaceAtTop,100);
- setTimeout(placeWorkspaceAtTop,350);
- $('#userEmail').textContent=user.email||'';$('#profileEmail').value=user.email||'';$('#avatar').textContent=((user.user_metadata?.display_name||profile?.name||user.email||'S').trim()[0]||'S').toUpperCase()}
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0});
+ $('#userEmail').textContent=user.email||'';
+ $('#profileEmail').value=user.email||'';
+ $('#avatar').textContent=((user.user_metadata?.display_name||profile?.name||user.email||'S').trim()[0]||'S').toUpperCase()
+}
 function showSignedOut(){currentUser=null;studentApp.classList.add('hidden');authScreen.classList.remove('hidden');$('#userEmail').textContent=''}
 async function loadCloudData(){
  if(!currentUser)return;
