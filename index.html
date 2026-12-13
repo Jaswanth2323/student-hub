@@ -109,6 +109,28 @@ html[data-theme="night"] .dash-stat-label,html[data-theme="night"] .dash-stat-fo
 html[data-theme="night"] .field,html[data-theme="night"] .search{background:#26243a!important;color:#f1effa!important;border-color:#ffffff24!important}
 html[data-theme="night"] .mobile-dock,html[data-theme="night"] .more-sheet{background:rgba(34,32,53,.88)!important;border-color:#ffffff26!important}
 
+
+/* Profile preview must be a true modal layer, hidden until the avatar opens it. */
+.profile-popover-backdrop{position:fixed!important;inset:0!important;z-index:120!important;display:none!important;place-items:center!important;padding:20px!important;background:rgba(25,20,45,.38)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.profile-popover-backdrop.open{display:grid!important;opacity:1;pointer-events:auto}
+.profile-popover{position:relative!important;width:min(100%,430px)!important;max-height:min(80dvh,560px)!important;overflow:auto!important;padding:26px!important;border:1px solid rgba(255,255,255,.82)!important;border-radius:26px!important;background:rgba(255,255,255,.88)!important;color:var(--ink)!important;box-shadow:0 24px 80px rgba(31,22,65,.24)!important}
+.profile-popover-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #e8e3f2;border-radius:50%;background:#fff;color:#625a7b;font-size:21px;line-height:1}
+.profile-popover-top{display:flex;align-items:center;gap:14px;padding-right:28px;margin-bottom:22px}
+.profile-popover-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#b8a7ff,#705bd6);color:#fff;font-size:22px;font-weight:850}
+.profile-popover-top h2{margin:4px 0;font-size:20px;letter-spacing:-.5px}
+.profile-popover-top p{margin:0;color:var(--muted);font-size:12px}
+.profile-popover-details{display:grid;gap:10px}
+.profile-popover-details>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eae6f2;font-size:12px}
+.profile-popover-details span{color:var(--muted)}
+.profile-popover-details strong{text-align:right;overflow-wrap:anywhere}
+.profile-popover-note{display:flex;gap:10px;margin:18px 0;padding:13px;border-radius:15px;background:#f1edff;color:#5f548b;font-size:12px}
+.profile-popover-note p{margin:0}
+.profile-popover-edit{width:100%}
+body.profile-popover-open{overflow:hidden}
+.dash-focus-settings{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 12px;border:1px solid rgba(119,99,205,.2);border-radius:12px;background:rgba(239,235,255,.72);color:#6652bd;font-size:11px;font-weight:750;cursor:pointer}
+.dash-focus-settings:focus-visible,.profile-popover-close:focus-visible{outline:3px solid #8d7be966;outline-offset:3px}
+@media(max-width:760px){.profile-popover-backdrop{padding:14px!important}.profile-popover{padding:22px 18px!important;border-radius:23px!important}.profile-popover-top h2{font-size:18px}}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
