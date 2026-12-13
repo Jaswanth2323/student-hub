@@ -23,6 +23,7 @@ const path = require('node:path');
 
     const initial = await page.evaluate(() => {
       const app = document.querySelector('#studentApp');
+      const auth = document.querySelector('#authScreen');
       const topbar = document.querySelector('.topbar');
       const content = document.querySelector('.content');
       const active = document.querySelector('.page.active');
@@ -32,7 +33,7 @@ const path = require('node:path');
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width), height: Math.round(r.height) };
       };
       return {
-        app: rect(app), topbar: rect(topbar), content: rect(content), active: rect(active),
+        authDisplay: getComputedStyle(auth).display, app: rect(app), topbar: rect(topbar), content: rect(content), active: rect(active),
         dock: dock ? rect(dock) : null,
         scrollY: window.scrollY,
         scrollWidth: document.documentElement.scrollWidth,
@@ -42,6 +43,7 @@ const path = require('node:path');
       };
     });
 
+    if (initial.authDisplay !== 'none') failures.push(viewport.name + ': hidden auth overlay still intercepts the app');
     if (initial.scrollY > 5) failures.push(viewport.name + ': page starts scrolled (' + initial.scrollY + ')');
     if (initial.scrollWidth > initial.viewportWidth) failures.push(viewport.name + ': horizontal overflow (' + initial.scrollWidth + ' > ' + initial.viewportWidth + ')');
     if (initial.topbar.top > 8) failures.push(viewport.name + ': header is displaced down the page (' + initial.topbar.top + 'px)');
