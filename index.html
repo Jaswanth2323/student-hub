@@ -703,6 +703,34 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* === HOTFIX: restore authenticated app content visibility ===
+   Keep the signed-out auth screen behavior; explicitly reveal the app
+   shell and active page only after the app's hidden class is removed.
+*/
+#studentApp:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important}
+#studentApp:not(.hidden)>.sidebar,
+#studentApp:not(.hidden)>.main,
+#studentApp:not(.hidden)>.main>.topbar,
+#studentApp:not(.hidden)>.main>.content,
+#studentApp:not(.hidden)>.main>.content>.page.active{
+ visibility:visible!important;opacity:1!important;
+}
+#studentApp:not(.hidden)>.main{display:block!important;min-height:100vh!important}
+#studentApp:not(.hidden)>.main>.topbar{display:flex!important;position:sticky!important;top:0!important;z-index:20!important}
+#studentApp:not(.hidden)>.main>.content{display:block!important;min-height:calc(100vh - 74px)!important;height:auto!important;overflow:visible!important}
+#studentApp:not(.hidden)>.main>.content>.page{display:none!important;visibility:hidden!important}
+#studentApp:not(.hidden)>.main>.content>.page.active{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;animation:none!important}
+#studentApp:not(.hidden) .dash-intro,
+#studentApp:not(.hidden) .dash-stat-row,
+#studentApp:not(.hidden) .dash-workspace,
+#studentApp:not(.hidden) .dash-panel{visibility:visible!important;opacity:1!important}
+@media(max-width:760px){
+ #studentApp:not(.hidden)>.main>.topbar{min-height:60px;height:auto;flex-wrap:wrap}
+ #studentApp:not(.hidden)>.main>.content{padding:18px 13px calc(115px + env(safe-area-inset-bottom))!important}
+ #studentApp:not(.hidden) .mobile-dock{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
