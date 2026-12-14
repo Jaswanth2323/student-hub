@@ -685,6 +685,24 @@ html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .th
  html body #studentApp .topbar .top-actions .theme-switch .theme-choice{font-size:9px!important}
 }
 
+
+/* One compact appearance toggle button; theme changes on each click. */
+html body #studentApp .topbar .top-actions .theme-switch.theme-toggle{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:auto!important;min-width:118px!important;height:42px!important;min-height:42px!important;
+ margin:0!important;padding:0 16px!important;border:1px solid #dedee8!important;border-radius:999px!important;
+ background:#f4f3f8!important;color:#5145df!important;box-shadow:0 2px 7px #17152a0d!important;
+ font-size:13px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important;cursor:pointer!important
+}
+html body #studentApp .topbar .top-actions .theme-switch.theme-toggle:hover{background:#eceaff!important;border-color:#c9c3ff!important}
+html[data-theme="day"] body #studentApp .topbar .top-actions .theme-switch.theme-toggle{background:#fff8e8!important;color:#8a5b12!important;border-color:#f0dfb6!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch.theme-toggle{background:#202c42!important;color:#e4eaff!important;border-color:#52627c!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch.theme-toggle:hover{background:#2a3a55!important}
+@media(max-width:760px){
+ html body #studentApp .topbar .top-actions .theme-switch.theme-toggle{min-width:100px!important;height:36px!important;min-height:36px!important;padding:0 11px!important;font-size:11px!important;gap:6px!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
@@ -738,7 +756,7 @@ html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .th
 <main class="main">
 <header class="topbar">
   <button class="mobile-menu" id="menuBtn">☰</button><div class="crumb" id="crumb">Overview</div>
-  <div class="top-actions"><div class="theme-switch" role="group" aria-label="Choose appearance"><button type="button" class="theme-choice" data-theme-choice="default" aria-pressed="true" title="Restore default theme">Default</button><button type="button" class="theme-choice" data-theme-choice="day" aria-pressed="false" title="Use day theme">☀ Day</button><button type="button" class="theme-choice" data-theme-choice="night" aria-pressed="false" title="Use night theme">☾ Night</button></div><input class="search" id="globalSearch" placeholder="Search resources..." aria-label="Search resources"><div class="user-menu"><span class="user-email" id="userEmail"></span><button class="signout-btn" id="signOutBtn">Log out</button><button type="button" class="avatar" id="avatar" aria-label="Open and edit my profile" title="My profile">S</button></div></div>
+  <div class="top-actions"><button type="button" class="theme-switch theme-toggle" id="themeToggle" aria-label="Appearance: Default. Click to switch to Day" title="Switch appearance" data-theme-toggle>◐ <span id="themeToggleLabel">Default</span></button><input class="search" id="globalSearch" placeholder="Search resources..." aria-label="Search resources"><div class="user-menu"><span class="user-email" id="userEmail"></span><button class="signout-btn" id="signOutBtn">Log out</button><button type="button" class="avatar" id="avatar" aria-label="Open and edit my profile" title="My profile">S</button></div></div>
 </header>
 <div class="content">
 <section class="page active" id="page-dashboard">
@@ -1196,6 +1214,31 @@ if(SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.l
 }
 
 
-/* Persistent three-mode appearance control */
-(function setupThemePicker(){const root=document.documentElement,buttons=[...document.querySelectorAll('[data-theme-choice]')];function setTheme(theme){if(!['default','day','night'].includes(theme))theme='default';root.setAttribute('data-theme',theme);try{localStorage.setItem('studentHubTheme',theme)}catch(e){}buttons.forEach(button=>{const active=button.dataset.themeChoice===theme;button.setAttribute('aria-pressed',String(active))});const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='night'?'#10141d':theme==='day'?'#fffaf0':'#101827'}buttons.forEach(button=>button.addEventListener('click',()=>setTheme(button.dataset.themeChoice)));setTheme(root.getAttribute('data-theme')||'default')})();
+/* Single-button appearance control: each click cycles Default -> Day -> Night. */
+(function setupThemeToggle(){
+ const root=document.documentElement,button=document.querySelector('[data-theme-toggle]'),label=document.getElementById('themeToggleLabel');
+ const modes=['default','day','night'];
+ const names={default:'Default',day:'Day',night:'Night'};
+ const icons={default:'◐',day:'☀',night:'☾'};
+ function setTheme(theme){
+  if(!modes.includes(theme))theme='default';
+  root.setAttribute('data-theme',theme);
+  try{localStorage.setItem('studentHubTheme',theme)}catch(e){}
+  if(button){
+   const next=modes[(modes.indexOf(theme)+1)%modes.length];
+   if(label)label.textContent=names[theme];
+   button.firstChild.textContent=icons[theme]+' ';
+   button.setAttribute('aria-label','Appearance: '+names[theme]+'. Click to switch to '+names[next]);
+   button.title='Current appearance: '+names[theme]+'. Click for '+names[next];
+   button.dataset.currentTheme=theme;
+  }
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=theme==='night'?'#10141d':theme==='day'?'#fffaf0':'#101827';
+ }
+ button?.addEventListener('click',()=>{
+  const current=root.getAttribute('data-theme')||'default';
+  setTheme(modes[(modes.indexOf(current)+1)%modes.length]);
+ });
+ setTheme(root.getAttribute('data-theme')||'default');
+})();
 </script></body></html>
