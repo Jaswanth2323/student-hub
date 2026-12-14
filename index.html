@@ -131,6 +131,123 @@ body.profile-popover-open{overflow:hidden}
 .dash-focus-settings:focus-visible,.profile-popover-close:focus-visible{outline:3px solid #8d7be966;outline-offset:3px}
 @media(max-width:760px){.profile-popover-backdrop{padding:14px!important}.profile-popover{padding:22px 18px!important;border-radius:23px!important}.profile-popover-top h2{font-size:18px}}
 
+
+/* === Student Hub reference redesign: clean white + indigo system === */
+:root{color-scheme:light;--bg:#fafafa;--white:#fff;--ink:#202124;--muted:#74777d;--line:#e5e5e8;--green:#5145e5;--green-soft:#efedff;--shadow:0 1px 3px #11111108;--radius:14px;--ease:cubic-bezier(.2,.7,.25,1)}
+html,body{background:#fafafa;color:#202124}
+.app{grid-template-columns:302px minmax(0,1fr);background:#fafafa}
+.sidebar{position:sticky;top:0;height:100vh;padding:16px 10px 14px;background:#fff;color:#52545a;border-right:1px solid #e5e5e8;box-shadow:none}
+.brand{gap:11px;padding:0 6px 22px;font-size:17px;font-weight:700;letter-spacing:-.35px;color:#202124}
+.brand-mark,.auth-brand-mark{width:36px;height:36px;border-radius:11px;background:#5548e8;color:#fff}
+.nav-label{padding:16px 12px 7px;color:#92949a;font-size:10px;font-weight:750;letter-spacing:1px}
+.nav{gap:3px}
+.nav button{min-height:40px;padding:8px 11px;border:0;border-radius:10px;color:#5e6066;font-size:13px;font-weight:500;transition:background .16s,color .16s}
+.nav button.active{background:#f0efff;color:#5145df;box-shadow:none;font-weight:650}
+.nav .ico{width:22px;flex-basis:22px;color:inherit;font-size:17px}
+.sidebar-bottom{padding:14px 11px 0;border-top:1px solid #eee;color:#96989e;font-size:10px}
+.main{min-width:0;background:#fafafa}
+.topbar{height:66px;padding:0 24px;border-bottom:1px solid #e5e5e8;background:#ffffffed;backdrop-filter:blur(16px)}
+.crumb{font-size:16px;font-weight:650;color:#202124;letter-spacing:-.2px}
+.top-actions{gap:10px}
+.search{width:min(250px,25vw);padding:10px 13px;border:1px solid #e5e5e8;border-radius:11px;background:#f7f7f8;font-size:12px}
+.theme-switch{padding:3px;border:1px solid #e7e7eb;border-radius:10px;background:#fff}
+.theme-choice{padding:6px 8px;border:0;border-radius:7px;background:transparent;color:#777982;font-size:10px}
+.theme-choice[aria-pressed=true]{background:#f0efff;color:#5145df}
+.user-menu{gap:8px}
+.user-email{font-size:11px;color:#6f7178}
+.signout-btn{min-height:36px;border-radius:10px;background:#fff;color:#555}
+.avatar{width:36px;height:36px;background:#efedff;color:#5145df}
+.content{max-width:none;padding:36px clamp(20px,2.2vw,40px) 56px}
+.dash-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:0;margin:0 0 22px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dash-intro-copy{min-width:0}
+.dash-intro-copy>.eyebrow{display:none}
+.dash-intro h1{margin:0 0 5px;color:#202124;font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
+.dash-intro h1 em{color:inherit;font-style:normal}
+.dash-intro p{margin:0;color:#777a80;font-size:13px}
+.dash-hero-actions{display:none}
+.dash-orbit{display:none}
+.dash-date{position:static;flex:0 0 auto;padding:8px 12px;border:1px solid #e7e7eb;border-radius:10px;background:#fff;color:#777a80;font-size:11px}
+.dash-stat-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.dash-stat,.dash-panel,.card,.feature-card,.market-card,.student-tool-card,.consistency-panel,.inspiration-panel{border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dash-stat{padding:18px 19px;transition:border-color .16s,box-shadow .16s}
+.dash-stat:hover{transform:none;border-color:#d6d2fa;box-shadow:0 3px 12px #5145e50b}
+.dash-stat-label{color:#777a80;font-size:12px;font-weight:500}
+.stat-symbol{width:30px;height:30px;border-radius:9px;background:#f0efff;color:#5548e8}
+.symbol-orange{background:#fff6e7;color:#d69a18}
+.symbol-blue{background:#eaf7fb;color:#259bc0}
+.symbol-green{background:#e8f7f1;color:#13a77f}
+.dash-stat-value{margin-top:10px;color:#202124;font-size:29px;font-weight:700;letter-spacing:-.7px}
+.dash-stat-foot{margin-top:2px;color:#85878d;font-size:11px}
+.dash-workspace{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.dash-primary-column,.dash-side-column{display:contents}
+.today-panel{grid-column:1;grid-row:1}
+.dash-focus-panel{grid-column:2;grid-row:1}
+.dash-primary-column>section:nth-child(2){grid-column:1;grid-row:2}
+.consistency-panel{grid-column:2;grid-row:2}
+.inspiration-panel{grid-column:1;grid-row:3}
+.resource-mini-panel{grid-column:2;grid-row:3}
+.dash-panel{padding:20px;border-radius:15px}
+.dash-panel-head{margin-bottom:14px}
+.dash-panel h2,.section-head h2{color:#25262a;font-size:16px;font-weight:650;letter-spacing:-.2px}
+.dash-panel .eyebrow{color:#999ba1;font-size:9px;letter-spacing:1px}
+.panel-caption,.subtle,.dash-panel p{color:#85878d;font-size:11px}
+.task-list{gap:7px}
+.task{padding:11px 10px;border:1px solid #eeeeF0;border-radius:10px;background:#fff}
+.task:last-child{border-bottom:1px solid #eeeeF0}
+.task input{accent-color:#5548e8}
+.task .task-name{font-size:12px}
+.dash-add-task{margin-top:10px;border:1px dashed #d8d4fa;border-radius:10px;background:#faf9ff;color:#5548e8}
+.launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.launch-tile{min-height:108px;padding:13px;border:1px solid #e9e9ed;border-radius:12px;background:#fff;box-shadow:none}
+.launch-tile:hover{transform:translateY(-1px);border-color:#d5d1fa}
+.launch-icon{width:31px;height:31px;margin-bottom:9px;border-radius:9px;background:#f0efff;color:#5548e8}
+.launch-tile strong{font-size:12px;color:#303136}
+.launch-tile small{font-size:10px;color:#85878d}
+.dash-focus-time{color:#25262a}
+.dash-focus-actions .btn,.btn{border-radius:10px;background:#5548e8;box-shadow:none}
+.btn.secondary,.btn.ghost{border:1px solid #e6e6eb;background:#fff;color:#5b5d64}
+.dash-focus-settings{border-radius:9px;background:#f7f6ff;color:#5548e8}
+.progress{height:8px;background:#f0f0f2}
+.progress span{background:#16b889}
+.progress-number{color:#25262a}
+.progress-bubble{background:#f0efff;color:#5548e8}
+.week-mini span i{background:#e8e6fb}
+.inspiration-panel{background:#fff}
+.inspiration-panel h3{color:#3b3c42}
+.mini-resource{border-color:#eee}
+.feature-card,.card{border-color:#e5e5e8;border-radius:14px;box-shadow:0 1px 2px #11111105}
+.feature-card .bigicon{background:#f0efff;color:#5548e8}
+.field{border-color:#e4e4e9;border-radius:10px}
+.field:focus,.search:focus{border-color:#9a91f1;box-shadow:0 0 0 3px #5548e81a}
+.mobile-dock{border-color:#e7e7eb;background:#ffffffed;box-shadow:0 8px 28px #11111114}
+.mobile-dock button.active{background:#f0efff;color:#5548e8;box-shadow:none}
+@media(max-width:1100px){.app{grid-template-columns:250px minmax(0,1fr)}.dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{width:min(84vw,302px);background:#fff;color:#555;border-right:1px solid #e5e5e8}
+ .brand{padding-bottom:20px;color:#202124}
+ .nav-label{color:#92949a}
+ .nav button{color:#5e6066}
+ .nav button.active{background:#f0efff;color:#5145df;box-shadow:none}
+ .topbar{height:62px;padding:0 13px;background:#fff}
+ .mobile-menu{border-color:#e5e5e8;background:#fff;color:#5145df}
+ .theme-switch{display:none}
+ .content{padding:22px 14px calc(112px + env(safe-area-inset-bottom))}
+ .dash-intro{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:15px}
+ .dash-intro h1{font-size:25px}
+ .dash-date{padding:6px 9px;font-size:10px}
+ .dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+ .dash-stat{padding:14px;border-radius:12px}
+ .dash-stat-value{font-size:25px}
+ .dash-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+ .dash-primary-column,.dash-side-column{display:grid;gap:11px}
+ .today-panel,.dash-focus-panel,.dash-primary-column>section:nth-child(2),.consistency-panel,.inspiration-panel,.resource-mini-panel{grid-column:auto;grid-row:auto}
+ .dash-panel{padding:16px;border-radius:13px}
+ .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .task{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
