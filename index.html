@@ -576,6 +576,71 @@ html[data-theme="night"] #studentApp .dash-focus-time{color:#f8fafc!important}
  html #studentApp .topbar{position:sticky!important;top:0!important;width:100%!important}
 }
 
+
+/* === Night theme contrast and one-piece appearance segmented control === */
+#studentApp .theme-switch{
+ display:flex!important;flex:0 0 246px!important;width:246px!important;min-width:246px!important;
+ align-items:stretch!important;gap:0!important;padding:3px!important;overflow:hidden!important;
+ border:1px solid var(--line,#d9dce5)!important;border-radius:14px!important;
+ background:var(--white,#fff)!important;box-shadow:0 2px 7px #1118270a!important
+}
+#studentApp .theme-choice{
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:36px!important;margin:0!important;padding:7px 8px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:var(--muted,#626779)!important;font-size:12px!important;font-weight:700!important;
+ line-height:1!important;white-space:nowrap!important;box-shadow:none!important
+}
+#studentApp .theme-choice+ .theme-choice{border-left:1px solid var(--line,#e6e8ef)!important}
+#studentApp .theme-choice[aria-pressed="true"]{
+ border-radius:10px!important;border-left-color:transparent!important;
+ background:#5748e8!important;color:#fff!important;box-shadow:0 2px 5px #5748e83d!important
+}
+#studentApp .theme-choice[aria-pressed="true"]+ .theme-choice{border-left-color:transparent!important}
+@media(max-width:760px){
+ #studentApp .theme-switch{flex:0 0 204px!important;width:204px!important;min-width:204px!important;padding:3px!important;gap:0!important}
+ #studentApp .theme-choice{min-height:32px!important;padding:6px 4px!important;font-size:10px!important}
+ #studentApp .theme-choice::before{content:none!important;display:none!important}
+}
+@media(max-width:390px){
+ #studentApp .theme-switch{flex-basis:186px!important;width:186px!important;min-width:186px!important}
+ #studentApp .theme-choice{font-size:9px!important}
+}
+/* Night palette: every dashboard data value and supporting surface must remain readable. */
+html[data-theme="night"] #studentApp .dash-stat-value,
+html[data-theme="night"] #studentApp .dash-focus-time,
+html[data-theme="night"] #studentApp .dash-stat .value,
+html[data-theme="night"] #studentApp .stat-value{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-stat-label{color:#d5deeb!important}
+html[data-theme="night"] #studentApp .dash-stat-foot{color:#aebbd0!important}
+html[data-theme="night"] #studentApp .dash-date{color:#d4dbea!important;background:#29364b!important;border:1px solid #46566d!important;border-radius:12px!important;padding:9px 13px!important}
+html[data-theme="night"] #studentApp .dash-intro{background:linear-gradient(120deg,#1d293b,#202b40 65%,#27324a)!important;border:1px solid #40516a!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-intro h1,
+html[data-theme="night"] #studentApp .dash-intro h1 em{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-intro p{color:#c1ccdc!important}
+html[data-theme="night"] #studentApp .dash-stat{background:#1e293b!important;border:1px solid #40516a!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-panel{background:#1e293b!important;border:1px solid #40516a!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-panel h2{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-panel p,
+html[data-theme="night"] #studentApp .dash-panel .panel-caption{color:#b8c5d7!important}
+html[data-theme="night"] #studentApp .launch-tile,
+html[data-theme="night"] #studentApp .launch-tile.tile-lilac,
+html[data-theme="night"] #studentApp .launch-tile.tile-peach,
+html[data-theme="night"] #studentApp .launch-tile.tile-blue,
+html[data-theme="night"] #studentApp .launch-tile.tile-mint{background:#263449!important;border:1px solid #475a73!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .launch-tile strong,
+html[data-theme="night"] #studentApp .launch-tile .launch-arrow{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .launch-tile small{color:#c1ccdc!important}
+html[data-theme="night"] #studentApp .launch-icon,
+html[data-theme="night"] #studentApp .stat-symbol{background:#37345e!important;color:#d5ccff!important}
+html[data-theme="night"] #studentApp .dash-add-task,
+html[data-theme="night"] #studentApp .dash-focus-settings,
+html[data-theme="night"] #studentApp .dash-panel .btn.secondary,
+html[data-theme="night"] #studentApp .dash-panel .btn.ghost{background:#29384e!important;border:1px solid #4a5d77!important;color:#f8fafc!important}
+html[data-theme="night"] #studentApp .task,
+html[data-theme="night"] #studentApp .task-row,
+html[data-theme="night"] #studentApp .empty{background:#172235!important;border-color:#40516a!important;color:#e8eef7!important}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
