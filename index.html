@@ -364,6 +364,123 @@ html,body{background:#fafafa;color:#202124}
  .feature-card{min-height:0;padding:17px}
 }
 
+
+/* === Theme control: one compact three-segment picker === */
+.theme-switch{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:center!important;
+ gap:3px!important;
+ width:210px!important;
+ min-width:210px!important;
+ padding:4px!important;
+ border:1px solid #e5e7eb!important;
+ border-radius:12px!important;
+ background:#f3f4f6!important;
+ box-shadow:inset 0 1px 2px #1118270a!important;
+}
+.theme-choice{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ min-height:32px!important;
+ padding:6px 8px!important;
+ border:0!important;
+ border-radius:8px!important;
+ background:transparent!important;
+ color:#596273!important;
+ font-size:11px!important;
+ font-weight:650!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+.theme-choice[aria-pressed="true"]{
+ background:#fff!important;
+ color:#5145df!important;
+ box-shadow:0 1px 4px #11182718!important;
+}
+.theme-choice:focus-visible{outline:2px solid #6558e8!important;outline-offset:2px!important}
+/* Night mode is a deliberate, high-contrast neutral theme, not purple-grey overlays. */
+html[data-theme="night"]{color-scheme:dark;--bg:#0f172a;--white:#172033;--ink:#f8fafc;--muted:#b6c2d2;--line:#334155;--green-soft:#25264a}
+html[data-theme="night"] body,
+html[data-theme="night"] .main,
+html[data-theme="night"] .content{background:#0f172a!important;color:#f8fafc!important}
+html[data-theme="night"] .sidebar{background:#111827!important;color:#e5e7eb!important;border-color:#293548!important}
+html[data-theme="night"] .brand{color:#f8fafc!important}
+html[data-theme="night"] .nav-label{color:#94a3b8!important}
+html[data-theme="night"] .sidebar .nav button{color:#cbd5e1!important;background:transparent!important}
+html[data-theme="night"] .sidebar .nav button:hover,
+html[data-theme="night"] .sidebar .nav button:focus-visible,
+html[data-theme="night"] .sidebar .nav button.active{background:#29264d!important;color:#c4baff!important;border-color:#393365!important}
+html[data-theme="night"] .sidebar-bottom{color:#94a3b8!important;border-color:#334155!important}
+html[data-theme="night"] .topbar{background:#111827!important;border-color:#334155!important;color:#f8fafc!important}
+html[data-theme="night"] .crumb,
+html[data-theme="night"] .page-title h1,
+html[data-theme="night"] .dash-intro h1,
+html[data-theme="night"] .dash-panel h2,
+html[data-theme="night"] .card h2,
+html[data-theme="night"] .feature-card h3,
+html[data-theme="night"] .market-card h3,
+html[data-theme="night"] .market-product h3{color:#f8fafc!important}
+html[data-theme="night"] .page-title p,
+html[data-theme="night"] .dash-intro p,
+html[data-theme="night"] .dash-stat-label,
+html[data-theme="night"] .dash-stat-foot,
+html[data-theme="night"] .feature-card p,
+html[data-theme="night"] .market-card p,
+html[data-theme="night"] .market-product p,
+html[data-theme="night"] .subtle{color:#c0cada!important}
+html[data-theme="night"] .dash-stat,
+html[data-theme="night"] .dash-panel,
+html[data-theme="night"] .card,
+html[data-theme="night"] .feature-card,
+html[data-theme="night"] .market-card,
+html[data-theme="night"] .market-product,
+html[data-theme="night"] .market-metric,
+html[data-theme="night"] .student-tool-card,
+html[data-theme="night"] .consistency-panel,
+html[data-theme="night"] .inspiration-panel,
+html[data-theme="night"] .resource-card,
+html[data-theme="night"] .resource-item{
+ background:#1e293b!important;
+ color:#f8fafc!important;
+ border:1px solid #334155!important;
+ box-shadow:0 2px 8px #02061730!important;
+}
+html[data-theme="night"] .dash-intro{background:#1e293b!important;border:1px solid #334155!important;box-shadow:none!important}
+html[data-theme="night"] .field,
+html[data-theme="night"] input,
+html[data-theme="night"] select,
+html[data-theme="night"] textarea,
+html[data-theme="night"] .search{background:#111c2e!important;color:#f8fafc!important;border-color:#475569!important}
+html[data-theme="night"] input::placeholder,
+html[data-theme="night"] textarea::placeholder{color:#94a3b8!important}
+html[data-theme="night"] .btn.secondary,
+html[data-theme="night"] .btn.ghost,
+html[data-theme="night"] .signout-btn{background:#263449!important;color:#f8fafc!important;border-color:#475569!important}
+html[data-theme="night"] .theme-switch{background:#0b1220!important;border-color:#475569!important}
+html[data-theme="night"] .theme-choice{background:transparent!important;color:#cbd5e1!important}
+html[data-theme="night"] .theme-choice[aria-pressed="true"]{background:#5145df!important;color:#fff!important;box-shadow:none!important}
+html[data-theme="night"] .mobile-dock,
+html[data-theme="night"] .more-sheet{background:#111827!important;border-color:#334155!important}
+html[data-theme="night"] .mobile-dock button{color:#cbd5e1!important}
+html[data-theme="night"] .mobile-dock button.active{background:#29264d!important;color:#c4baff!important}
+@media(max-width:760px){
+ .theme-switch{display:grid!important;width:108px!important;min-width:108px!important;padding:3px!important;gap:2px!important}
+ .theme-choice{min-height:30px!important;padding:4px 2px!important;font-size:0!important}
+ .theme-choice::before{font-size:15px!important;line-height:1!important}
+ .theme-choice[data-theme-choice="default"]::before{content:"D"}
+ .theme-choice[data-theme-choice="day"]::before{content:"☀"}
+ .theme-choice[data-theme-choice="night"]::before{content:"☾"}
+ .top-actions{gap:6px!important}
+}
+@media(max-width:390px){
+ .theme-switch{width:96px!important;min-width:96px!important}
+ .topbar{gap:4px!important}
+ .crumb{font-size:11px!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
