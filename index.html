@@ -259,6 +259,111 @@ html,body{background:#fafafa;color:#202124}
  .topbar{position:sticky;top:0;z-index:20;width:100%;height:62px}
 }
 
+
+/* === Global reference-system polish: every page, not only dashboard === */
+:root{--green:#5548e8;--green-soft:#f0efff;--line:#e5e5e8;--muted:#777a80}
+@media(hover:hover) and (pointer:fine){
+  .sidebar .nav button:hover,
+  .sidebar .nav button:focus-visible{
+    background:#f0efff!important;
+    border-color:#e7e4ff!important;
+    color:#5145df!important;
+    box-shadow:none!important;
+  }
+  .sidebar .nav button.active,
+  .sidebar .nav button.active:hover,
+  .sidebar .nav button.active:focus-visible{
+    background:#f0efff!important;
+    border-color:#e7e4ff!important;
+    color:#5145df!important;
+    box-shadow:inset 3px 0 #5548e8!important;
+  }
+  .feature-card:hover,.resource:hover,.quick:hover,.launch-tile:hover{
+    border-color:#d7d2ff!important;
+    box-shadow:0 5px 18px #5145e50d!important;
+  }
+  .feature-card:hover,.resource:hover,.quick:hover,.launch-tile:hover{
+    color:inherit!important;
+  }
+  .feature-card:hover h3,.feature-card:hover p,
+  .resource:hover .resource-info strong,.resource:hover .resource-info span{
+    color:inherit;
+  }
+}
+.sidebar .nav button{color:#5e6066}
+.sidebar .nav button.active{background:#f0efff;border-color:#e7e4ff;color:#5145df;box-shadow:inset 3px 0 #5548e8}
+.page-title{margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-title .eyebrow{margin:0 0 8px;color:#786bd0;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.page-title h1{margin:0 0 7px;color:#25233b;font-size:clamp(28px,2.3vw,36px);font-weight:750;letter-spacing:-1.05px;line-height:1.16}
+.page-title p{max-width:760px;color:#777a80;font-size:14px;line-height:1.55}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:10px;margin:0 0 18px}
+.toolbar .field{width:100%;min-height:46px;border:1px solid #e8e7ed;border-radius:12px;background:#fff;color:#303136;font-size:14px;box-shadow:0 1px 2px #11111105}
+.toolbar .field:focus,.field:focus,.search:focus{border-color:#a69df4;box-shadow:0 0 0 3px #5548e81a;outline:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{min-height:190px;padding:20px;border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105;transition:border-color .16s,box-shadow .16s,transform .16s}
+.feature-card .bigicon{width:48px;height:48px;margin-bottom:14px;border-radius:13px;background:#f0efff;color:#5548e8}
+.feature-card h3{color:#292833;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.feature-card p{color:#777a80;font-size:13px;line-height:1.6}
+.feature-card a,.feature-card button{color:#5548e8}
+.resource{border-color:#e8e7ed;border-radius:12px;background:#fff}
+.resource-icon{background:#f0efff;color:#5548e8}
+.resource a{color:#5548e8}
+.section-head h2,.card h2{color:#292833}
+.tag{border-radius:8px;background:#f0efff;color:#5548e8}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .toolbar{grid-template-columns:minmax(0,1fr)}
+  .page-title{margin-bottom:17px!important}
+  .page-title h1{font-size:27px}
+  .page-title p{font-size:13px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:11px}
+  .feature-card{min-height:0;padding:17px}
+}
+
+
+/* === Reference screenshot fidelity: shared application shell === */
+:root{--green:#5548e8;--green-soft:#f0efff;--line:#e5e5e8;--muted:#777a80}
+html,body{background:#fafafa;color:#202124}
+.app{grid-template-columns:302px minmax(0,1fr);background:#fafafa}
+.sidebar{width:auto;min-width:0;height:100vh;position:sticky;top:0;padding:14px 10px;background:#fff;border-right:1px solid #e5e5e8;color:#5e6066;box-shadow:none;overflow-y:auto}
+.brand{height:52px;display:flex;align-items:center;gap:11px;padding:0 6px 12px;margin-bottom:10px;color:#202124;font-size:17px;font-weight:700;letter-spacing:-.35px}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#5548e8;color:#fff;font-size:13px;font-weight:800}
+.nav-label{padding:15px 12px 7px;color:#92949a;font-size:10px;font-weight:750;letter-spacing:1px}
+.nav{display:grid;gap:3px;margin-bottom:2px}
+.sidebar .nav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#5e6066;text-align:left;font-size:13px;font-weight:500;box-shadow:none;transform:none;transition:background .16s,color .16s}
+.sidebar .nav button .ico{width:22px;flex:0 0 22px;text-align:center;color:inherit;font-size:17px}
+.sidebar .nav button:hover,.sidebar .nav button:focus-visible{background:#f0efff!important;border-color:#f0efff!important;color:#5145df!important;box-shadow:none!important;transform:none!important;outline:none}
+.sidebar .nav button.active,.sidebar .nav button.active:hover,.sidebar .nav button.active:focus-visible{background:#f0efff!important;border-color:#f0efff!important;color:#5145df!important;box-shadow:none!important;font-weight:650}
+.sidebar-bottom{margin-top:auto;padding:14px 11px 0;border-top:1px solid #eee;color:#96989e;font-size:10px;line-height:1.6}
+.main{min-width:0;background:#fafafa}
+.topbar{height:66px;padding:0 24px;border-bottom:1px solid #e5e5e8;background:#fff}
+.crumb{font-size:16px;font-weight:650;color:#202124;letter-spacing:-.2px}
+.content{max-width:none;padding:36px clamp(20px,2.2vw,40px) 56px}
+.page-title{margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-title .eyebrow{margin:0 0 8px;color:#786bd0;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.page-title h1{margin:0 0 6px;color:#202124;font-size:27px;font-weight:700;letter-spacing:-.7px;line-height:1.2}
+.page-title p{max-width:760px;margin:0;color:#777a80;font-size:13px;line-height:1.5}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:10px;margin:0 0 18px}
+.toolbar .field{width:100%;min-height:46px;border:1px solid #e5e5e8;border-radius:12px;background:#fff;color:#303136;font-size:13px;box-shadow:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{min-height:175px;padding:19px;border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105}
+.feature-card .bigicon{width:43px;height:43px;margin-bottom:12px;border-radius:13px;background:#f0efff;color:#5548e8}
+.feature-card h3{color:#292833;font-size:15px;font-weight:700}
+.feature-card p{color:#777a80;font-size:12px;line-height:1.6}
+@media(max-width:1100px){.app{grid-template-columns:250px minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,302px);height:100dvh;z-index:30;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(-110%);transition:transform .26s var(--ease);box-shadow:18px 0 50px #08122838}
+ .sidebar.open{transform:translateX(0)}
+ .main{display:block;width:100%;min-width:0}
+ .topbar{position:sticky;top:0;z-index:20;width:100%;height:62px;padding:0 13px}
+ .content{padding:22px 14px calc(112px + env(safe-area-inset-bottom))}
+ .page-title h1{font-size:25px}
+ .toolbar{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr);gap:11px}
+ .feature-card{min-height:0;padding:17px}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
@@ -283,22 +388,28 @@ html,body{background:#fafafa;color:#202124}
 
 <div class="app hidden" id="studentApp">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><span class="brand-mark">S</span> Student Hub</div>
-  <div class="nav-label">WORKSPACE</div>
+  <div class="brand"><span class="brand-mark">SH</span> Student Hub</div>
+  <div class="nav-label">OVERVIEW</div>
   <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
-    <button data-page="learn"><span class="ico">▤</span>Learn & Resources</button>
-    <button data-page="career"><span class="ico">↗</span>Career & Placements</button>
-    <button data-page="practice"><span class="ico">✎</span>Practice & Quizzes</button>
-    <button data-page="planner"><span class="ico">☷</span>Study Planner</button>
-    <button data-page="upsc"><span class="ico">🇮🇳</span>UPSC Preparation</button>
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="planner"><span class="ico">☑</span>Productivity &amp; Planner</button>
   </nav>
-  <div class="nav-label">STUDENT TOOLS</div>
+  <div class="nav-label">ACADEMICS</div>
   <nav class="nav">
-    <button data-page="tools"><span class="ico">⌘</span>Calculators & Tools</button>
-    <button data-page="opportunities"><span class="ico">✦</span>Scholarships</button>
-    <button data-page="markets"><span class="ico">↗</span>Stocks & Markets</button>
-    <button data-page="profile"><span class="ico">◎</span>My Profile</button>
+    <button data-page="learn"><span class="ico">▤</span>Learning Hub</button>
+    <button data-page="practice"><span class="ico">⌁</span>Aptitude &amp; Practice</button>
+    <button data-page="upsc"><span class="ico">▣</span>UPSC Preparation</button>
+  </nav>
+  <div class="nav-label">CAREER</div>
+  <nav class="nav">
+    <button data-page="career"><span class="ico">♧</span>Career &amp; Jobs</button>
+    <button data-page="opportunities"><span class="ico">♙</span>Scholarships</button>
+  </nav>
+  <div class="nav-label">ECOSYSTEM</div>
+  <nav class="nav">
+    <button data-page="tools"><span class="ico">⌘</span>Calculators &amp; Tools</button>
+    <button data-page="markets"><span class="ico">⌁</span>Stocks &amp; Markets</button>
+    <button data-page="profile"><span class="ico">◎</span>Profile &amp; Settings</button>
   </nav>
   <div class="sidebar-bottom">A clearer path to your next goal.<br>Built for students, by design.</div>
 </aside>
