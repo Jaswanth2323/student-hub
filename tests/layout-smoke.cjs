@@ -25,6 +25,19 @@ const path = require('node:path');
     });
     await page.waitForTimeout(250);
 
+    // Verify the appearance picker is a single horizontal three-option control.
+    const themePicker = await page.evaluate(() => {
+      const group = document.querySelector('.theme-switch');
+      const buttons = [...document.querySelectorAll('[data-theme-choice]')];
+      const rects = buttons.map(button => {
+        const r = button.getBoundingClientRect();
+        return {left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height)};
+      });
+      return {count: buttons.length, labels: buttons.map(b => b.dataset.themeChoice), rects, groupWidth: group?.getBoundingClientRect().width};
+    });
+    if (themePicker.count !== 3 || themePicker.labels.join(',') !== 'default,day,night') failures.push(viewport.name + ': appearance picker must contain Default, Day and Night');
+    if (themePicker.rects.length === 3 && (themePicker.rects.some(r => r.width < 25) || new Set(themePicker.rects.map(r => r.top)).size !== 1)) failures.push(viewport.name + ': appearance options are not displayed together in one horizontal segmented control');
+
     const initial = await page.evaluate(() => {
       const app = document.querySelector('#studentApp');
       const auth = document.querySelector('#authScreen');
