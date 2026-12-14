@@ -641,6 +641,50 @@ html[data-theme="night"] #studentApp .task,
 html[data-theme="night"] #studentApp .task-row,
 html[data-theme="night"] #studentApp .empty{background:#172235!important;border-color:#40516a!important;color:#e8eef7!important}
 
+
+/* === Appearance picker: one continuous pill, not three detached button cards === */
+html body #studentApp .topbar .top-actions .theme-switch{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;
+ flex:0 0 252px!important;width:252px!important;min-width:252px!important;height:44px!important;
+ gap:0!important;padding:3px!important;overflow:hidden!important;
+ border:1px solid #dedee8!important;border-radius:999px!important;
+ background:#f4f3f8!important;box-shadow:inset 0 1px 2px #17152a0d!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;height:36px!important;min-height:36px!important;
+ margin:0!important;padding:0 9px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#686777!important;box-shadow:none!important;
+ font-size:12px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice+ .theme-choice{border-left:1px solid #dedee8!important}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]{
+ border:0!important;border-radius:999px!important;background:#5748e8!important;color:#fff!important;
+ box-shadow:0 1px 4px #5748e83b!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]+ .theme-choice{border-left-color:transparent!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch{
+ background:#1e293b!important;border-color:#475569!important
+}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice{color:#d2d9e5!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice+ .theme-choice{border-left-color:#475569!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]{background:#6656ed!important;color:#fff!important}
+@media(max-width:760px){
+ html body #studentApp .topbar .top-actions .theme-switch{
+  flex:0 0 216px!important;width:216px!important;min-width:216px!important;height:38px!important;padding:3px!important;gap:0!important
+ }
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice{
+  flex:1 1 0!important;width:auto!important;height:30px!important;min-height:30px!important;
+  padding:0 4px!important;font-size:10px!important
+ }
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice::before{content:none!important;display:none!important}
+}
+@media(max-width:390px){
+ html body #studentApp .topbar .top-actions .theme-switch{flex-basis:192px!important;width:192px!important;min-width:192px!important}
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice{font-size:9px!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
