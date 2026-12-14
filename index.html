@@ -566,6 +566,16 @@ html[data-theme="night"] #studentApp .mobile-dock button{color:#cbd5e1!important
 html[data-theme="night"] #studentApp .mobile-dock button.active{background:#29264d!important;color:#c4baff!important}
 html[data-theme="night"] #studentApp .dash-focus-time{color:#f8fafc!important}
 
+
+/* Mobile drawer must override desktop sticky sidebar; otherwise its 100vh box pushes the header below the fold. */
+@media(max-width:760px){
+ html #studentApp.app{display:block!important}
+ html #studentApp .sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(84vw,310px)!important;height:100dvh!important;min-height:100dvh!important;z-index:90!important;transform:translateX(-110%)!important;transition:transform .25s!important}
+ html #studentApp .sidebar.open{transform:translateX(0)!important}
+ html #studentApp .main{display:block!important;width:100%!important;min-height:100dvh!important;margin:0!important}
+ html #studentApp .topbar{position:sticky!important;top:0!important;width:100%!important}
+}
+
 </style>
 <script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
 <body>
