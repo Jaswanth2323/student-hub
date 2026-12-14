@@ -25,29 +25,25 @@ const path = require('node:path');
     });
     await page.waitForTimeout(250);
 
-    // Verify the appearance picker is a single horizontal three-option control.
-    const themePicker = await page.evaluate(() => {
-      const group = document.querySelector('.theme-switch');
-      const buttons = [...document.querySelectorAll('[data-theme-choice]')];
-      const rects = buttons.map(button => {
-        const r = button.getBoundingClientRect();
-        return {left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height)};
-      });
-      return {count: buttons.length, labels: buttons.map(b => b.dataset.themeChoice), rects, groupWidth: group?.getBoundingClientRect().width};
-    });
-    if (themePicker.count !== 3 || themePicker.labels.join(',') !== 'default,day,night') failures.push(viewport.name + ': appearance picker must contain Default, Day and Night');
-    if (themePicker.rects.length === 3 && (themePicker.rects.some(r => r.width < 25) || new Set(themePicker.rects.map(r => r.top)).size !== 1)) failures.push(viewport.name + ': appearance options are not displayed together in one horizontal segmented control');
+    // Exactly one appearance button cycles through Default -> Day -> Night -> Default.
+    const themeControlCount = await page.locator('[data-theme-toggle]').count();
+    const oldChoiceCount = await page.locator('[data-theme-choice]').count();
+    if (themeControlCount !== 1 || oldChoiceCount !== 0) failures.push(viewport.name + ': expected exactly one appearance toggle and no separate theme choices');
+    const themeButton = page.locator('[data-theme-toggle]');
+    if (themeControlCount === 1) {
+      const initialTheme = await themeButton.getAttribute('data-current-theme');
+      if (initialTheme !== 'default') failures.push(viewport.name + ': appearance toggle should start in Default theme');
+      await themeButton.click();
+      let currentTheme = await themeButton.getAttribute('data-current-theme');
+      if (currentTheme !== 'day' || !(await themeButton.innerText()).includes('Day')) failures.push(viewport.name + ': first click should switch to Day');
+      await themeButton.click();
+      currentTheme = await themeButton.getAttribute('data-current-theme');
+      if (currentTheme !== 'night' || !(await themeButton.innerText()).includes('Night')) failures.push(viewport.name + ': second click should switch to Night');
+      await themeButton.click();
+      currentTheme = await themeButton.getAttribute('data-current-theme');
+      if (currentTheme !== 'default' || !(await themeButton.innerText()).includes('Default')) failures.push(viewport.name + ': third click should return to Default');
+    }
 
-    const pickerShape = await page.evaluate(() => {
-      const group = document.querySelector('.theme-switch');
-      const buttons = [...document.querySelectorAll('.theme-switch .theme-choice')];
-      const g = group?.getBoundingClientRect();
-      const bs = buttons.map(b => b.getBoundingClientRect());
-      return {groupRadius:group ? getComputedStyle(group).borderRadius : '', groupGap:group ? getComputedStyle(group).gap : '', groupPadding:group ? getComputedStyle(group).padding : '', count:buttons.length, widths:bs.map(r=>Math.round(r.width)), tops:bs.map(r=>Math.round(r.top)), labels:buttons.map(b=>(b.innerText||'').trim())};
-    });
-    if (pickerShape.count !== 3 || !pickerShape.groupRadius.includes('999')) failures.push(viewport.name + ': appearance picker must be a single continuous pill');
-    if (pickerShape.count === 3 && (new Set(pickerShape.tops).size !== 1 || pickerShape.widths.some(w=>w<35) || pickerShape.groupGap !== '0px')) failures.push(viewport.name + ': theme choices must be adjoining segments inside one pill');
-    if (pickerShape.labels.length === 3 && pickerShape.labels.some((v,i)=>!/(Default|Day|Night)/i.test(v))) failures.push(viewport.name + ': all three theme labels must remain visible');
     const initial = await page.evaluate(() => {
       const app = document.querySelector('#studentApp');
       const auth = document.querySelector('#authScreen');
