@@ -38,6 +38,16 @@ const path = require('node:path');
     if (themePicker.count !== 3 || themePicker.labels.join(',') !== 'default,day,night') failures.push(viewport.name + ': appearance picker must contain Default, Day and Night');
     if (themePicker.rects.length === 3 && (themePicker.rects.some(r => r.width < 25) || new Set(themePicker.rects.map(r => r.top)).size !== 1)) failures.push(viewport.name + ': appearance options are not displayed together in one horizontal segmented control');
 
+    const pickerShape = await page.evaluate(() => {
+      const group = document.querySelector('.theme-switch');
+      const buttons = [...document.querySelectorAll('.theme-switch .theme-choice')];
+      const g = group?.getBoundingClientRect();
+      const bs = buttons.map(b => b.getBoundingClientRect());
+      return {groupRadius:group ? getComputedStyle(group).borderRadius : '', groupGap:group ? getComputedStyle(group).gap : '', groupPadding:group ? getComputedStyle(group).padding : '', count:buttons.length, widths:bs.map(r=>Math.round(r.width)), tops:bs.map(r=>Math.round(r.top)), labels:buttons.map(b=>(b.innerText||'').trim())};
+    });
+    if (pickerShape.count !== 3 || !pickerShape.groupRadius.includes('999')) failures.push(viewport.name + ': appearance picker must be a single continuous pill');
+    if (pickerShape.count === 3 && (new Set(pickerShape.tops).size !== 1 || pickerShape.widths.some(w=>w<35) || pickerShape.groupGap !== '0px')) failures.push(viewport.name + ': theme choices must be adjoining segments inside one pill');
+    if (pickerShape.labels.length === 3 && pickerShape.labels.some((v,i)=>!/(Default|Day|Night)/i.test(v))) failures.push(viewport.name + ': all three theme labels must remain visible');
     const initial = await page.evaluate(() => {
       const app = document.querySelector('#studentApp');
       const auth = document.querySelector('#authScreen');
