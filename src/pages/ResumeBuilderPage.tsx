@@ -236,7 +236,7 @@ export function ResumeBuilderPage() {
           <div className="resume-print-sheet sticky top-20 overflow-x-auto rounded-2xl border bg-white p-5 text-slate-900 shadow-md sm:p-8">
             <div
               className={`border-b pb-4 ${
-                r.template === 'academic' ? 'text-center border-slate-800' : r.template === 'modern' ? 'border-indigo-600 border-b-2' : 'border-slate-300'
+                r.template === 'academic' ? 'text-center border-slate-800' : r.template === 'modern' ? 'border-teal-700 border-b-2' : 'border-slate-300'
               }`}
             >
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -253,7 +253,7 @@ export function ResumeBuilderPage() {
 
             {r.summary && (
               <section className="mt-4">
-                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-indigo-700' : 'text-slate-800'}`}>
+                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-teal-700' : 'text-slate-800'}`}>
                   Summary
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700">{r.summary}</p>
@@ -261,7 +261,7 @@ export function ResumeBuilderPage() {
             )}
 
             <section className="mt-4">
-              <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-indigo-700' : 'text-slate-800'}`}>
+              <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-teal-700' : 'text-slate-800'}`}>
                 Education
               </h2>
               <div className="mt-1.5 space-y-2">
@@ -282,7 +282,7 @@ export function ResumeBuilderPage() {
 
             {r.projects.some((p) => p.name || p.description) && (
               <section className="mt-4">
-                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-indigo-700' : 'text-slate-800'}`}>
+                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-teal-700' : 'text-slate-800'}`}>
                   Projects
                 </h2>
                 <div className="mt-1.5 space-y-2.5 text-xs">
@@ -303,7 +303,7 @@ export function ResumeBuilderPage() {
 
             {r.skills && (
               <section className="mt-4">
-                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-indigo-700' : 'text-slate-800'}`}>
+                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-teal-700' : 'text-slate-800'}`}>
                   Technical Skills
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700">{r.skills}</p>
@@ -312,7 +312,7 @@ export function ResumeBuilderPage() {
 
             {r.certifications && (
               <section className="mt-4">
-                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-indigo-700' : 'text-slate-800'}`}>
+                <h2 className={`text-xs font-bold uppercase tracking-wider ${r.template === 'modern' ? 'text-teal-700' : 'text-slate-800'}`}>
                   Certifications &amp; Achievements
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700">{r.certifications}</p>

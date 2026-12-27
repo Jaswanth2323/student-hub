@@ -67,7 +67,7 @@ export function UpscPage() {
               max={14}
               value={workspace.upscDailyGoal}
               onChange={(e) => setUpscDailyGoal(Number(e.target.value))}
-              className="flex-1 accent-indigo-600"
+              className="flex-1 accent-teal-700 dark:accent-teal-400"
               aria-label="Daily UPSC study target hours"
             />
           </div>

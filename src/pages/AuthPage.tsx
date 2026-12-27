@@ -164,9 +164,7 @@ export function AuthPage() {
             Student Hub
           </span>
         </div>
-        <div className="w-[210px] sm:w-auto">
-          <ThemeSegmentedControl fullWidth />
-        </div>
+        <ThemeSegmentedControl />
       </div>
 
       {/* Main split panel */}

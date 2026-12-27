@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             >
               {t.type === 'success' && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
               {t.type === 'error' && <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />}
-              {t.type === 'info' && <Info className="h-4 w-4 shrink-0 text-indigo-500" />}
+              {t.type === 'info' && <Info className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />}
               <span className="flex-1">{t.message}</span>
               <button
                 type="button"

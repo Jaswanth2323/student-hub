@@ -439,7 +439,7 @@ export function PlannerPage() {
                     type="checkbox"
                     checked={task.completed}
                     onChange={() => void updateTask(task.id, { completed: !task.completed })}
-                    className="mt-1 h-4.5 w-4.5 cursor-pointer accent-indigo-600"
+                    className="mt-1 h-4.5 w-4.5 cursor-pointer accent-teal-700 dark:accent-teal-400"
                     aria-label={`Mark ${task.title} complete`}
                   />
                   <div className="min-w-0">

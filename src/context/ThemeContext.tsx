@@ -42,7 +42,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.classList.toggle('dark', resolved === 'night');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolved === 'night' ? '#09090b' : '#f2f2f7');
+      metaTheme.setAttribute('content', resolved === 'night' ? '#0c0c0d' : '#f6f6f3');
     }
   }, []);
 

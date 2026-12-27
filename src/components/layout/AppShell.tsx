@@ -109,18 +109,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 640 : true
-  );
   const location = useLocation();
   const navigate = useNavigate();
   const popoverRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onResize = () => setIsDesktop(window.innerWidth >= 640);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -375,8 +366,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </kbd>
               </button>
 
-              {/* Single Unified Theme Selector — rendered ONCE in DOM (desktop right here; mobile slim sub-row below) */}
-              {isDesktop && <ThemeSegmentedControl />}
+              {/* Single Merged Theme Button (cycles Default → Day → Night) */}
+              <ThemeSegmentedControl compact />
 
               {/* Profile Avatar Trigger */}
               <div className="relative" ref={popoverRef}>
@@ -384,8 +375,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   id="profile-avatar-trigger"
                   onClick={() => setProfileOpen((v) => !v)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-white ring-2 ring-transparent transition hover:ring-[var(--accent)] active:scale-95"
-                  style={{ backgroundColor: 'var(--accent)' }}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold ring-2 ring-transparent transition hover:ring-[var(--accent)] active:scale-95"
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--bg-elevated)' }}
                   aria-label="Open profile menu"
                   aria-expanded={profileOpen}
                 >
@@ -469,13 +460,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </div>
-
-          {/* Mobile clean full-width single theme bar (only rendered on < sm so DOM always has EXACTLY ONE control!) */}
-          {!isDesktop && (
-            <div className="px-3 pb-2.5">
-              <ThemeSegmentedControl fullWidth />
-            </div>
-          )}
         </header>
 
         {/* Compact Preview Mode banner */}

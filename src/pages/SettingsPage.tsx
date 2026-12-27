@@ -55,7 +55,7 @@ export function SettingsPage() {
             <span className="text-[var(--text-muted)]">(rendering {resolvedTheme} theme)</span>.
           </p>
           <p className="mt-2 text-xs text-[var(--text-muted)]">
-            Use the single unified <strong>Default | Day | Night</strong> segmented control in the top navigation bar to switch appearance globally across every module. Your choice persists across refreshes.
+            Use the single merged <strong>Theme</strong> button in the top navigation bar to cycle through <strong>Default → Day → Night</strong> globally across every module. Your choice persists across refreshes.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export function SettingsPage() {
               type="checkbox"
               checked={workspace.preferences.exam_reminders}
               onChange={(e) => void updatePreferences({ exam_reminders: e.target.checked })}
-              className="h-4.5 w-4.5 accent-indigo-600"
+              className="h-4.5 w-4.5 accent-teal-700 dark:accent-teal-400"
             />
           </label>
           <label className="flex cursor-pointer items-center justify-between gap-3 text-sm text-[var(--text)]">
@@ -81,7 +81,7 @@ export function SettingsPage() {
               type="checkbox"
               checked={workspace.preferences.email_notifications}
               onChange={(e) => void updatePreferences({ email_notifications: e.target.checked })}
-              className="h-4.5 w-4.5 accent-indigo-600"
+              className="h-4.5 w-4.5 accent-teal-700 dark:accent-teal-400"
             />
           </label>
           <div className="grid grid-cols-2 gap-3 pt-1">

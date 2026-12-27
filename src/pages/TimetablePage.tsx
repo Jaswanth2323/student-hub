@@ -5,7 +5,7 @@ import { PageHeader } from '../components/ui/Common';
 import type { TimetableEntry } from '../types';
 
 const DAYS: TimetableEntry['day_of_week'][] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const COLORS = ['#5b5ce6', '#10b981', '#f59e0b', '#ec4899', '#0ea5e9', '#8b5cf6'];
+const COLORS = ['#0f766e', '#15803d', '#d97706', '#be123c', '#52525b', '#b45309'];
 
 export function TimetablePage() {
   const { workspace, addTimetableEntry, deleteTimetableEntry } = useApp();

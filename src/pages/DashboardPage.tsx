@@ -334,7 +334,7 @@ export function DashboardPage() {
                     type="checkbox"
                     checked={task.completed}
                     onChange={() => void updateTask(task.id, { completed: !task.completed })}
-                    className="mt-1 h-4 w-4 cursor-pointer accent-indigo-600"
+                    className="mt-1 h-4 w-4 cursor-pointer accent-teal-700 dark:accent-teal-400"
                     aria-label={`Complete ${task.title}`}
                   />
                   <div className="min-w-0 flex-1">
@@ -365,7 +365,7 @@ export function DashboardPage() {
             {[
               { label: 'Coding & DSA Topics', value: stats.codingPct, meta: `${codingProgress.length}/${CODING_TOPICS.length} completed`, color: 'var(--accent)' },
               { label: 'UPSC GS Syllabus', value: stats.upscPct, meta: `${upscChecked.length}/${UPSC_SYLLABUS.reduce((a, b) => a + b.topics.length, 0)} topics`, color: 'var(--success)' },
-              { label: 'Planner Task Completion', value: stats.completionPct, meta: `${stats.completedTasks}/${stats.totalTasks} tasks`, color: '#8b5cf6' },
+              { label: 'Planner Task Completion', value: stats.completionPct, meta: `${stats.completedTasks}/${stats.totalTasks} tasks`, color: '#d97706' },
             ].map((item) => (
               <div key={item.label}>
                 <div className="mb-1 flex items-center justify-between text-xs">
@@ -506,7 +506,7 @@ export function PriorityBadge({ priority }: { priority: 'Low' | 'Normal' | 'High
       ? 'bg-red-500/12 text-red-600 dark:text-red-400 border-red-500/20'
       : priority === 'Low'
         ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-        : 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/20';
+        : 'bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/20';
   return (
     <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${styles}`}>
       {priority}
