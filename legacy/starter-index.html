@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Student Hub — learning, planning and career resources in one place.">
+<meta name="theme-color" content="#101827">
+<title>Student Hub — Your student life, organized</title>
+<style>
+/* Student Hub redesigned layout: one clean stylesheet */
+:root{color-scheme:light;--bg:#f2f2f7;--white:#fff;--ink:#1c1c1e;--muted:#6e6e73;--line:#e5e5ea;--green:#087f72;--green-soft:#e5f5ef;--shadow:0 5px 22px #1c23300e;--radius:22px;--ease:cubic-bezier(.2,.7,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #087f7240;outline-offset:3px}
+.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;padding:24px 14px 18px;background:#172b27;color:#fff;z-index:30}.brand{display:flex;align-items:center;gap:11px;padding:0 11px 27px;font-size:20px;font-weight:800;letter-spacing:-.6px}.brand-mark,.auth-brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#62cdb7,#087f72);color:#fff;font-weight:900}.nav-label{padding:15px 12px 8px;color:#92ada4;font-size:10px;font-weight:800;letter-spacing:1.4px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:11px;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c3d3cd;text-align:left;font-size:13px;font-weight:650;transition:background .18s,color .18s,transform .15s}.nav button.active{background:#46c5a926;border-color:#64d7b91f;color:#fff;box-shadow:inset 3px 0 #62d2b8}.nav .ico{width:21px;flex:0 0 21px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:17px 12px 0;border-top:1px solid #ffffff1f;color:#94aaa2;font-size:11px;line-height:1.7}
+.main{min-width:0}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:70px;padding:0 clamp(16px,3vw,38px);border-bottom:1px solid #3c3c671a;background:#fafafcdd;backdrop-filter:blur(22px)}.crumb{font-size:15px;font-weight:780;letter-spacing:-.3px}.top-actions{display:flex;align-items:center;gap:12px;margin-left:auto}.search{width:min(280px,30vw);min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:#f4f5f7;color:var(--ink);font-size:12px}.user-menu{display:flex;align-items:center;gap:9px}.user-email{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px}.signout-btn{min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#4e5754;font-size:11px;font-weight:750}.avatar{width:39px;height:39px;flex:0 0 auto;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#e4f4ed;color:var(--green);font-weight:850}.mobile-menu{display:none}
+.content{max-width:1500px;margin:0 auto;padding:clamp(20px,3vw,38px) clamp(16px,3vw,40px) 65px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:24px;padding:clamp(24px,3vw,36px);border-radius:28px;background:linear-gradient(125deg,#173c36,#126a60);color:#fff;box-shadow:0 14px 32px #104f441f;position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:210px;height:210px;right:-70px;bottom:-130px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 26px #ffffff09,0 0 0 52px #ffffff06;pointer-events:none}.welcome-copy{position:relative;z-index:1;min-width:0}.eyebrow{color:#55a99a;font-size:10px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}.welcome .eyebrow{color:#a7e6d8}.welcome h1{margin:7px 0;font-size:clamp(30px,3.4vw,42px);font-weight:850;letter-spacing:-1.6px;line-height:1.12;color:#fff}.welcome h1 span{color:#a7e6d8!important}.welcome p{max-width:540px;margin:0;color:#ffffffc2;font-size:14px}.date-pill{position:relative;z-index:1;align-self:flex-start;white-space:nowrap;padding:10px 14px;border:1px solid #ffffff38;border-radius:15px;background:#ffffff1a;color:#fff;font-size:11px;font-weight:700;backdrop-filter:blur(14px)}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{min-width:0;padding:21px;border:1px solid #3c3c6717;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}.stats .card{position:relative;overflow:hidden;padding:20px}.stats .card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#18a58f}.stats .card:nth-child(2):before{background:#f5a623}.stats .card:nth-child(3):before{background:#4aa8d8}.stats .card:nth-child(4):before{background:#6fbd7d}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:#e5f5ef;color:var(--green)}.stats .card:nth-child(2) .stat-icon{background:#fff4df;color:#b7780b}.stats .card:nth-child(3) .stat-icon{background:#eaf5fb;color:#2886b3}.stats .card:nth-child(4) .stat-icon{background:#edf8ef;color:#388e4d}.stat-value{margin-top:11px;font-size:30px;font-weight:850;letter-spacing:-1.2px;color:#1d3731;font-variant-numeric:tabular-nums}.stat-note{margin-top:3px;color:#8a9095;font-size:10px}.main-grid{grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);align-items:start;gap:16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2,.card>h2{margin:0;color:#202724;font-size:16px;font-weight:800;letter-spacing:-.35px}.subtle{color:var(--muted);font-size:11px;line-height:1.55}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick{min-width:0;min-height:116px;padding:15px;border:1px solid #e9eeeb;border-radius:18px;background:#fbfcfb;color:var(--ink);text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}.quick .qicon{width:39px;height:39px;display:grid;place-items:center;margin-bottom:10px;border-radius:13px;background:#e5f5ef;color:var(--green);font-size:20px}.quick strong{display:block;font-size:12px;font-weight:800;line-height:1.4}.quick span{color:var(--muted);font-size:10px;line-height:1.45}.task-list{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f2f1}.task:last-child{border-bottom:0}.task input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--green)}.task .task-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}.task.done .task-name{color:#92999a;text-decoration:line-through}.tag{display:inline-block;padding:4px 8px;border-radius:8px;background:#f0f2f4;color:#68716e;font-size:10px;font-weight:750}.priority-tag.priority-high{background:#fde9e7;color:#c43d32}.priority-tag.priority-low{background:#e8f2ff;color:#2874bd}.priority-tag.priority-normal{background:#e8f5ed;color:#278353}.progress{height:8px;overflow:hidden;border-radius:999px;background:#e9efeb}.progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#087f72,#62cbb1)}
+.resource-list{display:grid;gap:10px}.resource{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #e9eeeb;border-radius:16px;background:#fff;transition:transform .18s,border-color .18s}.resource-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:#e5f5ef;color:var(--green);font-size:17px}.resource-info{flex:1;min-width:0}.resource-info strong{display:block;font-size:12px;font-weight:800;line-height:1.4}.resource-info span{display:block;color:var(--muted);font-size:10px;line-height:1.5}.resource a{color:var(--green);font-size:11px;font-weight:800;white-space:nowrap}
+.page{display:none;min-width:0}.page.active{display:block;animation:pageIn .22s ease-out}@keyframes pageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}.page-title{margin-bottom:22px}.page-title h1{margin:0 0 6px;font-size:clamp(27px,3vw,35px);font-weight:850;letter-spacing:-1.2px;line-height:1.15}.page-title p{margin:0;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{width:auto;min-width:0;padding:11px 13px;border:1px solid #e2e6e4;border-radius:13px;background:#fff;color:var(--ink);font-size:13px}.field:focus,.search:focus{border-color:#83c8b8;box-shadow:0 0 0 4px #087f721a;outline:none}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature-card{display:flex;flex-direction:column;min-width:0;min-height:175px;padding:19px;border:1px solid #e7ece9;border-radius:20px;background:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}.feature-card .bigicon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:12px;border-radius:14px;background:#e5f5ef;color:var(--green);font-size:22px}.feature-card h3{margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.4}.feature-card p{flex:1;margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.6}.feature-card a,.feature-card button{align-self:flex-start}.tool-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.form-row{display:grid;gap:7px;margin:13px 0}.form-row label{color:#59645f;font-size:11px;font-weight:800}.form-row input,.form-row select{width:100%}.btn{min-height:42px;padding:10px 16px;border:0;border-radius:13px;background:linear-gradient(180deg,#159987,#087f72);color:#fff;font-size:12px;font-weight:800;box-shadow:0 5px 13px #087f7226;transition:transform .15s,filter .15s,box-shadow .15s}.btn.secondary{background:#e5f5ef;color:var(--green);box-shadow:none}.btn.ghost{background:#f2f4f3;color:#53615b;box-shadow:none}.btn.small{min-height:34px;padding:8px 11px;font-size:11px}.result{margin-top:14px;padding:14px;border:1px solid #d5ebe2;border-radius:15px;background:#eaf6f0;color:#126e62;font-weight:800}.timer{padding:22px 0;text-align:center;color:#145e54;font-size:clamp(45px,7vw,66px);font-weight:850;letter-spacing:-2px;font-variant-numeric:tabular-nums}.timer-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.quiz-option{display:block;width:100%;min-height:49px;margin:8px 0;padding:13px 15px;border:1px solid #e4e9e6;border-radius:15px;background:#fff;color:var(--ink);text-align:left;font-size:13px;transition:border-color .15s,background .15s,transform .15s}.quiz-option.selected{border-color:#7bc5b2;background:#eaf7f1;color:#126e62}.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:12px}.footer{padding:35px 0 0;text-align:center;color:#969d9a;font-size:10px}.toast{position:fixed;right:22px;bottom:22px;z-index:80;padding:13px 17px;border:1px solid #ffffff24;border-radius:15px;background:#183d36;color:#fff;font-size:12px;box-shadow:0 12px 32px #0c262033;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}.toast.show{opacity:1;transform:none}.mobile-scrim{display:none}.hidden{display:none!important}button:disabled{opacity:.45;cursor:not-allowed}
+@media(hover:hover) and (pointer:fine){.nav button:hover{background:#ffffff14;color:#fff}.quick:hover,.feature-card:hover{transform:translateY(-3px);border-color:#b8dfd0;box-shadow:0 9px 22px #17705b12}.resource:hover{transform:translateY(-2px);border-color:#b8dfd0}.btn:hover{filter:brightness(1.04);box-shadow:0 8px 17px #087f7233}.signout-btn:hover{background:#f4f8f6}}
+.nav button:active,.mobile-dock button:active,.quick:active,.feature-card:active,.btn:active,.quiz-option:active{transform:scale(.975)}
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:25px 24px 60px}.main-grid{grid-template-columns:minmax(0,1.2fr) minmax(240px,.9fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){html,body{min-width:320px}body{font-size:14px}.app{display:block;min-height:100dvh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,310px);height:100dvh;padding:22px 15px max(20px,env(safe-area-inset-bottom));transform:translateX(-110%);transition:transform .26s var(--ease);box-shadow:18px 0 50px #08122838;overscroll-behavior:contain}.sidebar.open{transform:translateX(0)}.mobile-scrim{display:block;position:fixed;inset:0;z-index:25;border:0;background:#141e1c6b;backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .2s}body.menu-open .mobile-scrim{opacity:1;pointer-events:auto}.topbar{height:61px;padding:0 13px;gap:9px}.mobile-menu{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:#31584f;font-size:17px}.crumb{font-size:14px;margin-right:auto}.top-actions{gap:7px}.search,.user-email{display:none}.user-menu{gap:7px}.avatar{width:36px;height:36px}.signout-btn{min-height:36px;padding:7px 9px;font-size:10px}.content{padding:20px 14px calc(112px + env(safe-area-inset-bottom))}.welcome{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:23px 20px;margin-bottom:16px;border-radius:25px}.welcome h1{font-size:30px}.welcome p{font-size:12px}.date-pill{display:block;padding:8px 11px;font-size:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}.stats .card{padding:15px 13px;border-radius:19px}.stat-top{font-size:10px}.stat-icon{width:31px;height:31px;flex-basis:31px;border-radius:10px}.stat-value{margin-top:8px;font-size:26px}.stat-note{font-size:9px}.main-grid,.tool-layout{grid-template-columns:minmax(0,1fr);gap:12px}.grid{gap:12px}.card{padding:16px;border-radius:21px}.section-head{gap:8px;align-items:flex-start}.section-head h2,.card>h2{font-size:15px}.subtle{font-size:10px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick{min-height:104px;padding:12px;border-radius:17px}.quick .qicon{width:34px;height:34px;margin-bottom:8px;border-radius:11px;font-size:18px}.quick strong{font-size:11px}.quick span{font-size:9px}.task{gap:8px;padding:10px 0}.task .task-name{font-size:11px}.task .btn{min-width:32px;padding:7px}.resource{gap:9px;padding:10px;border-radius:15px}.resource-icon{width:35px;height:35px;flex-basis:35px}.resource-info strong{font-size:11px}.resource-info span{font-size:9px}.resource a{font-size:10px}.page-title{margin-bottom:17px}.page-title h1{font-size:27px}.page-title p{font-size:12px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.toolbar .field{width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature-card{min-height:165px;padding:14px;border-radius:18px}.feature-card .bigicon{width:37px;height:37px;font-size:19px;margin-bottom:9px}.feature-card h3{font-size:12px}.feature-card p{font-size:10px}.feature-card .btn{font-size:10px;padding:8px 9px;white-space:normal}.field{width:100%;min-width:0}.form-row{margin:11px 0}.timer{font-size:48px}.timer-controls{gap:7px}.timer-controls .btn{flex:1;min-width:75px}.quiz-option{font-size:12px;padding:13px}.footer{padding-top:24px;font-size:9px}.mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:11px;right:11px;bottom:calc(7px + env(safe-area-inset-bottom));z-index:40;padding:6px;border:1px solid #ffffffdf;border-radius:23px;background:#fafbfce6;backdrop-filter:blur(25px);box-shadow:0 10px 32px #14282226,inset 0 1px 0 #fff}.mobile-dock button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:52px;padding:5px 2px;border:0;border-radius:16px;background:transparent;color:#78837f;font-size:9px;font-weight:800;line-height:1.1;transition:background .18s,color .18s,transform .15s}.mobile-dock button span:first-child{font-size:19px;line-height:1}.mobile-dock button.active{background:#e1f3ec;color:#087f72;box-shadow:inset 0 1px 0 #fff}.more-sheet{position:fixed;left:12px;right:12px;bottom:calc(77px + env(safe-area-inset-bottom));z-index:41;padding:17px;border:1px solid #ffffffdf;border-radius:24px;background:#fffffff5;backdrop-filter:blur(24px);box-shadow:0 18px 45px #19282233;transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}.more-sheet.open{opacity:1;transform:none;pointer-events:auto}.more-sheet h3{margin:0 0 12px;font-size:14px;font-weight:850}.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.more-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:74px;padding:10px 5px;border:1px solid #e8eeea;border-radius:15px;background:#fafcfb;color:#315b51;font-size:10px;font-weight:750}.more-grid button span{font-size:20px}.toast{left:12px;right:12px;bottom:calc(83px + env(safe-area-inset-bottom));text-align:center}.auth-screen{padding:14px;overflow-y:auto}.auth-card{width:min(100%,460px);padding:24px 20px;border-radius:25px;margin:auto}.auth-brand{margin-bottom:22px;font-size:18px}.auth-card h1{font-size:25px}.auth-card>p{font-size:12px;margin-bottom:18px}.auth-card .field{min-height:47px}.auth-card .btn{min-height:48px}.auth-foot{font-size:10px}.confirm-overlay{padding:14px}.confirm-card{max-height:calc(100dvh - 28px);overflow:auto;padding:30px 20px 22px;border-radius:25px}}
+@media(max-width:390px){.content{padding-left:11px;padding-right:11px}.stats{gap:7px}.stats .card{padding:13px 11px}.stat-value{font-size:24px}.cards{grid-template-columns:1fr}.feature-card{min-height:0}.quick{min-height:99px;padding:10px}.mobile-dock{left:8px;right:8px;padding:5px}.mobile-dock button{min-height:50px;font-size:8px}.more-grid{gap:6px}}
+@media(hover:none){.nav button:hover,.quick:hover,.feature-card:hover,.resource:hover,.card:hover,.btn:hover{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.page.active{animation:none}}
+
+
+/* Student Hub — unified Liquid Glass design system */
+:root{color-scheme:light;--bg:#f4f3f9;--surface:rgba(255,255,255,.68);--surface-strong:rgba(255,255,255,.86);--ink:#242238;--muted:#77758b;--line:rgba(255,255,255,.78);--accent:#705bd6;--accent-2:#a18be9;--shadow:0 18px 50px rgba(45,35,83,.09);--glass-blur:24px}
+html,body{min-height:100%;margin:0;background:radial-gradient(ellipse at 12% 0%,#e9e2ff 0,transparent 36%),radial-gradient(ellipse at 92% 20%,#f9e7f0 0,transparent 32%),var(--bg);color:var(--ink);overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a{color:inherit}:focus-visible{outline:3px solid #8d7be966;outline-offset:3px}
+.app{min-height:100vh;grid-template-columns:252px minmax(0,1fr);background:transparent}
+.sidebar{z-index:30;background:linear-gradient(155deg,rgba(39,32,73,.96),rgba(73,57,117,.93));border-right:1px solid #ffffff30;box-shadow:12px 0 40px #34265b0b;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%)}
+.brand{color:#fff}.brand-mark,.auth-brand-mark{background:linear-gradient(145deg,#b8a7ff,#705bd6);box-shadow:0 7px 20px #7c66df50}
+.nav-label{color:#c0b6e2}.nav button{color:#e2def2;border-radius:14px}.nav button.active{color:#fff;background:#ffffff1c;border-color:#ffffff1f;box-shadow:inset 3px 0 #c8baff}.nav button:hover{background:#ffffff16;color:#fff}.sidebar-bottom{border-color:#ffffff24;color:#c3badc}
+.main{min-width:0;min-height:100vh}.topbar{position:sticky;top:0;z-index:20;min-width:0;border-bottom:1px solid #ffffff9c;background:rgba(249,248,253,.68);box-shadow:0 8px 28px #33275b08;backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%)}
+.crumb{color:#302b49}.search,.field{border:1px solid #ffffffd9!important;background:rgba(255,255,255,.7)!important;color:var(--ink)!important;box-shadow:inset 0 1px 3px #382a6a0b,0 5px 18px #392a6808!important;border-radius:14px!important}
+.search::placeholder,.field::placeholder{color:#9995aa}.user-email{color:#77738c}.signout-btn,.mobile-menu{border:1px solid #ffffffd9;background:#ffffff9c;color:#51476e;border-radius:12px}
+.avatar{background:linear-gradient(145deg,#eee9ff,#dcd3ff);color:#604dbd}
+.content{width:100%;max-width:1500px;margin:0 auto;padding:clamp(20px,3vw,38px) clamp(16px,3vw,40px) 70px}
+.page{display:none!important;min-width:0}.page.active{display:block!important;animation:pageIn .28s ease both}@keyframes pageIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-title{margin:0 0 22px}.page-title h1{color:#292440;font-size:clamp(27px,3vw,38px);letter-spacing:-1.25px;line-height:1.12}.page-title p{color:var(--muted);max-width:720px}
+.eyebrow{color:#826dd4;letter-spacing:1.5px;font-size:10px;font-weight:850}
+.dash-intro,.market-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:260px;margin:0 0 18px;padding:clamp(24px,3.5vw,42px);overflow:hidden;border:1px solid #ffffffd9;border-radius:30px;background:linear-gradient(125deg,rgba(255,255,255,.83),rgba(239,233,255,.7) 58%,rgba(250,232,244,.75));box-shadow:var(--shadow),inset 0 1px 0 #fff;backdrop-filter:blur(var(--glass-blur)) saturate(155%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(155%)}
+.dash-intro:after{content:"";position:absolute;right:-85px;top:-125px;width:330px;height:330px;border:1px solid #a995ed35;border-radius:50%;box-shadow:0 0 0 28px #a995ed0b,0 0 0 58px #a995ed08;pointer-events:none}
+.dash-intro-copy{position:relative;z-index:1;max-width:660px}.dash-intro h1{margin:10px 0 12px;color:#292440;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-2px}.dash-intro h1 em{color:#806bd6;font-style:normal}.dash-intro p{max-width:540px;color:#77738c;font-size:14px}
+.dash-hero-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 17px;border:1px solid #ffffff8a;border-radius:13px;background:linear-gradient(130deg,#8773e4,#6652c6)!important;color:#fff!important;font-size:12px;font-weight:800;box-shadow:0 9px 22px #725ed43b;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-1px);box-shadow:0 12px 25px #725ed44a}.btn.secondary{background:#eeeaff!important;color:#6654bf!important;border-color:#fff!important;box-shadow:none}.btn.ghost{background:#ffffff9c!important;color:#6c6287!important;box-shadow:none}
+.hero-link,.text-action{border:0;background:transparent;color:#6f5bc7;font-size:12px;font-weight:800}.dash-date{position:absolute;right:24px;bottom:20px;color:#817a9a;font-size:10px}
+.dash-orbit{position:relative;z-index:1;flex:0 0 220px;width:220px;height:220px}.orbit-ring{position:absolute;inset:10px;border:1px solid #9b88df62;border-radius:50%}.ring-two{inset:31px;border-style:dashed;transform:rotate(24deg)}.orbit-core{position:absolute;inset:58px;display:grid;place-content:center;text-align:center;border:1px solid #ffffff;background:linear-gradient(145deg,#fff9,#e9e2ffb8);border-radius:50%;box-shadow:0 12px 35px #725ed42b,inset 0 1px 0 #fff;color:#715bd0}.orbit-core span{font-size:26px}.orbit-core b{font-size:10px;letter-spacing:1px}.orbit-dot{position:absolute;width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:#a28ee9;box-shadow:0 3px 12px #725ed44b}.dot-a{top:22px;right:44px}.dot-b{bottom:32px;left:24px;background:#e7a8c9}.dot-c{right:9px;bottom:72px;background:#9bcfc1}
+.dash-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.dash-stat,.dash-panel,.card,.feature-card,.market-card,.student-tool-card,.consistency-panel,.inspiration-panel{min-width:0;border:1px solid #ffffffd9;border-radius:22px;background:rgba(255,255,255,.65);box-shadow:0 10px 30px #32275a0a,inset 0 1px 0 #fff;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+.dash-stat{padding:17px;transition:transform .18s,box-shadow .18s}.dash-stat:hover{transform:translateY(-2px);box-shadow:0 15px 34px #32275a12}.dash-stat-label{display:flex;align-items:center;gap:9px;color:#77738c;font-size:11px;font-weight:750}.stat-symbol,.launch-icon,.bigicon,.resource-icon,.market-icon{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#f0edff,#e7e1ff);color:#705bd6}.symbol-orange{background:#fff0e5;color:#c47b43}.symbol-blue{background:#e9f2ff;color:#5485c7}.symbol-green{background:#e5f5ee;color:#4b9a7b}.dash-stat-value{margin-top:13px;color:#2e2947;font-size:30px;font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums}.dash-stat-foot{margin-top:2px;color:#9894a7;font-size:10px}
+.dash-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.85fr);gap:15px;align-items:start}.dash-primary-column,.dash-side-column{display:grid;gap:15px;min-width:0}.dash-panel{padding:20px}.dash-panel-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.dash-panel h2,.section-head h2{margin:3px 0 0;color:#302a49;font-size:17px;letter-spacing:-.4px}.panel-caption,.subtle,.dash-panel p{color:#89859a;font-size:11px}.icon-action{width:35px;height:35px;border:1px solid #fff;border-radius:12px;background:#f1edff;color:#705bd6}.dash-add-task{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:12px;border:1px dashed #bcb0e9;border-radius:13px;background:#f8f6ff;color:#7461c5;font-size:11px;font-weight:750}.launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.launch-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:125px;padding:14px;border:1px solid #ffffffd9;border-radius:18px;color:#39334f;text-align:left;box-shadow:0 7px 20px #32275a08;transition:transform .18s}.launch-tile:hover{transform:translateY(-2px)}.launch-icon{width:34px;height:34px;margin-bottom:12px}.launch-tile strong{font-size:12px}.launch-tile small{margin-top:3px;color:#89849b;font-size:10px}.launch-arrow{position:absolute;right:13px;top:13px;color:#7c69cc}.tile-lilac{background:linear-gradient(145deg,#f4f0ff,#e9e3ff)}.tile-peach{background:linear-gradient(145deg,#fff4f1,#fbe5e9)}.tile-blue{background:linear-gradient(145deg,#f0f5ff,#e3ebff)}.tile-mint{background:linear-gradient(145deg,#effaf5,#e0f3eb)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature-card{padding:19px;transition:transform .18s,box-shadow .18s}.feature-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px #32275a13}.feature-card h3{margin:10px 0 6px;color:#332d4b;font-size:14px}.feature-card p{color:#858197;font-size:11px;line-height:1.6}.feature-card .bigicon{width:42px;height:42px;font-size:20px}.toolbar{display:flex;gap:10px;margin-bottom:16px}.toolbar .field{min-width:0}.tool-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}.card{padding:21px}.card h2{color:#332d4b}.form-row{display:grid;gap:6px;margin:13px 0}.form-row label{color:#6e6983;font-size:11px;font-weight:750}.field{width:100%;min-height:42px;padding:10px 12px}.resource-list{display:grid;gap:8px}.resource{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #ffffffc9;border-radius:15px;background:#ffffff80}.resource-icon{width:37px;height:37px}.resource-info{display:grid;flex:1;min-width:0;gap:3px}.resource-info strong{font-size:12px}.resource-info span{color:#8a8699;font-size:10px}.resource a{color:#705bd6;font-size:10px;font-weight:800}.quiz-option{display:block;width:100%;margin:8px 0;padding:13px;border:1px solid #ffffff;border-radius:13px;background:#ffffffa6;color:#47415d;text-align:left}.quiz-option:hover{border-color:#b6a9ed;background:#f6f3ff}.task-list{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e9e6f0}.task:last-child{border-bottom:0}.task input{accent-color:#705bd6}.task-name{flex:1;min-width:0;font-size:12px;overflow-wrap:anywhere}.task.done .task-name{text-decoration:line-through;color:#9995a7}.priority-tag,.tag{padding:4px 8px;border-radius:8px;background:#f0edfa;color:#7464bd;font-size:10px;font-weight:750}.empty{padding:18px;border:1px dashed #d7d1e9;border-radius:14px;color:#8c879e;font-size:11px;text-align:center}.timer{padding:14px 0;color:#5546a5;font-size:58px;font-weight:850;letter-spacing:-2px;text-align:center;font-variant-numeric:tabular-nums}.timer-controls,.timer-settings{display:flex;gap:8px;flex-wrap:wrap}.result{margin-top:13px;padding:13px;border-radius:13px;background:#efebff;color:#5c4bb2;font-weight:800}
+.market-hero{background:linear-gradient(120deg,#2d2850,#6554a2);color:#fff}.market-hero h2,.market-hero p{color:#fff}.market-hero h2{font-size:clamp(27px,3vw,39px)}.market-hero em{color:#d8cfff}.market-kicker{color:#d7ccff;font-size:10px;font-weight:850;letter-spacing:1.4px}.market-grid{display:grid;gap:13px}.market-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}.market-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}.market-section-head{margin:24px 0 13px}.market-section-head h2{margin:5px 0;color:#302a49}.market-card{padding:18px}.market-card h3{font-size:13px}.market-card p,.market-card small{color:#817c92;font-size:11px;line-height:1.6}
+.mobile-dock,.more-sheet,.profile-popover{border:1px solid #ffffffd9!important;background:rgba(255,255,255,.76)!important;box-shadow:0 15px 45px #33275a20,inset 0 1px 0 #fff!important;backdrop-filter:blur(30px) saturate(180%)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important}.mobile-dock button{color:#89849d!important}.mobile-dock button.active{background:linear-gradient(145deg,#eeeaff,#e5defe)!important;color:#6652c8!important}.more-grid button{border-color:#e7e2f2!important;background:#faf9ff!important;color:#5e5680!important}
+.auth-screen{position:fixed!important;inset:0!important;z-index:100!important;display:grid!important;place-items:center!important;padding:clamp(12px,3vw,30px)!important;overflow-y:auto!important;background:radial-gradient(ellipse at 12% 8%,#d9cffc 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#f4dce9 0,transparent 34%),#f5f3fa!important}
+.auth-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(340px,.92fr)!important;width:min(100%,920px)!important;max-width:920px!important;min-height:550px!important;padding:0!important;overflow:hidden!important;border:1px solid #ffffff!important;border-radius:30px!important;background:rgba(255,255,255,.68)!important;box-shadow:0 30px 90px #33275a24,inset 0 1px 0 #fff!important;backdrop-filter:blur(32px) saturate(160%)!important;-webkit-backdrop-filter:blur(32px) saturate(160%)!important}
+.auth-visual{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-height:550px!important;padding:34px!important;overflow:hidden!important;background:linear-gradient(145deg,#342a63,#6652a8 65%,#9b7bc2)!important;color:#fff!important}
+.auth-visual:after{content:"";position:absolute;width:340px;height:340px;right:-145px;bottom:-140px;border:1px solid #ffffff42;border-radius:50%;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08}
+.auth-visual-top{display:flex;align-items:center;gap:10px;color:#fff;font-size:11px;font-weight:850;letter-spacing:1.5px}.auth-visual .auth-brand-mark{background:#ffffff27;border:1px solid #ffffff44}.auth-visual-content{position:relative;z-index:1;margin:auto 0}.auth-visual-kicker{color:#d8d0ff;font-size:10px;font-weight:850;letter-spacing:1.7px}.auth-visual-content h2{margin:13px 0;font-size:clamp(35px,4vw,48px);line-height:1.04;letter-spacing:-1.7px}.auth-visual-content h2 i{color:#e4d9ff}.auth-visual-content p{max-width:320px;color:#ffffffc7;font-size:13px}.auth-visual-art{position:relative;height:140px;margin-top:28px}.art-card{position:absolute;width:190px;padding:14px;border:1px solid #ffffff55;border-radius:17px;background:#ffffff20;box-shadow:0 12px 35px #20164230;backdrop-filter:blur(16px)}.art-card-back{left:20px;top:0;transform:rotate(-8deg)}.art-card-front{left:100px;top:35px;transform:rotate(5deg);background:#ffffff32}.art-card b,.art-card small{display:block}.art-card small{color:#ffffffa8;font-size:9px}.art-line{height:5px;margin-top:8px;border-radius:9px;background:#ffffff66}.art-line.short{width:65%}.auth-form-panel{align-self:center;padding:42px!important}.auth-form-panel .auth-brand{display:none}.auth-form-panel h1{margin:7px 0;font-size:29px;letter-spacing:-1px}.auth-form-panel>p{color:#817c92;font-size:12px;line-height:1.6}.auth-form-panel .field{min-height:46px}.auth-form-panel .btn{width:100%;min-height:47px}.auth-foot{color:#8b879a}
+.confirm-overlay{z-index:120}.confirm-card{border:1px solid #fff;background:rgba(255,255,255,.92);backdrop-filter:blur(25px)}
+.hidden{display:none!important}
+@media(min-width:761px){.mobile-dock,.more-sheet,.mobile-menu,.mobile-scrim{display:none!important}}
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-workspace{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ html,body{width:100%;min-width:320px;min-height:100%;overflow-x:hidden}
+ .app{display:block!important;position:relative!important;width:100%;min-height:100dvh;margin:0!important;padding:0!important;transform:none!important}
+ .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,310px);height:100dvh;transform:translateX(-110%);transition:transform .25s;z-index:90}
+ .sidebar.open{transform:translateX(0)}.mobile-scrim{display:block;position:fixed;inset:0;z-index:80;border:0;background:#17132b70;opacity:0;pointer-events:none}.menu-open .mobile-scrim{opacity:1;pointer-events:auto}
+ .main{display:block!important;position:relative!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .topbar{position:sticky!important;top:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;width:100%!important;height:auto!important;min-height:60px!important;margin:0!important;padding:8px 11px!important;border:0!important;border-bottom:1px solid #ffffffb8!important;border-radius:0 0 18px 18px!important;background:rgba(248,247,252,.82)!important;box-shadow:0 7px 24px #33275a0c!important}
+ .mobile-menu{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;padding:0!important}
+ .crumb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px!important}
+ .top-actions{display:flex!important;flex:0 0 auto!important;gap:5px!important;margin-left:auto!important}
+ .theme-switch{display:flex!important;gap:2px!important;padding:3px!important;border:1px solid #ffffff!important;border-radius:11px!important;background:#ffffff8a!important}
+ .theme-choice{padding:5px 6px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#6f6888!important;font-size:8px!important;white-space:nowrap}
+ .theme-choice[aria-pressed=true]{background:#705bd6!important;color:#fff!important}
+ .search,.user-email{display:none!important}.user-menu{display:flex!important;gap:5px!important}.signout-btn{min-height:32px!important;padding:5px 7px!important;font-size:9px!important}.avatar{width:34px!important;height:34px!important}
+ .content{display:block!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:15px 12px calc(105px + env(safe-area-inset-bottom))!important;overflow:visible!important;transform:none!important}
+ .page{display:none!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;inset:auto!important;overflow:visible!important}.page.active{display:block!important;visibility:visible!important;opacity:1!important}
+ .dash-intro{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;min-height:0!important;margin:0 0 12px!important;padding:22px 18px 30px!important;border-radius:23px!important}
+ .dash-intro h1{font-size:clamp(29px,8vw,37px)!important;line-height:1.06!important;letter-spacing:-1.4px!important}.dash-intro p{font-size:12px!important}.dash-orbit{display:none!important}.dash-date{right:17px!important;bottom:12px!important;font-size:9px!important}
+ .dash-hero-actions{gap:9px!important;margin-top:15px!important}.dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-bottom:12px!important}.dash-stat{padding:13px!important;border-radius:17px!important}.dash-stat-value{margin-top:9px!important;font-size:25px!important}.dash-stat-label{font-size:10px!important}.dash-stat-foot{font-size:9px!important}
+ .dash-workspace{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}.dash-primary-column,.dash-side-column{gap:11px!important}.dash-panel,.card,.feature-card{padding:15px!important;border-radius:18px!important}
+ .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.launch-tile{min-height:112px!important;padding:12px!important}
+ .page-title{margin:7px 0 16px!important}.page-title h1{font-size:clamp(25px,7vw,33px)!important}.page-title p{font-size:11px!important}
+ .cards,.tool-layout,.market-grid-three,.market-grid-two{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.toolbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.market-hero{min-height:0!important;padding:22px!important}.market-hero-art{display:none!important}
+ .mobile-dock{display:grid!important;position:fixed!important;left:10px!important;right:10px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;z-index:70!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:5px!important;border-radius:21px!important}
+ .mobile-dock button{min-width:0!important;min-height:48px!important;padding:4px 1px!important;font-size:8px!important}.mobile-dock button span:first-child{font-size:17px!important}
+ .more-sheet{z-index:75!important;bottom:calc(67px + env(safe-area-inset-bottom))!important}.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .auth-screen{position:fixed!important;inset:0!important;display:grid!important;align-items:center!important;justify-items:center!important;padding:12px!important;overflow-y:auto!important}
+.auth-screen.hidden{display:none!important}
+ .auth-card{display:block!important;width:min(100%,460px)!important;min-height:0!important;margin:auto!important;border-radius:24px!important}
+ .auth-visual{display:none!important}.auth-form-panel{padding:25px 21px!important}.auth-form-panel .auth-brand{display:flex!important;margin-bottom:18px!important}
+ .confirm-overlay{padding:12px!important}.confirm-card{max-height:calc(100dvh - 24px)!important;overflow:auto!important;padding:26px 18px!important}
+ .footer{padding:22px 0 8px!important}
+}
+@media(max-width:390px){.topbar{gap:5px!important;padding-left:8px!important;padding-right:8px!important}.theme-choice{padding:5px 4px!important;font-size:7px!important}.signout-btn{padding:5px 6px!important}.content{padding-left:10px!important;padding-right:10px!important}.dash-stat{padding:11px!important}.dash-stat-label{gap:6px!important}.stat-symbol{width:29px!important;height:29px!important}.dash-intro h1{font-size:29px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html[data-theme="day"]{--bg:#f8f6f0;--ink:#2d2a25;--accent:#a26d48}
+html[data-theme="day"] body{background:radial-gradient(ellipse at 12% 0%,#f6e8d7 0,transparent 38%),#f8f6f0}
+html[data-theme="night"]{color-scheme:dark;--bg:#111321;--ink:#f1effa;--muted:#aaa5bd}
+html[data-theme="night"] body{background:radial-gradient(ellipse at 12% 0%,#30284d 0,transparent 38%),#111321;color:#f1effa}
+html[data-theme="night"] .topbar,html[data-theme="night"] .dash-stat,html[data-theme="night"] .dash-panel,html[data-theme="night"] .card,html[data-theme="night"] .feature-card,html[data-theme="night"] .market-card{background:rgba(34,32,53,.78)!important;border-color:#ffffff20!important}
+html[data-theme="night"] .content,html[data-theme="night"] .page-title h1,html[data-theme="night"] .dash-intro h1,html[data-theme="night"] .dash-panel h2,html[data-theme="night"] .card h2,html[data-theme="night"] .feature-card h3{color:#f1effa}
+html[data-theme="night"] .dash-intro{background:linear-gradient(125deg,#27233f,#393052)!important;border-color:#ffffff24!important}
+html[data-theme="night"] .dash-stat-label,html[data-theme="night"] .dash-stat-foot,html[data-theme="night"] .page-title p,html[data-theme="night"] .feature-card p,html[data-theme="night"] .subtle{color:#b2acc5!important}
+html[data-theme="night"] .field,html[data-theme="night"] .search{background:#26243a!important;color:#f1effa!important;border-color:#ffffff24!important}
+html[data-theme="night"] .mobile-dock,html[data-theme="night"] .more-sheet{background:rgba(34,32,53,.88)!important;border-color:#ffffff26!important}
+
+
+/* Profile preview must be a true modal layer, hidden until the avatar opens it. */
+.profile-popover-backdrop{position:fixed!important;inset:0!important;z-index:120!important;display:none!important;place-items:center!important;padding:20px!important;background:rgba(25,20,45,.38)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.profile-popover-backdrop.open{display:grid!important;opacity:1;pointer-events:auto}
+.profile-popover{position:relative!important;width:min(100%,430px)!important;max-height:min(80dvh,560px)!important;overflow:auto!important;padding:26px!important;border:1px solid rgba(255,255,255,.82)!important;border-radius:26px!important;background:rgba(255,255,255,.88)!important;color:var(--ink)!important;box-shadow:0 24px 80px rgba(31,22,65,.24)!important}
+.profile-popover-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #e8e3f2;border-radius:50%;background:#fff;color:#625a7b;font-size:21px;line-height:1}
+.profile-popover-top{display:flex;align-items:center;gap:14px;padding-right:28px;margin-bottom:22px}
+.profile-popover-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#b8a7ff,#705bd6);color:#fff;font-size:22px;font-weight:850}
+.profile-popover-top h2{margin:4px 0;font-size:20px;letter-spacing:-.5px}
+.profile-popover-top p{margin:0;color:var(--muted);font-size:12px}
+.profile-popover-details{display:grid;gap:10px}
+.profile-popover-details>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eae6f2;font-size:12px}
+.profile-popover-details span{color:var(--muted)}
+.profile-popover-details strong{text-align:right;overflow-wrap:anywhere}
+.profile-popover-note{display:flex;gap:10px;margin:18px 0;padding:13px;border-radius:15px;background:#f1edff;color:#5f548b;font-size:12px}
+.profile-popover-note p{margin:0}
+.profile-popover-edit{width:100%}
+body.profile-popover-open{overflow:hidden}
+.dash-focus-settings{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 12px;border:1px solid rgba(119,99,205,.2);border-radius:12px;background:rgba(239,235,255,.72);color:#6652bd;font-size:11px;font-weight:750;cursor:pointer}
+.dash-focus-settings:focus-visible,.profile-popover-close:focus-visible{outline:3px solid #8d7be966;outline-offset:3px}
+@media(max-width:760px){.profile-popover-backdrop{padding:14px!important}.profile-popover{padding:22px 18px!important;border-radius:23px!important}.profile-popover-top h2{font-size:18px}}
+
+
+/* === Student Hub reference redesign: clean white + indigo system === */
+:root{color-scheme:light;--bg:#fafafa;--white:#fff;--ink:#202124;--muted:#74777d;--line:#e5e5e8;--green:#5145e5;--green-soft:#efedff;--shadow:0 1px 3px #11111108;--radius:14px;--ease:cubic-bezier(.2,.7,.25,1)}
+html,body{background:#fafafa;color:#202124}
+.app{grid-template-columns:302px minmax(0,1fr);background:#fafafa}
+.sidebar{position:sticky;top:0;height:100vh;padding:16px 10px 14px;background:#fff;color:#52545a;border-right:1px solid #e5e5e8;box-shadow:none}
+.brand{gap:11px;padding:0 6px 22px;font-size:17px;font-weight:700;letter-spacing:-.35px;color:#202124}
+.brand-mark,.auth-brand-mark{width:36px;height:36px;border-radius:11px;background:#5548e8;color:#fff}
+.nav-label{padding:16px 12px 7px;color:#92949a;font-size:10px;font-weight:750;letter-spacing:1px}
+.nav{gap:3px}
+.nav button{min-height:40px;padding:8px 11px;border:0;border-radius:10px;color:#5e6066;font-size:13px;font-weight:500;transition:background .16s,color .16s}
+.nav button.active{background:#f0efff;color:#5145df;box-shadow:none;font-weight:650}
+.nav .ico{width:22px;flex-basis:22px;color:inherit;font-size:17px}
+.sidebar-bottom{padding:14px 11px 0;border-top:1px solid #eee;color:#96989e;font-size:10px}
+.main{min-width:0;background:#fafafa}
+.topbar{height:66px;padding:0 24px;border-bottom:1px solid #e5e5e8;background:#ffffffed;backdrop-filter:blur(16px)}
+.crumb{font-size:16px;font-weight:650;color:#202124;letter-spacing:-.2px}
+.top-actions{gap:10px}
+.search{width:min(250px,25vw);padding:10px 13px;border:1px solid #e5e5e8;border-radius:11px;background:#f7f7f8;font-size:12px}
+.theme-switch{padding:3px;border:1px solid #e7e7eb;border-radius:10px;background:#fff}
+.theme-choice{padding:6px 8px;border:0;border-radius:7px;background:transparent;color:#777982;font-size:10px}
+.theme-choice[aria-pressed=true]{background:#f0efff;color:#5145df}
+.user-menu{gap:8px}
+.user-email{font-size:11px;color:#6f7178}
+.signout-btn{min-height:36px;border-radius:10px;background:#fff;color:#555}
+.avatar{width:36px;height:36px;background:#efedff;color:#5145df}
+.content{max-width:none;padding:36px clamp(20px,2.2vw,40px) 56px}
+.dash-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:0;margin:0 0 22px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dash-intro-copy{min-width:0}
+.dash-intro-copy>.eyebrow{display:none}
+.dash-intro h1{margin:0 0 5px;color:#202124;font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
+.dash-intro h1 em{color:inherit;font-style:normal}
+.dash-intro p{margin:0;color:#777a80;font-size:13px}
+.dash-hero-actions{display:none}
+.dash-orbit{display:none}
+.dash-date{position:static;flex:0 0 auto;padding:8px 12px;border:1px solid #e7e7eb;border-radius:10px;background:#fff;color:#777a80;font-size:11px}
+.dash-stat-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.dash-stat,.dash-panel,.card,.feature-card,.market-card,.student-tool-card,.consistency-panel,.inspiration-panel{border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dash-stat{padding:18px 19px;transition:border-color .16s,box-shadow .16s}
+.dash-stat:hover{transform:none;border-color:#d6d2fa;box-shadow:0 3px 12px #5145e50b}
+.dash-stat-label{color:#777a80;font-size:12px;font-weight:500}
+.stat-symbol{width:30px;height:30px;border-radius:9px;background:#f0efff;color:#5548e8}
+.symbol-orange{background:#fff6e7;color:#d69a18}
+.symbol-blue{background:#eaf7fb;color:#259bc0}
+.symbol-green{background:#e8f7f1;color:#13a77f}
+.dash-stat-value{margin-top:10px;color:#202124;font-size:29px;font-weight:700;letter-spacing:-.7px}
+.dash-stat-foot{margin-top:2px;color:#85878d;font-size:11px}
+.dash-workspace{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.dash-primary-column,.dash-side-column{display:contents}
+.today-panel{grid-column:1;grid-row:1}
+.dash-focus-panel{grid-column:2;grid-row:1}
+.dash-primary-column>section:nth-child(2){grid-column:1;grid-row:2}
+.consistency-panel{grid-column:2;grid-row:2}
+.inspiration-panel{grid-column:1;grid-row:3}
+.resource-mini-panel{grid-column:2;grid-row:3}
+.dash-panel{padding:20px;border-radius:15px}
+.dash-panel-head{margin-bottom:14px}
+.dash-panel h2,.section-head h2{color:#25262a;font-size:16px;font-weight:650;letter-spacing:-.2px}
+.dash-panel .eyebrow{color:#999ba1;font-size:9px;letter-spacing:1px}
+.panel-caption,.subtle,.dash-panel p{color:#85878d;font-size:11px}
+.task-list{gap:7px}
+.task{padding:11px 10px;border:1px solid #eeeeF0;border-radius:10px;background:#fff}
+.task:last-child{border-bottom:1px solid #eeeeF0}
+.task input{accent-color:#5548e8}
+.task .task-name{font-size:12px}
+.dash-add-task{margin-top:10px;border:1px dashed #d8d4fa;border-radius:10px;background:#faf9ff;color:#5548e8}
+.launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.launch-tile{min-height:108px;padding:13px;border:1px solid #e9e9ed;border-radius:12px;background:#fff;box-shadow:none}
+.launch-tile:hover{transform:translateY(-1px);border-color:#d5d1fa}
+.launch-icon{width:31px;height:31px;margin-bottom:9px;border-radius:9px;background:#f0efff;color:#5548e8}
+.launch-tile strong{font-size:12px;color:#303136}
+.launch-tile small{font-size:10px;color:#85878d}
+.dash-focus-time{color:#25262a}
+.dash-focus-actions .btn,.btn{border-radius:10px;background:#5548e8;box-shadow:none}
+.btn.secondary,.btn.ghost{border:1px solid #e6e6eb;background:#fff;color:#5b5d64}
+.dash-focus-settings{border-radius:9px;background:#f7f6ff;color:#5548e8}
+.progress{height:8px;background:#f0f0f2}
+.progress span{background:#16b889}
+.progress-number{color:#25262a}
+.progress-bubble{background:#f0efff;color:#5548e8}
+.week-mini span i{background:#e8e6fb}
+.inspiration-panel{background:#fff}
+.inspiration-panel h3{color:#3b3c42}
+.mini-resource{border-color:#eee}
+.feature-card,.card{border-color:#e5e5e8;border-radius:14px;box-shadow:0 1px 2px #11111105}
+.feature-card .bigicon{background:#f0efff;color:#5548e8}
+.field{border-color:#e4e4e9;border-radius:10px}
+.field:focus,.search:focus{border-color:#9a91f1;box-shadow:0 0 0 3px #5548e81a}
+.mobile-dock{border-color:#e7e7eb;background:#ffffffed;box-shadow:0 8px 28px #11111114}
+.mobile-dock button.active{background:#f0efff;color:#5548e8;box-shadow:none}
+@media(max-width:1100px){.app{grid-template-columns:250px minmax(0,1fr)}.dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{width:min(84vw,302px);background:#fff;color:#555;border-right:1px solid #e5e5e8}
+ .brand{padding-bottom:20px;color:#202124}
+ .nav-label{color:#92949a}
+ .nav button{color:#5e6066}
+ .nav button.active{background:#f0efff;color:#5145df;box-shadow:none}
+ .topbar{height:62px;padding:0 13px;background:#fff}
+ .mobile-menu{border-color:#e5e5e8;background:#fff;color:#5145df}
+ .theme-switch{display:none}
+ .content{padding:22px 14px calc(112px + env(safe-area-inset-bottom))}
+ .dash-intro{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:15px}
+ .dash-intro h1{font-size:25px}
+ .dash-date{padding:6px 9px;font-size:10px}
+ .dash-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+ .dash-stat{padding:14px;border-radius:12px}
+ .dash-stat-value{font-size:25px}
+ .dash-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+ .dash-primary-column,.dash-side-column{display:grid;gap:11px}
+ .today-panel,.dash-focus-panel,.dash-primary-column>section:nth-child(2),.consistency-panel,.inspiration-panel,.resource-mini-panel{grid-column:auto;grid-row:auto}
+ .dash-panel{padding:16px;border-radius:13px}
+ .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .task{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Mobile navigation must remain an off-canvas overlay, not a grid-flow item. */
+@media(max-width:760px){
+ .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,302px);height:100dvh;z-index:30;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(-110%);transition:transform .26s var(--ease);box-shadow:18px 0 50px #08122838;overscroll-behavior:contain}
+ .sidebar.open{transform:translateX(0)}
+ .mobile-scrim{display:block;position:fixed;inset:0;z-index:25;border:0;background:#141e1c6b;opacity:0;pointer-events:none;transition:opacity .2s}
+ body.menu-open .mobile-scrim{opacity:1;pointer-events:auto}
+ .main{display:block;min-width:0;width:100%}
+ .topbar{position:sticky;top:0;z-index:20;width:100%;height:62px}
+}
+
+
+/* === Global reference-system polish: every page, not only dashboard === */
+:root{--green:#5548e8;--green-soft:#f0efff;--line:#e5e5e8;--muted:#777a80}
+@media(hover:hover) and (pointer:fine){
+  .sidebar .nav button:hover,
+  .sidebar .nav button:focus-visible{
+    background:#f0efff!important;
+    border-color:#e7e4ff!important;
+    color:#5145df!important;
+    box-shadow:none!important;
+  }
+  .sidebar .nav button.active,
+  .sidebar .nav button.active:hover,
+  .sidebar .nav button.active:focus-visible{
+    background:#f0efff!important;
+    border-color:#e7e4ff!important;
+    color:#5145df!important;
+    box-shadow:inset 3px 0 #5548e8!important;
+  }
+  .feature-card:hover,.resource:hover,.quick:hover,.launch-tile:hover{
+    border-color:#d7d2ff!important;
+    box-shadow:0 5px 18px #5145e50d!important;
+  }
+  .feature-card:hover,.resource:hover,.quick:hover,.launch-tile:hover{
+    color:inherit!important;
+  }
+  .feature-card:hover h3,.feature-card:hover p,
+  .resource:hover .resource-info strong,.resource:hover .resource-info span{
+    color:inherit;
+  }
+}
+.sidebar .nav button{color:#5e6066}
+.sidebar .nav button.active{background:#f0efff;border-color:#e7e4ff;color:#5145df;box-shadow:inset 3px 0 #5548e8}
+.page-title{margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-title .eyebrow{margin:0 0 8px;color:#786bd0;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.page-title h1{margin:0 0 7px;color:#25233b;font-size:clamp(28px,2.3vw,36px);font-weight:750;letter-spacing:-1.05px;line-height:1.16}
+.page-title p{max-width:760px;color:#777a80;font-size:14px;line-height:1.55}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:10px;margin:0 0 18px}
+.toolbar .field{width:100%;min-height:46px;border:1px solid #e8e7ed;border-radius:12px;background:#fff;color:#303136;font-size:14px;box-shadow:0 1px 2px #11111105}
+.toolbar .field:focus,.field:focus,.search:focus{border-color:#a69df4;box-shadow:0 0 0 3px #5548e81a;outline:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{min-height:190px;padding:20px;border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105;transition:border-color .16s,box-shadow .16s,transform .16s}
+.feature-card .bigicon{width:48px;height:48px;margin-bottom:14px;border-radius:13px;background:#f0efff;color:#5548e8}
+.feature-card h3{color:#292833;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.feature-card p{color:#777a80;font-size:13px;line-height:1.6}
+.feature-card a,.feature-card button{color:#5548e8}
+.resource{border-color:#e8e7ed;border-radius:12px;background:#fff}
+.resource-icon{background:#f0efff;color:#5548e8}
+.resource a{color:#5548e8}
+.section-head h2,.card h2{color:#292833}
+.tag{border-radius:8px;background:#f0efff;color:#5548e8}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .toolbar{grid-template-columns:minmax(0,1fr)}
+  .page-title{margin-bottom:17px!important}
+  .page-title h1{font-size:27px}
+  .page-title p{font-size:13px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:11px}
+  .feature-card{min-height:0;padding:17px}
+}
+
+
+/* === Reference screenshot fidelity: shared application shell === */
+:root{--green:#5548e8;--green-soft:#f0efff;--line:#e5e5e8;--muted:#777a80}
+html,body{background:#fafafa;color:#202124}
+.app{grid-template-columns:302px minmax(0,1fr);background:#fafafa}
+.sidebar{width:auto;min-width:0;height:100vh;position:sticky;top:0;padding:14px 10px;background:#fff;border-right:1px solid #e5e5e8;color:#5e6066;box-shadow:none;overflow-y:auto}
+.brand{height:52px;display:flex;align-items:center;gap:11px;padding:0 6px 12px;margin-bottom:10px;color:#202124;font-size:17px;font-weight:700;letter-spacing:-.35px}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#5548e8;color:#fff;font-size:13px;font-weight:800}
+.nav-label{padding:15px 12px 7px;color:#92949a;font-size:10px;font-weight:750;letter-spacing:1px}
+.nav{display:grid;gap:3px;margin-bottom:2px}
+.sidebar .nav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#5e6066;text-align:left;font-size:13px;font-weight:500;box-shadow:none;transform:none;transition:background .16s,color .16s}
+.sidebar .nav button .ico{width:22px;flex:0 0 22px;text-align:center;color:inherit;font-size:17px}
+.sidebar .nav button:hover,.sidebar .nav button:focus-visible{background:#f0efff!important;border-color:#f0efff!important;color:#5145df!important;box-shadow:none!important;transform:none!important;outline:none}
+.sidebar .nav button.active,.sidebar .nav button.active:hover,.sidebar .nav button.active:focus-visible{background:#f0efff!important;border-color:#f0efff!important;color:#5145df!important;box-shadow:none!important;font-weight:650}
+.sidebar-bottom{margin-top:auto;padding:14px 11px 0;border-top:1px solid #eee;color:#96989e;font-size:10px;line-height:1.6}
+.main{min-width:0;background:#fafafa}
+.topbar{height:66px;padding:0 24px;border-bottom:1px solid #e5e5e8;background:#fff}
+.crumb{font-size:16px;font-weight:650;color:#202124;letter-spacing:-.2px}
+.content{max-width:none;padding:36px clamp(20px,2.2vw,40px) 56px}
+.page-title{margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-title .eyebrow{margin:0 0 8px;color:#786bd0;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.page-title h1{margin:0 0 6px;color:#202124;font-size:27px;font-weight:700;letter-spacing:-.7px;line-height:1.2}
+.page-title p{max-width:760px;margin:0;color:#777a80;font-size:13px;line-height:1.5}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:10px;margin:0 0 18px}
+.toolbar .field{width:100%;min-height:46px;border:1px solid #e5e5e8;border-radius:12px;background:#fff;color:#303136;font-size:13px;box-shadow:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{min-height:175px;padding:19px;border:1px solid #e5e5e8;border-radius:15px;background:#fff;box-shadow:0 1px 2px #11111105}
+.feature-card .bigicon{width:43px;height:43px;margin-bottom:12px;border-radius:13px;background:#f0efff;color:#5548e8}
+.feature-card h3{color:#292833;font-size:15px;font-weight:700}
+.feature-card p{color:#777a80;font-size:12px;line-height:1.6}
+@media(max-width:1100px){.app{grid-template-columns:250px minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,302px);height:100dvh;z-index:30;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(-110%);transition:transform .26s var(--ease);box-shadow:18px 0 50px #08122838}
+ .sidebar.open{transform:translateX(0)}
+ .main{display:block;width:100%;min-width:0}
+ .topbar{position:sticky;top:0;z-index:20;width:100%;height:62px;padding:0 13px}
+ .content{padding:22px 14px calc(112px + env(safe-area-inset-bottom))}
+ .page-title h1{font-size:25px}
+ .toolbar{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr);gap:11px}
+ .feature-card{min-height:0;padding:17px}
+}
+
+
+/* === Theme control: one compact three-segment picker === */
+.theme-switch{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:center!important;
+ gap:3px!important;
+ width:210px!important;
+ min-width:210px!important;
+ padding:4px!important;
+ border:1px solid #e5e7eb!important;
+ border-radius:12px!important;
+ background:#f3f4f6!important;
+ box-shadow:inset 0 1px 2px #1118270a!important;
+}
+.theme-choice{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ min-height:32px!important;
+ padding:6px 8px!important;
+ border:0!important;
+ border-radius:8px!important;
+ background:transparent!important;
+ color:#596273!important;
+ font-size:11px!important;
+ font-weight:650!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+.theme-choice[aria-pressed="true"]{
+ background:#fff!important;
+ color:#5145df!important;
+ box-shadow:0 1px 4px #11182718!important;
+}
+.theme-choice:focus-visible{outline:2px solid #6558e8!important;outline-offset:2px!important}
+/* Night mode is a deliberate, high-contrast neutral theme, not purple-grey overlays. */
+html[data-theme="night"]{color-scheme:dark;--bg:#0f172a;--white:#172033;--ink:#f8fafc;--muted:#b6c2d2;--line:#334155;--green-soft:#25264a}
+html[data-theme="night"] body,
+html[data-theme="night"] .main,
+html[data-theme="night"] .content{background:#0f172a!important;color:#f8fafc!important}
+html[data-theme="night"] .sidebar{background:#111827!important;color:#e5e7eb!important;border-color:#293548!important}
+html[data-theme="night"] .brand{color:#f8fafc!important}
+html[data-theme="night"] .nav-label{color:#94a3b8!important}
+html[data-theme="night"] .sidebar .nav button{color:#cbd5e1!important;background:transparent!important}
+html[data-theme="night"] .sidebar .nav button:hover,
+html[data-theme="night"] .sidebar .nav button:focus-visible,
+html[data-theme="night"] .sidebar .nav button.active{background:#29264d!important;color:#c4baff!important;border-color:#393365!important}
+html[data-theme="night"] .sidebar-bottom{color:#94a3b8!important;border-color:#334155!important}
+html[data-theme="night"] .topbar{background:#111827!important;border-color:#334155!important;color:#f8fafc!important}
+html[data-theme="night"] .crumb,
+html[data-theme="night"] .page-title h1,
+html[data-theme="night"] .dash-intro h1,
+html[data-theme="night"] .dash-panel h2,
+html[data-theme="night"] .card h2,
+html[data-theme="night"] .feature-card h3,
+html[data-theme="night"] .market-card h3,
+html[data-theme="night"] .market-product h3{color:#f8fafc!important}
+html[data-theme="night"] .page-title p,
+html[data-theme="night"] .dash-intro p,
+html[data-theme="night"] .dash-stat-label,
+html[data-theme="night"] .dash-stat-foot,
+html[data-theme="night"] .feature-card p,
+html[data-theme="night"] .market-card p,
+html[data-theme="night"] .market-product p,
+html[data-theme="night"] .subtle{color:#c0cada!important}
+html[data-theme="night"] .dash-stat,
+html[data-theme="night"] .dash-panel,
+html[data-theme="night"] .card,
+html[data-theme="night"] .feature-card,
+html[data-theme="night"] .market-card,
+html[data-theme="night"] .market-product,
+html[data-theme="night"] .market-metric,
+html[data-theme="night"] .student-tool-card,
+html[data-theme="night"] .consistency-panel,
+html[data-theme="night"] .inspiration-panel,
+html[data-theme="night"] .resource-card,
+html[data-theme="night"] .resource-item{
+ background:#1e293b!important;
+ color:#f8fafc!important;
+ border:1px solid #334155!important;
+ box-shadow:0 2px 8px #02061730!important;
+}
+html[data-theme="night"] .dash-intro{background:#1e293b!important;border:1px solid #334155!important;box-shadow:none!important}
+html[data-theme="night"] .field,
+html[data-theme="night"] input,
+html[data-theme="night"] select,
+html[data-theme="night"] textarea,
+html[data-theme="night"] .search{background:#111c2e!important;color:#f8fafc!important;border-color:#475569!important}
+html[data-theme="night"] input::placeholder,
+html[data-theme="night"] textarea::placeholder{color:#94a3b8!important}
+html[data-theme="night"] .btn.secondary,
+html[data-theme="night"] .btn.ghost,
+html[data-theme="night"] .signout-btn{background:#263449!important;color:#f8fafc!important;border-color:#475569!important}
+html[data-theme="night"] .theme-switch{background:#0b1220!important;border-color:#475569!important}
+html[data-theme="night"] .theme-choice{background:transparent!important;color:#cbd5e1!important}
+html[data-theme="night"] .theme-choice[aria-pressed="true"]{background:#5145df!important;color:#fff!important;box-shadow:none!important}
+html[data-theme="night"] .mobile-dock,
+html[data-theme="night"] .more-sheet{background:#111827!important;border-color:#334155!important}
+html[data-theme="night"] .mobile-dock button{color:#cbd5e1!important}
+html[data-theme="night"] .mobile-dock button.active{background:#29264d!important;color:#c4baff!important}
+@media(max-width:760px){
+ .theme-switch{display:grid!important;width:108px!important;min-width:108px!important;padding:3px!important;gap:2px!important}
+ .theme-choice{min-height:30px!important;padding:4px 2px!important;font-size:0!important}
+ .theme-choice::before{font-size:15px!important;line-height:1!important}
+ .theme-choice[data-theme-choice="default"]::before{content:"D"}
+ .theme-choice[data-theme-choice="day"]::before{content:"☀"}
+ .theme-choice[data-theme-choice="night"]::before{content:"☾"}
+ .top-actions{gap:6px!important}
+}
+@media(max-width:390px){
+ .theme-switch{width:96px!important;min-width:96px!important}
+ .topbar{gap:4px!important}
+ .crumb{font-size:11px!important}
+}
+
+
+/* === Final dashboard polish: connected theme selector + complete night surfaces === */
+html,body{min-height:100%;background:var(--bg,#fafafa)}
+#studentApp.app{min-height:100vh;align-items:stretch}
+#studentApp .sidebar{align-self:start;position:sticky;top:0;height:100vh;min-height:100vh;overflow-y:auto}
+.theme-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;width:210px!important;min-width:210px!important;padding:3px!important;border:1px solid var(--line,#e5e7eb)!important;border-radius:12px!important;background:var(--white,#fff)!important;box-shadow:inset 0 1px 2px #1118270a!important;overflow:hidden}
+.theme-choice{min-width:0!important;min-height:32px!important;padding:6px 5px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--muted,#596273)!important;font-size:11px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important}
+.theme-choice[aria-pressed="true"]{background:var(--green-soft,#f0efff)!important;color:var(--green,#5145e5)!important;box-shadow:none!important}
+@media(max-width:760px){
+ .theme-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:174px!important;min-width:174px!important;padding:3px!important;gap:0!important}
+ .theme-choice{min-height:30px!important;padding:5px 2px!important;font-size:9px!important}
+ .theme-choice::before{content:none!important;display:none!important}
+}
+@media(max-width:480px){.topbar .crumb{display:none!important}.top-actions{gap:5px!important}}
+html[data-theme="night"]{
+ color-scheme:dark;
+ --bg:#0f172a;--white:#172033;--ink:#f8fafc;--muted:#b6c2d2;--line:#334155;--green-soft:#25264a;
+}
+html[data-theme="night"] body,
+html[data-theme="night"] #studentApp,
+html[data-theme="night"] #studentApp .main,
+html[data-theme="night"] #studentApp .content{background:#0f172a!important;color:#f8fafc!important}
+html[data-theme="night"] #studentApp .sidebar{background:#111827!important;color:#e5e7eb!important;border-color:#293548!important}
+html[data-theme="night"] #studentApp .brand{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .nav-label{color:#94a3b8!important}
+html[data-theme="night"] #studentApp .sidebar .nav button{color:#cbd5e1!important;background:transparent!important}
+html[data-theme="night"] #studentApp .sidebar .nav button:hover,
+html[data-theme="night"] #studentApp .sidebar .nav button:focus-visible,
+html[data-theme="night"] #studentApp .sidebar .nav button.active{background:#29264d!important;color:#c4baff!important;border-color:#393365!important}
+html[data-theme="night"] #studentApp .sidebar-bottom{color:#94a3b8!important;border-color:#334155!important}
+html[data-theme="night"] #studentApp .topbar{background:#111827!important;border-color:#334155!important;color:#f8fafc!important}
+html[data-theme="night"] #studentApp .crumb,
+html[data-theme="night"] #studentApp .dash-intro h1,
+html[data-theme="night"] #studentApp .dash-panel h2,
+html[data-theme="night"] #studentApp .card h2,
+html[data-theme="night"] #studentApp .feature-card h3,
+html[data-theme="night"] #studentApp .market-card h3{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-intro,
+html[data-theme="night"] #studentApp .dash-stat,
+html[data-theme="night"] #studentApp .dash-panel,
+html[data-theme="night"] #studentApp .card,
+html[data-theme="night"] #studentApp .feature-card,
+html[data-theme="night"] #studentApp .market-card,
+html[data-theme="night"] #studentApp .market-product{background:#1e293b!important;border-color:#3b4a60!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .launch-tile,
+html[data-theme="night"] #studentApp .launch-tile.tile-lilac,
+html[data-theme="night"] #studentApp .launch-tile.tile-peach,
+html[data-theme="night"] #studentApp .launch-tile.tile-blue,
+html[data-theme="night"] #studentApp .launch-tile.tile-mint{background:#263449!important;border:1px solid #475569!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .launch-tile strong,
+html[data-theme="night"] #studentApp .launch-tile .launch-arrow{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .launch-tile small,
+html[data-theme="night"] #studentApp .dash-stat-label,
+html[data-theme="night"] #studentApp .dash-stat-foot,
+html[data-theme="night"] #studentApp .dash-panel p,
+html[data-theme="night"] #studentApp .feature-card p,
+html[data-theme="night"] #studentApp .market-card p,
+html[data-theme="night"] #studentApp .subtle,
+html[data-theme="night"] #studentApp .panel-caption{color:#b6c2d2!important}
+html[data-theme="night"] #studentApp .launch-icon,
+html[data-theme="night"] #studentApp .stat-symbol{background:#37345e!important;color:#c4baff!important}
+html[data-theme="night"] #studentApp .task,
+html[data-theme="night"] #studentApp .task-row,
+html[data-theme="night"] #studentApp .empty,
+html[data-theme="night"] #studentApp .mini-resource{background:#172033!important;border-color:#3b4a60!important;color:#e2e8f0!important}
+html[data-theme="night"] #studentApp .dash-add-task,
+html[data-theme="night"] #studentApp .dash-focus-settings,
+html[data-theme="night"] #studentApp .btn.secondary,
+html[data-theme="night"] #studentApp .btn.ghost{background:#263449!important;border:1px solid #475569!important;color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-add-task:hover,
+html[data-theme="night"] #studentApp .dash-focus-settings:hover{background:#33445f!important}
+html[data-theme="night"] #studentApp .field,
+html[data-theme="night"] #studentApp .search,
+html[data-theme="night"] #studentApp input,
+html[data-theme="night"] #studentApp select,
+html[data-theme="night"] #studentApp textarea{background:#172033!important;color:#f8fafc!important;border-color:#475569!important}
+html[data-theme="night"] #studentApp .theme-switch{background:#0b1220!important;border-color:#475569!important}
+html[data-theme="night"] #studentApp .theme-choice{background:transparent!important;color:#cbd5e1!important}
+html[data-theme="night"] #studentApp .theme-choice[aria-pressed="true"]{background:#5145df!important;color:#fff!important}
+html[data-theme="night"] #studentApp .mobile-dock,
+html[data-theme="night"] #studentApp .more-sheet{background:#111827!important;border-color:#334155!important}
+html[data-theme="night"] #studentApp .mobile-dock button{color:#cbd5e1!important}
+html[data-theme="night"] #studentApp .mobile-dock button.active{background:#29264d!important;color:#c4baff!important}
+html[data-theme="night"] #studentApp .dash-focus-time{color:#f8fafc!important}
+
+
+/* Mobile drawer must override desktop sticky sidebar; otherwise its 100vh box pushes the header below the fold. */
+@media(max-width:760px){
+ html #studentApp.app{display:block!important}
+ html #studentApp .sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(84vw,310px)!important;height:100dvh!important;min-height:100dvh!important;z-index:90!important;transform:translateX(-110%)!important;transition:transform .25s!important}
+ html #studentApp .sidebar.open{transform:translateX(0)!important}
+ html #studentApp .main{display:block!important;width:100%!important;min-height:100dvh!important;margin:0!important}
+ html #studentApp .topbar{position:sticky!important;top:0!important;width:100%!important}
+}
+
+
+/* === Night theme contrast and one-piece appearance segmented control === */
+#studentApp .theme-switch{
+ display:flex!important;flex:0 0 246px!important;width:246px!important;min-width:246px!important;
+ align-items:stretch!important;gap:0!important;padding:3px!important;overflow:hidden!important;
+ border:1px solid var(--line,#d9dce5)!important;border-radius:14px!important;
+ background:var(--white,#fff)!important;box-shadow:0 2px 7px #1118270a!important
+}
+#studentApp .theme-choice{
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:36px!important;margin:0!important;padding:7px 8px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:var(--muted,#626779)!important;font-size:12px!important;font-weight:700!important;
+ line-height:1!important;white-space:nowrap!important;box-shadow:none!important
+}
+#studentApp .theme-choice+ .theme-choice{border-left:1px solid var(--line,#e6e8ef)!important}
+#studentApp .theme-choice[aria-pressed="true"]{
+ border-radius:10px!important;border-left-color:transparent!important;
+ background:#5748e8!important;color:#fff!important;box-shadow:0 2px 5px #5748e83d!important
+}
+#studentApp .theme-choice[aria-pressed="true"]+ .theme-choice{border-left-color:transparent!important}
+@media(max-width:760px){
+ #studentApp .theme-switch{flex:0 0 204px!important;width:204px!important;min-width:204px!important;padding:3px!important;gap:0!important}
+ #studentApp .theme-choice{min-height:32px!important;padding:6px 4px!important;font-size:10px!important}
+ #studentApp .theme-choice::before{content:none!important;display:none!important}
+}
+@media(max-width:390px){
+ #studentApp .theme-switch{flex-basis:186px!important;width:186px!important;min-width:186px!important}
+ #studentApp .theme-choice{font-size:9px!important}
+}
+/* Night palette: every dashboard data value and supporting surface must remain readable. */
+html[data-theme="night"] #studentApp .dash-stat-value,
+html[data-theme="night"] #studentApp .dash-focus-time,
+html[data-theme="night"] #studentApp .dash-stat .value,
+html[data-theme="night"] #studentApp .stat-value{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-stat-label{color:#d5deeb!important}
+html[data-theme="night"] #studentApp .dash-stat-foot{color:#aebbd0!important}
+html[data-theme="night"] #studentApp .dash-date{color:#d4dbea!important;background:#29364b!important;border:1px solid #46566d!important;border-radius:12px!important;padding:9px 13px!important}
+html[data-theme="night"] #studentApp .dash-intro{background:linear-gradient(120deg,#1d293b,#202b40 65%,#27324a)!important;border:1px solid #40516a!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-intro h1,
+html[data-theme="night"] #studentApp .dash-intro h1 em{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-intro p{color:#c1ccdc!important}
+html[data-theme="night"] #studentApp .dash-stat{background:#1e293b!important;border:1px solid #40516a!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-panel{background:#1e293b!important;border:1px solid #40516a!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .dash-panel h2{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .dash-panel p,
+html[data-theme="night"] #studentApp .dash-panel .panel-caption{color:#b8c5d7!important}
+html[data-theme="night"] #studentApp .launch-tile,
+html[data-theme="night"] #studentApp .launch-tile.tile-lilac,
+html[data-theme="night"] #studentApp .launch-tile.tile-peach,
+html[data-theme="night"] #studentApp .launch-tile.tile-blue,
+html[data-theme="night"] #studentApp .launch-tile.tile-mint{background:#263449!important;border:1px solid #475a73!important;color:#f8fafc!important;box-shadow:none!important}
+html[data-theme="night"] #studentApp .launch-tile strong,
+html[data-theme="night"] #studentApp .launch-tile .launch-arrow{color:#f8fafc!important}
+html[data-theme="night"] #studentApp .launch-tile small{color:#c1ccdc!important}
+html[data-theme="night"] #studentApp .launch-icon,
+html[data-theme="night"] #studentApp .stat-symbol{background:#37345e!important;color:#d5ccff!important}
+html[data-theme="night"] #studentApp .dash-add-task,
+html[data-theme="night"] #studentApp .dash-focus-settings,
+html[data-theme="night"] #studentApp .dash-panel .btn.secondary,
+html[data-theme="night"] #studentApp .dash-panel .btn.ghost{background:#29384e!important;border:1px solid #4a5d77!important;color:#f8fafc!important}
+html[data-theme="night"] #studentApp .task,
+html[data-theme="night"] #studentApp .task-row,
+html[data-theme="night"] #studentApp .empty{background:#172235!important;border-color:#40516a!important;color:#e8eef7!important}
+
+
+/* === Appearance picker: one continuous pill, not three detached button cards === */
+html body #studentApp .topbar .top-actions .theme-switch{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;
+ flex:0 0 252px!important;width:252px!important;min-width:252px!important;height:44px!important;
+ gap:0!important;padding:3px!important;overflow:hidden!important;
+ border:1px solid #dedee8!important;border-radius:999px!important;
+ background:#f4f3f8!important;box-shadow:inset 0 1px 2px #17152a0d!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;height:36px!important;min-height:36px!important;
+ margin:0!important;padding:0 9px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#686777!important;box-shadow:none!important;
+ font-size:12px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice+ .theme-choice{border-left:1px solid #dedee8!important}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]{
+ border:0!important;border-radius:999px!important;background:#5748e8!important;color:#fff!important;
+ box-shadow:0 1px 4px #5748e83b!important
+}
+html body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]+ .theme-choice{border-left-color:transparent!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch{
+ background:#1e293b!important;border-color:#475569!important
+}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice{color:#d2d9e5!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice+ .theme-choice{border-left-color:#475569!important}
+html[data-theme="night"] body #studentApp .topbar .top-actions .theme-switch .theme-choice[aria-pressed="true"]{background:#6656ed!important;color:#fff!important}
+@media(max-width:760px){
+ html body #studentApp .topbar .top-actions .theme-switch{
+  flex:0 0 216px!important;width:216px!important;min-width:216px!important;height:38px!important;padding:3px!important;gap:0!important
+ }
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice{
+  flex:1 1 0!important;width:auto!important;height:30px!important;min-height:30px!important;
+  padding:0 4px!important;font-size:10px!important
+ }
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice::before{content:none!important;display:none!important}
+}
+@media(max-width:390px){
+ html body #studentApp .topbar .top-actions .theme-switch{flex-basis:192px!important;width:192px!important;min-width:192px!important}
+ html body #studentApp .topbar .top-actions .theme-switch .theme-choice{font-size:9px!important}
+}
+
+</style>
+<script>/* Apply the saved theme before first paint. */(function(){try{var t=localStorage.getItem('studentHubTheme');if(!['default','day','night'].includes(t))t='default';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','default')}})();</script></head>
+<body>
+<div class="auth-screen" id="authScreen">
+ <div class="auth-card"><div class="auth-visual"><div class="auth-visual-top"><span class="auth-brand-mark">S</span><span>STUDENT HUB</span></div><div class="auth-visual-content"><span class="auth-visual-kicker">A LITTLE MORE FOCUS.</span><h2>Make room<br>for <i>what's next.</i></h2><p>Your personal space to learn, plan and make steady progress.</p><div class="auth-visual-art"><div class="art-card art-card-back"><span>✦</span><b>LEARN</b><small>Every day counts</small></div><div class="art-card art-card-front"><span class="art-check">✓</span><b>Today's goals</b><div class="art-line"></div><div class="art-line short"></div><div class="art-line"></div></div><div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div></div></div></div><div class="auth-form-panel"><div class="auth-brand"><span class="auth-brand-mark">S</span> Student Hub</div><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><h1 id="authTitle">Welcome back</h1><p id="authSubtitle">Log in to access your student dashboard and keep your data synced.</p><div class="auth-tabs"><button type="button" class="active" id="loginTab">Log in</button><button type="button" id="signupTab">Sign up</button></div><form id="authForm"><div class="form-row hidden" id="nameRow"><label for="authName">Full name</label><input class="field" id="authName" maxlength="60" autocomplete="name" placeholder="Your name"></div><div class="form-row"><label for="authEmail">Email address</label><input class="field" id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="form-row"><label for="authPassword">Password</label><div class="password-wrap"><input class="field" id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button></div></div><button class="btn" id="authSubmit" type="submit">Log in</button><div class="auth-message" id="authMessage" role="status"></div></form><div class="auth-foot">Your account is private. Your planner and profile are stored securely under your account. Never share your password.</div></div>
+</div>
+</div>
+<div class="confirm-overlay hidden" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+ <div class="confirm-card">
+  <button class="confirm-close" type="button" id="confirmClose" aria-label="Close confirmation">×</button>
+  <div class="confirm-icon" aria-hidden="true">✉</div>
+  <h2 id="confirmTitle">Check your inbox</h2>
+  <p>We’ve sent a confirmation link to your email. Open that message and confirm your address to activate your Student Hub account.</p>
+  <div class="confirm-email" id="confirmEmail"></div>
+  <div class="confirm-actions">
+   <button class="btn" type="button" id="confirmDone">Got it</button>
+   <button class="confirm-resend" type="button" id="resendConfirm">Resend confirmation email</button>
+  </div>
+  <p class="confirm-note">Can’t find it? Check your spam or promotions folder. The link may expire.</p>
+ </div>
+</div>
+
+<div class="app hidden" id="studentApp">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">SH</span> Student Hub</div>
+  <div class="nav-label">OVERVIEW</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="planner"><span class="ico">☑</span>Productivity &amp; Planner</button>
+  </nav>
+  <div class="nav-label">ACADEMICS</div>
+  <nav class="nav">
+    <button data-page="learn"><span class="ico">▤</span>Learning Hub</button>
+    <button data-page="practice"><span class="ico">⌁</span>Aptitude &amp; Practice</button>
+    <button data-page="upsc"><span class="ico">▣</span>UPSC Preparation</button>
+  </nav>
+  <div class="nav-label">CAREER</div>
+  <nav class="nav">
+    <button data-page="career"><span class="ico">♧</span>Career &amp; Jobs</button>
+    <button data-page="opportunities"><span class="ico">♙</span>Scholarships</button>
+  </nav>
+  <div class="nav-label">ECOSYSTEM</div>
+  <nav class="nav">
+    <button data-page="tools"><span class="ico">⌘</span>Calculators &amp; Tools</button>
+    <button data-page="markets"><span class="ico">⌁</span>Stocks &amp; Markets</button>
+    <button data-page="profile"><span class="ico">◎</span>Profile &amp; Settings</button>
+  </nav>
+  <div class="sidebar-bottom">A clearer path to your next goal.<br>Built for students, by design.</div>
+</aside>
+<button class="mobile-scrim" id="mobileScrim" aria-label="Close navigation"></button>
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" id="menuBtn">☰</button><div class="crumb" id="crumb">Overview</div>
+  <div class="top-actions"><div class="theme-switch" role="group" aria-label="Choose appearance"><button type="button" class="theme-choice" data-theme-choice="default" aria-pressed="true" title="Restore default theme">Default</button><button type="button" class="theme-choice" data-theme-choice="day" aria-pressed="false" title="Use day theme">☀ Day</button><button type="button" class="theme-choice" data-theme-choice="night" aria-pressed="false" title="Use night theme">☾ Night</button></div><input class="search" id="globalSearch" placeholder="Search resources..." aria-label="Search resources"><div class="user-menu"><span class="user-email" id="userEmail"></span><button class="signout-btn" id="signOutBtn">Log out</button><button type="button" class="avatar" id="avatar" aria-label="Open and edit my profile" title="My profile">S</button></div></div>
+</header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+  <div class="dash-intro">
+    <div class="dash-intro-copy"><span class="eyebrow">YOUR STUDY SPACE</span><h1>Good things happen<br><em>one session at a time.</em></h1><p>Keep your learning, goals and next steps in one calm place.</p><div class="dash-hero-actions"><button class="btn" data-go="planner">Plan my day <span>↗</span></button><button class="hero-link" data-go="practice">Start a quick quiz <span>→</span></button></div></div>
+    <div class="dash-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core"><span>✦</span><b>STAY<br>CURIOUS</b></div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span></div>
+    <div class="dash-date" id="today"></div>
+  </div>
+  <div class="dash-stat-row">
+    <div class="dash-stat"><div class="dash-stat-label"><span class="stat-symbol symbol-purple">✓</span>Completed</div><div class="dash-stat-value" id="statDone">0</div><div class="dash-stat-foot">Tasks finished</div></div>
+    <div class="dash-stat"><div class="dash-stat-label"><span class="stat-symbol symbol-orange">◷</span>In progress</div><div class="dash-stat-value" id="statPending">0</div><div class="dash-stat-foot">Tasks still to do</div></div>
+    <div class="dash-stat"><div class="dash-stat-label"><span class="stat-symbol symbol-blue">▤</span>Resources</div><div class="dash-stat-value">20<span class="stat-plus">+</span></div><div class="dash-stat-foot">Free learning links</div></div>
+    <div class="dash-stat"><div class="dash-stat-label"><span class="stat-symbol symbol-green">◉</span>Focus sessions</div><div class="dash-stat-value" id="statSessions">0</div><div class="dash-stat-foot">Completed on this device</div></div>
+  </div>
+  <div class="dash-workspace">
+    <div class="dash-primary-column">
+      <section class="dash-panel today-panel"><div class="dash-panel-head"><div><span class="eyebrow">YOUR NEXT STEPS</span><h2>Today's plan</h2></div><button class="icon-action" data-go="planner" aria-label="Manage study plan">↗</button></div><div id="dashboardTasks" class="task-list"><div class="empty">No tasks yet. Add your first task in Study Planner.</div></div><button class="dash-add-task" data-go="planner"><span>＋</span> Add a task to your day</button></section>
+      <section class="dash-panel"><div class="dash-panel-head"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Quick launch</h2></div><span class="panel-caption">Your toolkit</span></div><div class="launch-grid">
+        <button class="launch-tile tile-lilac" data-go="learn"><span class="launch-icon">▤</span><strong>Explore learning</strong><small>Courses & resources</small><span class="launch-arrow">↗</span></button>
+        <button class="launch-tile tile-peach" data-go="practice"><span class="launch-icon">✎</span><strong>Practice skills</strong><small>Aptitude & quizzes</small><span class="launch-arrow">↗</span></button>
+        <button class="launch-tile tile-blue" data-go="tools"><span class="launch-icon">∑</span><strong>Study tools</strong><small>CGPA & focus timer</small><span class="launch-arrow">↗</span></button>
+        <button class="launch-tile tile-mint" data-go="career"><span class="launch-icon">↗</span><strong>Career prep</strong><small>Jobs & interviews</small><span class="launch-arrow">↗</span></button>
+      </div></section>
+    </div>
+    <div class="dash-side-column">
+      <section class="dash-panel dash-focus-panel"><div class="dash-panel-head"><div><span class="eyebrow">MAKE A LITTLE PROGRESS</span><h2>Focus sprint</h2></div><span class="focus-live-dot" aria-label="Timer ready"></span></div><div class="dash-focus-time" id="dashFocusTimer">25:00</div><p class="dash-focus-caption" id="dashFocusStatus">One focused block. One small win.</p><div class="dash-focus-actions"><button class="btn" id="dashTimerStart" type="button">Start focus</button><button class="btn secondary" id="dashTimerPause" type="button">Pause</button><button class="btn ghost" id="dashTimerReset" type="button">Reset</button></div><button class="dash-focus-settings" type="button" data-go="tools">Customize focus & break times ↗</button></section>
+      <section class="dash-panel consistency-panel"><div class="dash-panel-head"><div><span class="eyebrow">KEEP IT STEADY</span><h2>Weekly progress</h2></div><span class="progress-bubble">7 days</span></div><div class="progress-number" id="progressText">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div><p>Task completion across your current study plan.</p><div class="week-mini" aria-hidden="true"><span><i></i><small>M</small></span><span><i></i><small>T</small></span><span><i></i><small>W</small></span><span><i></i><small>T</small></span><span><i></i><small>F</small></span><span><i></i><small>S</small></span><span><i></i><small>S</small></span></div></section>
+      <section class="dash-panel inspiration-panel"><div class="inspiration-mark">“</div><span class="eyebrow">A SMALL REMINDER</span><h3>Progress is built by showing up, not by waiting for the perfect day.</h3><div class="inspiration-bottom"><span>YOUR DAILY NOTE</span><span>✦</span></div></section>
+      <section class="dash-panel resource-mini-panel"><div class="dash-panel-head"><div><span class="eyebrow">GOOD PLACES TO START</span><h2>Learn something</h2></div><button class="text-action" data-go="learn">See all</button></div><div class="mini-resource"><span class="mini-resource-icon">💻</span><div><strong>freeCodeCamp</strong><small>Web development</small></div><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="Open freeCodeCamp">↗</a></div><div class="mini-resource"><span class="mini-resource-icon">🎓</span><div><strong>NPTEL</strong><small>Engineering courses</small></div><a href="https://nptel.ac.in/" target="_blank" rel="noopener" aria-label="Open NPTEL">↗</a></div><div class="mini-resource"><span class="mini-resource-icon">📘</span><div><strong>Khan Academy</strong><small>Math & science</small></div><a href="https://www.khanacademy.org/" target="_blank" rel="noopener" aria-label="Open Khan Academy">↗</a></div></section>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-learn">
+ <div class="page-title"><div class="eyebrow">EXPLORE & GROW</div><h1>Learn & Resources</h1><p>Discover reputable learning platforms and open educational resources.</p></div>
+ <div class="toolbar"><input class="field" id="resourceSearch" placeholder="Search courses, topics, platforms..."><select class="field" id="resourceCategory"><option value="all">All categories</option><option>Programming</option><option>Engineering</option><option>School</option><option>Academic</option><option>General</option></select></div>
+ <div class="cards" id="resourceCards"></div>
+ <p class="subtle" style="margin-top:16px">Availability, pricing and certificates are controlled by each provider. Check provider terms before enrolling.</p>
+</section>
+
+<section class="page" id="page-career">
+ <div class="page-title"><div class="eyebrow">PREPARE FOR WHAT'S NEXT</div><h1>Career & Placements</h1><p>Build job-ready skills and explore trusted career preparation platforms.</p></div>
+ <div class="cards" id="careerCards"></div>
+</section>
+
+<section class="page" id="page-practice">
+ <div class="page-title"><div class="eyebrow">PRACTICE MAKES PROGRESS</div><h1>Practice & Quizzes</h1><p>Try a short aptitude quiz. Your score is calculated locally.</p></div>
+ <div class="tool-layout"><div class="card"><div class="section-head"><h2>Quick aptitude quiz</h2><span class="tag" id="quizCount">Question 1 of 5</span></div><h3 id="question" style="font-size:17px;line-height:1.4">Loading question...</h3><div id="options"></div><div class="section-head" style="margin-top:18px"><span class="subtle" id="quizFeedback">Choose one answer.</span><button class="btn" id="nextQuestion">Next question</button></div></div>
+ <div class="card"><h2 style="font-size:16px;margin-top:0">Practice platforms</h2><div class="resource-list">
+ <div class="resource"><div class="resource-icon">🧠</div><div class="resource-info"><strong>IndiaBix</strong><span>Aptitude, reasoning and verbal practice</span></div><a href="https://www.indiabix.com/" target="_blank" rel="noopener">Open ↗</a></div>
+ <div class="resource"><div class="resource-icon">⌨️</div><div class="resource-info"><strong>HackerRank</strong><span>Programming and technical skills</span></div><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">Open ↗</a></div>
+ <div class="resource"><div class="resource-icon">🧩</div><div class="resource-info"><strong>LeetCode</strong><span>Algorithm and coding interview practice</span></div><a href="https://leetcode.com/" target="_blank" rel="noopener">Open ↗</a></div>
+ </div></div></div>
+</section>
+
+<section class="page" id="page-planner">
+ <div class="page-title"><div class="eyebrow">PLAN WITH PURPOSE</div><h1>Study Planner</h1><p>Add tasks, set due dates and track completion. Your tasks stay on this device.</p></div>
+ <div class="tool-layout"><div class="card"><h2 style="font-size:16px;margin-top:0">Add a study task</h2><form id="taskForm"><div class="form-row"><label for="taskTitle">Task name</label><input class="field" id="taskTitle" required maxlength="100" placeholder="e.g. Revise Data Structures"></div><div class="form-row"><label for="taskDate">Due date</label><input class="field" id="taskDate" type="date"></div><div class="form-row"><label for="taskPriority">Priority</label><select class="field" id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div><button class="btn" type="submit">Add task +</button></form></div>
+ <div class="card"><div class="section-head"><h2>Your tasks</h2><select class="field" id="taskFilter" style="padding:7px"><option value="all">All tasks</option><option value="pending">Pending</option><option value="done">Completed</option></select></div><div id="taskList" class="task-list"></div></div></div>
+</section>
+
+<section class="page" id="page-tools">
+ <div class="page-title"><div class="eyebrow">MAKE THE MATH EASIER</div><h1>Calculators & Tools</h1><p>Useful everyday tools for academic planning and focused study.</p></div>
+ <div class="tool-layout">
+ <div class="card"><h2 style="font-size:16px;margin-top:0">CGPA to percentage</h2><p class="subtle">Enter your CGPA and the conversion multiplier prescribed by your institution.</p><div class="form-row"><label>CGPA</label><input class="field" type="number" id="cgpa" min="0" max="10" step=".01" placeholder="e.g. 8.25"></div><div class="form-row"><label>Multiplier</label><input class="field" type="number" id="multiplier" min="1" max="20" step=".01" value="9.5"></div><button class="btn" id="calcCgpa">Calculate</button><div class="result" id="cgpaResult" style="display:none"></div><p class="subtle">There is no universal CGPA conversion formula. Verify your university's official rule.</p></div>
+ <div class="card"><h2 style="font-size:16px;margin-top:0">Pomodoro focus timer</h2><p class="subtle">Set your own focus and break durations, then start your session.</p><div class="timer" id="timer">25:00</div><div class="timer-settings"><div class="form-row"><label for="focusMinutes">Focus (minutes)</label><input class="field" id="focusMinutes" type="number" min="1" max="180" step="1" value="25"></div><div class="form-row"><label for="breakMinutes">Break (minutes)</label><input class="field" id="breakMinutes" type="number" min="1" max="60" step="1" value="5"></div><button class="btn secondary" id="applyTimerSettings" type="button">Apply times</button></div><div class="timer-controls" style="margin-top:14px"><button class="btn" id="timerStart">Start</button><button class="btn secondary" id="timerPause">Pause</button><button class="btn ghost" id="timerReset">Reset</button></div><div class="subtle" style="text-align:center;margin-top:14px" id="timerStatus">Ready when you are.</div></div>
+ <div class="card"><h2 style="font-size:16px;margin-top:0">Percentage calculator</h2><div class="form-row"><label>Marks obtained</label><input class="field" id="marks" type="number" min="0" placeholder="e.g. 425"></div><div class="form-row"><label>Total marks</label><input class="field" id="totalMarks" type="number" min="1" placeholder="e.g. 500"></div><button class="btn" id="calcMarks">Calculate percentage</button><div class="result" id="marksResult" style="display:none"></div></div>
+ <div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">🎓</span><div><h2>Weighted grade calculator</h2><p class="subtle">Combine assignment, project and exam marks using their weights.</p></div></div><div class="student-tool-fields"><div class="form-row"><label for="gradeScore1">Assignment score (%)</label><input class="field" id="gradeScore1" type="number" min="0" max="100" placeholder="e.g. 82"></div><div class="form-row"><label for="gradeWeight1">Weight (%)</label><input class="field" id="gradeWeight1" type="number" min="0" max="100" value="20"></div><div class="form-row"><label for="gradeScore2">Project score (%)</label><input class="field" id="gradeScore2" type="number" min="0" max="100" placeholder="e.g. 90"></div><div class="form-row"><label for="gradeWeight2">Weight (%)</label><input class="field" id="gradeWeight2" type="number" min="0" max="100" value="30"></div><div class="form-row"><label for="gradeScore3">Exam score (%)</label><input class="field" id="gradeScore3" type="number" min="0" max="100" placeholder="e.g. 76"></div><div class="form-row"><label for="gradeWeight3">Weight (%)</label><input class="field" id="gradeWeight3" type="number" min="0" max="100" value="50"></div></div><button class="btn" id="calcWeightedGrade" type="button">Calculate final grade</button><div class="result" id="weightedGradeResult" hidden aria-live="polite"></div><p class="subtle">Weights must total 100%. Use your course's actual grading weights.</p></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">📅</span><div><h2>Exam countdown</h2><p class="subtle">Set an exam date and see how much time remains.</p></div></div><div class="form-row"><label for="examTitle">Exam or deadline</label><input class="field" id="examTitle" maxlength="80" placeholder="e.g. Semester exams"></div><div class="form-row"><label for="examDate">Date</label><input class="field" id="examDate" type="date"></div><button class="btn" id="saveExamCountdown" type="button">Set countdown</button><div class="result" id="examCountdownResult" hidden aria-live="polite"></div><button class="btn ghost small" id="clearExamCountdown" type="button" style="margin-top:8px">Clear date</button></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">📊</span><div><h2>Attendance calculator</h2><p class="subtle">Find your attendance and how many classes you can miss or need to attend.</p></div></div><div class="form-row"><label for="attendanceHeld">Classes held</label><input class="field" id="attendanceHeld" type="number" min="1" step="1" placeholder="e.g. 48"></div><div class="form-row"><label for="attendanceAttended">Classes attended</label><input class="field" id="attendanceAttended" type="number" min="0" step="1" placeholder="e.g. 39"></div><div class="form-row"><label for="attendanceRequired">Required attendance (%)</label><input class="field" id="attendanceRequired" type="number" min="1" max="100" step="1" value="75"></div><button class="btn" id="calcAttendance" type="button">Check attendance</button><div class="result" id="attendanceResult" hidden aria-live="polite"></div><p class="subtle">Mathematical estimate only. Confirm your college's rules and rounding.</p></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">📝</span><div><h2>Quick notes</h2><p class="subtle">A lightweight scratchpad that saves automatically on this browser.</p></div></div><textarea class="field student-notes" id="studentQuickNotes" rows="7" maxlength="12000" placeholder="Capture a concept, reminder or idea…"></textarea><div class="student-notes-footer"><span class="subtle" id="studentNotesCount">0 words · 0 characters</span><span class="subtle" id="studentNotesStatus" aria-live="polite">Saved locally</span></div><div class="student-notes-actions"><button class="btn secondary small" id="copyStudentNotes" type="button">Copy notes</button><button class="btn ghost small" id="clearStudentNotes" type="button">Clear</button></div></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">🧠</span><div><h2>Flashcards</h2><p class="subtle">Create question-and-answer cards and test your recall.</p></div></div><form id="flashcardForm"><div class="form-row"><label for="flashcardFront">Question / term</label><input class="field" id="flashcardFront" maxlength="220" required placeholder="e.g. What is a closure?"></div><div class="form-row"><label for="flashcardBack">Answer / definition</label><textarea class="field" id="flashcardBack" rows="3" maxlength="700" required placeholder="Write a short answer…"></textarea></div><button class="btn secondary" type="submit">＋ Add flashcard</button></form><div class="flashcard-study" id="flashcardStudy"><div class="flashcard-count" id="flashcardCount">0 cards</div><button class="flashcard-face" id="flashcardFlip" type="button" disabled><span class="flashcard-label" id="flashcardSideLabel">YOUR CARDS</span><strong id="flashcardFaceText">Add your first flashcard above.</strong><small id="flashcardFlipHint">Question → tap to reveal answer</small></button><div class="flashcard-actions"><button class="btn secondary small" id="flashcardPrevious" type="button" disabled>← Previous</button><button class="btn ghost small" id="flashcardNext" type="button" disabled>Next →</button><button class="btn ghost small" id="flashcardDelete" type="button" disabled>Delete</button></div></div></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">🎓</span><div><h2>SGPA / CGPA calculator</h2><p class="subtle">Calculate credit-weighted GPA from grade points and course credits.</p></div></div><div class="student-tool-fields"><div class="form-row"><label for="gpaPoint1">Course 1 · grade point</label><input class="field" id="gpaPoint1" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit1">Course 1 · credits</label><input class="field" id="gpaCredit1" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div><div class="form-row"><label for="gpaPoint2">Course 2 · grade point</label><input class="field" id="gpaPoint2" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit2">Course 2 · credits</label><input class="field" id="gpaCredit2" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div><div class="form-row"><label for="gpaPoint3">Course 3 · grade point</label><input class="field" id="gpaPoint3" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit3">Course 3 · credits</label><input class="field" id="gpaCredit3" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div><div class="form-row"><label for="gpaPoint4">Course 4 · grade point</label><input class="field" id="gpaPoint4" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit4">Course 4 · credits</label><input class="field" id="gpaCredit4" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div><div class="form-row"><label for="gpaPoint5">Course 5 · grade point</label><input class="field" id="gpaPoint5" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit5">Course 5 · credits</label><input class="field" id="gpaCredit5" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div><div class="form-row"><label for="gpaPoint6">Course 6 · grade point</label><input class="field" id="gpaPoint6" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div><div class="form-row"><label for="gpaCredit6">Course 6 · credits</label><input class="field" id="gpaCredit6" type="number" min="0" max="30" step="0.5" placeholder="e.g. 3"></div></div><button class="btn" id="calculateGpa" type="button">Calculate SGPA</button><div class="result" id="gpaResult" hidden aria-live="polite"></div><p class="subtle">Enter grade points and credits for each course. Leave unused course rows empty.</p></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">✍️</span><div><h2>Writing & word counter</h2><p class="subtle">Check word count, characters, sentences and estimated reading time.</p></div></div><textarea class="field student-notes" id="writingCounterText" rows="7" maxlength="30000" placeholder="Paste your essay, assignment or answer here…"></textarea><div class="student-tool-fields" style="margin-top:12px"><div class="result" style="display:block"><strong id="writingWords">0</strong><div class="subtle">Words</div></div><div class="result" style="display:block"><strong id="writingCharacters">0</strong><div class="subtle">Characters</div></div><div class="result" style="display:block"><strong id="writingSentences">0</strong><div class="subtle">Sentences</div></div><div class="result" style="display:block"><strong id="writingReadTime">0 min</strong><div class="subtle">Reading time</div></div></div><div class="student-notes-actions" style="margin-top:12px"><button class="btn secondary small" id="copyWritingText" type="button">Copy text</button><button class="btn ghost small" id="clearWritingText" type="button">Clear</button></div></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">🗓️</span><div><h2>Study plan builder</h2><p class="subtle">Turn a subject list and available time into a simple study schedule.</p></div></div><div class="form-row"><label for="planSubjects">Subjects or tasks (one per line)</label><textarea class="field" id="planSubjects" rows="5" maxlength="1500" placeholder="Python revision&#10;SQL practice&#10;Aptitude questions"></textarea></div><div class="form-row"><label for="planMinutes">Available study time (minutes)</label><input class="field" id="planMinutes" type="number" min="15" max="720" step="5" value="120"></div><button class="btn" id="generateStudyPlan" type="button">Build my plan</button><div class="result" id="studyPlanResult" hidden aria-live="polite"></div><p class="subtle">Time is split evenly. Add a short break between blocks; adjust for task difficulty.</p></div>
+<div class="card student-tool-card"><div class="student-tool-heading"><span class="student-tool-icon">🔄</span><div><h2>Unit converter</h2><p class="subtle">Convert common length, mass, temperature and digital storage units.</p></div></div><div class="form-row"><label for="unitCategory">Category</label><select class="field" id="unitCategory"><option value="length">Length</option><option value="mass">Mass / weight</option><option value="temperature">Temperature</option><option value="data">Digital storage</option></select></div><div class="form-row"><label for="unitValue">Value</label><input class="field" id="unitValue" type="number" step="any" value="1"></div><div class="student-tool-fields"><div class="form-row"><label for="unitFrom">From</label><select class="field" id="unitFrom"></select></div><div class="form-row"><label for="unitTo">To</label><select class="field" id="unitTo"></select></div></div><button class="btn" id="convertUnits" type="button">Convert</button><div class="result" id="unitResult" hidden aria-live="polite"></div></div>
+<div class="card"><h2 style="font-size:16px;margin-top:0">Quick study guidance</h2><div class="resource-list"><div class="resource"><div class="resource-icon">🎯</div><div class="resource-info"><strong>Set one clear goal</strong><span>Define the outcome for your next study block.</span></div></div><div class="resource"><div class="resource-icon">⏳</div><div class="resource-info"><strong>Work in focused blocks</strong><span>Remove distractions and take deliberate breaks.</span></div></div><div class="resource"><div class="resource-icon">🔁</div><div class="resource-info"><strong>Review actively</strong><span>Use recall and practice instead of rereading alone.</span></div></div></div></div>
+ </div>
+</section>
+
+<section class="page" id="page-upsc">
+ <div class="page-title"><div class="eyebrow">CIVIL SERVICES PREPARATION</div><h1>UPSC Preparation Hub</h1><p>Plan your syllabus, track daily study, revise current affairs and practise answer writing. Starter tools—not a substitute for the official syllabus or exam notifications.</p></div>
+ <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="card"><div class="stat-top">Syllabus topics done <span class="stat-icon">✓</span></div><div class="stat-value" id="upscDoneCount">0</div><div class="stat-note" id="upscProgressLabel">0% of tracked topics</div></div>
+  <div class="card"><div class="stat-top">Current affairs notes <span class="stat-icon">📰</span></div><div class="stat-value" id="upscNotesCount">0</div><div class="stat-note">Saved on this browser</div></div>
+  <div class="card"><div class="stat-top">Today's study target <span class="stat-icon">⏱</span></div><div class="stat-value" id="upscHoursLabel">0 / 6 hrs</div><div class="stat-note">Update your completed hours below</div></div>
+ </div>
+ <div class="cards" style="margin-bottom:16px">
+  <article class="feature-card"><div class="bigicon">🗂️</div><h3>GS syllabus tracker</h3><p>Tick off core areas as you study. This is a compact starter checklist, not the complete UPSC syllabus.</p><button class="btn secondary small" type="button" data-upsc-scroll="upscSyllabus">Open tracker ↓</button></article>
+  <article class="feature-card"><div class="bigicon">📰</div><h3>Current affairs journal</h3><p>Save issue-based notes with a date, subject and concise takeaway for revision.</p><button class="btn secondary small" type="button" data-upsc-scroll="upscCurrentForm">Add a note ↓</button></article>
+  <article class="feature-card"><div class="bigicon">✍️</div><h3>Mains answer practice</h3><p>Draft an answer and monitor word count against a 150- or 250-word target.</p><button class="btn secondary small" type="button" data-upsc-scroll="upscAnswer">Practise now ↓</button></article>
+ </div>
+ <div class="tool-layout">
+  <div class="card" id="upscSyllabus"><div class="section-head"><h2>GS syllabus tracker</h2><span class="tag" id="upscSyllabusPercent">0%</span></div><p class="subtle">Mark a topic complete only after you have studied it and attempted recall or questions.</p><div class="progress"><span id="upscSyllabusBar" style="width:0%"></span></div><div id="upscSyllabusList" class="task-list" style="margin-top:14px"></div></div>
+  <div class="card"><h2 style="font-size:16px;margin-top:0">Daily study target</h2><p class="subtle">Set a realistic target and update completed hours. This tracker is manual; it does not measure screen time.</p><div class="form-row"><label for="upscTargetHours">Target hours per day</label><input class="field" id="upscTargetHours" type="number" min="1" max="16" value="6"></div><div class="form-row"><label for="upscCompletedHours">Hours completed today</label><input class="field" id="upscCompletedHours" type="number" min="0" max="16" step=".5" value="0"></div><button class="btn" id="saveUpscHours" type="button">Save today's progress</button><div class="result" id="upscHoursResult" aria-live="polite">Set your target and log your study hours.</div></div>
+  <div class="card" id="upscCurrentForm"><h2 style="font-size:16px;margin-top:0">Current affairs journal</h2><p class="subtle">Write issue-based notes: background, stakeholders, challenges, constitutional or policy angle, and way forward.</p><form id="upscNoteForm"><div class="form-row"><label for="upscNoteDate">Date</label><input class="field" id="upscNoteDate" type="date" required></div><div class="form-row"><label for="upscNoteSubject">Subject</label><select class="field" id="upscNoteSubject"><option>Polity & Governance</option><option>Economy</option><option>International Relations</option><option>Environment</option><option>Science & Technology</option><option>Social Issues</option><option>Security</option><option>Other</option></select></div><div class="form-row"><label for="upscNoteTitle">Issue / headline</label><input class="field" id="upscNoteTitle" maxlength="120" required placeholder="e.g. Urban flood management"></div><div class="form-row"><label for="upscNoteBody">Your concise notes</label><textarea class="field" id="upscNoteBody" rows="4" maxlength="3000" required placeholder="Key facts, causes, impact, examples and way forward..."></textarea></div><button class="btn" type="submit">Save current affairs note</button></form><div id="upscNotesList" class="task-list" style="margin-top:14px"></div></div>
+  <div class="card" id="upscAnswer"><h2 style="font-size:16px;margin-top:0">Mains answer-writing practice</h2><p class="subtle">Use a clear introduction, structured body, relevant examples/data and a balanced conclusion. Word count is approximate.</p><div class="form-row"><label for="upscAnswerPrompt">Question / prompt</label><textarea class="field" id="upscAnswerPrompt" rows="2" maxlength="500" placeholder="Paste or write a practice question..."></textarea></div><div class="form-row"><label for="upscAnswerTarget">Word target</label><select class="field" id="upscAnswerTarget"><option value="150">150 words</option><option value="250">250 words</option></select></div><div class="form-row"><label for="upscAnswerText">Your answer</label><textarea class="field" id="upscAnswerText" rows="8" maxlength="6000" placeholder="Write your answer here..."></textarea></div><div class="section-head"><span class="subtle" id="upscWordCount">0 words</span><span class="tag" id="upscWordStatus">Not started</span></div><button class="btn secondary" id="clearUpscAnswer" type="button">Clear draft</button></div>
+  <div class="card"><h2 style="font-size:16px;margin-top:0">Official & useful resources</h2><p class="subtle">Prioritize official documents and primary sources. Always verify exam rules, dates and syllabus from UPSC.</p><div class="resource-list">
+   <div class="resource"><div class="resource-icon">🏛️</div><div class="resource-info"><strong>UPSC official website</strong><span>Notifications, calendar, syllabus and previous papers</span></div><a href="https://upsc.gov.in/" target="_blank" rel="noopener">Open ↗</a></div>
+   <div class="resource"><div class="resource-icon">📚</div><div class="resource-info"><strong>NCERT textbooks</strong><span>School textbooks for foundational concepts</span></div><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open ↗</a></div>
+   <div class="resource"><div class="resource-icon">📢</div><div class="resource-info"><strong>Press Information Bureau</strong><span>Government releases and policy announcements</span></div><a href="https://pib.gov.in/" target="_blank" rel="noopener">Open ↗</a></div>
+   <div class="resource"><div class="resource-icon">⚖️</div><div class="resource-info"><strong>PRS Legislative Research</strong><span>Bill summaries, policy and legislative analysis</span></div><a href="https://prsindia.org/" target="_blank" rel="noopener">Open ↗</a></div>
+   <div class="resource"><div class="resource-icon">📻</div><div class="resource-info"><strong>Sansad TV</strong><span>Parliamentary discussions and policy perspectives</span></div><a href="https://sansadtv.nic.in/" target="_blank" rel="noopener">Open ↗</a></div>
+   <div class="resource"><div class="resource-icon">🌱</div><div class="resource-info"><strong>MoEFCC</strong><span>Environment ministry policies, reports and updates</span></div><a href="https://moef.gov.in/" target="_blank" rel="noopener">Open ↗</a></div>
+  </div></div>
+ </div>
+ <p class="subtle" style="margin-top:14px">Privacy note: UPSC checklist, journal and daily-hour entries are currently stored in this browser only. They are not included in your Supabase cloud backup.</p>
+</section>
+
+<section class="page" id="page-opportunities">
+ <div class="page-title"><div class="eyebrow">FIND YOUR NEXT OPPORTUNITY</div><h1>Scholarships & Opportunities</h1><p>Start with official Indian portals. Eligibility and deadlines vary by scheme.</p></div>
+ <div class="cards" id="opportunityCards"></div>
+</section>
+
+<section class="page" id="page-markets">
+ <div class="page-title"><div class="eyebrow">MONEY & MARKETS</div><h1>Stocks & Stock Market</h1><p>A practical beginner's guide to the Indian securities market — learn the concepts before risking real money.</p></div>
+ <div class="market-hero">
+  <div><span class="market-kicker">START WITH THE BASICS</span><h2>Understand what<br><em>you are investing in.</em></h2><p>Learn how shares, exchanges, indices and market risks work. This section is educational, not a live trading terminal or stock-picking service.</p><div class="market-hero-tags"><span>India · NSE & BSE</span><span>Beginner friendly</span><span>Risk first</span></div></div>
+  <div class="market-hero-art" aria-hidden="true"><div class="market-chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="market-chart-line">↗</div><div class="market-coin">₹</div></div>
+ </div>
+ <div class="market-section-head"><div><span class="eyebrow">01 / FOUNDATIONS</span><h2>How the stock market works</h2><p>Think of a share as a small ownership stake in a company.</p></div></div>
+ <div class="market-grid market-grid-three">
+  <article class="market-card"><span class="market-icon market-purple">◈</span><h3>What is a stock?</h3><p>A share represents partial ownership in a company. Shareholders may benefit from price appreciation and dividends, but the share price can also fall.</p><small>Example: owning 1 share means owning a tiny fraction of that company.</small></article>
+  <article class="market-card"><span class="market-icon market-blue">⇄</span><h3>Primary vs secondary market</h3><p><b>Primary:</b> a company issues securities to raise capital, such as through an IPO. <b>Secondary:</b> investors trade already-issued shares with one another on an exchange.</p><small>Example: applying for an IPO vs buying listed shares on NSE.</small></article>
+  <article class="market-card"><span class="market-icon market-green">⌂</span><h3>Exchanges & indices</h3><p>NSE and BSE are Indian stock exchanges. NIFTY 50 and SENSEX are benchmark indices that track selected groups of listed companies.</p><small>Example: an index can rise even while some individual stocks fall.</small></article>
+ </div>
+ <div class="market-section-head"><div><span class="eyebrow">02 / MARKET MAP</span><h2>What can be traded or invested in?</h2><p>Different products have different structures, time horizons and risks.</p></div></div>
+ <div class="market-grid market-grid-two">
+  <article class="market-product"><div><span class="market-pill">OWNERSHIP</span><h3>Equity shares</h3><p>Represent ownership in a company. Returns may come from price changes and dividends; capital is not guaranteed.</p></div><span class="market-product-mark">↗</span></article>
+  <article class="market-product"><div><span class="market-pill">DIVERSIFIED FUND</span><h3>Mutual funds</h3><p>Pool money from investors and invest according to a fund's stated strategy. Risk depends on the underlying assets and scheme.</p></div><span class="market-product-mark">◫</span></article>
+  <article class="market-product"><div><span class="market-pill">EXCHANGE TRADED</span><h3>ETFs</h3><p>Funds that trade on an exchange like shares. They may track an index, sector, commodity or other basket of assets.</p></div><span class="market-product-mark">▥</span></article>
+  <article class="market-product"><div><span class="market-pill">FIXED INCOME</span><h3>Bonds</h3><p>Debt instruments issued by governments or companies. They carry interest-rate, credit and liquidity risks.</p></div><span class="market-product-mark">≋</span></article>
+  <article class="market-product market-product-warning"><div><span class="market-pill">ADVANCED · HIGH RISK</span><h3>Futures & options</h3><p>Derivative contracts whose value depends on an underlying asset. Leverage and expiry can magnify losses; these are not beginner shortcuts.</p></div><span class="market-product-mark">!</span></article>
+  <article class="market-product"><div><span class="market-pill">REAL ASSET EXPOSURE</span><h3>REITs & InvITs</h3><p>Listed instruments that provide exposure to real estate or infrastructure assets, with market and asset-specific risks.</p></div><span class="market-product-mark">⌂</span></article>
+ </div>
+ <div class="market-section-head"><div><span class="eyebrow">03 / READ A COMPANY</span><h2>Basic stock research checklist</h2><p>Do not judge a company by its share price alone. Learn what these measures mean.</p></div></div>
+ <div class="market-grid market-grid-two market-metrics">
+  <article class="market-metric"><b>P/E ratio</b><p>Price compared with earnings per share. Compare companies in similar industries; a high or low number alone is not a buy or sell signal.</p></article>
+  <article class="market-metric"><b>EPS</b><p>Earnings per share: a company's profit attributable to each outstanding share, calculated under the relevant reporting basis.</p></article>
+  <article class="market-metric"><b>Market capitalisation</b><p>Share price multiplied by the number of outstanding shares. It is a measure of equity market value, not cash in the bank.</p></article>
+  <article class="market-metric"><b>Debt & cash flow</b><p>Review borrowings, interest costs and cash generated from operations. Accounting profit and cash flow are not the same thing.</p></article>
+  <article class="market-metric"><b>ROE / ROCE</b><p>Profitability measures that help assess how efficiently a company uses shareholder funds or capital employed. Check consistency and context.</p></article>
+  <article class="market-metric"><b>Dividend yield</b><p>Annual dividend per share relative to the current share price. Dividends can change and are never guaranteed.</p></article>
+ </div>
+ <div class="market-section-head"><div><span class="eyebrow">04 / BEFORE YOUR FIRST TRADE</span><h2>How investing access works in India</h2></div></div>
+ <div class="market-steps">
+  <div class="market-step"><span>1</span><div><b>Understand your goal and risk capacity</b><p>Decide when you may need the money and how much loss you could financially tolerate.</p></div></div>
+  <div class="market-step"><span>2</span><div><b>Use regulated intermediaries</b><p>Verify the broker and relevant intermediary registrations through official SEBI/exchange sources. Avoid links sent by strangers.</p></div></div>
+  <div class="market-step"><span>3</span><div><b>Know the account roles</b><p>A bank account handles funds, a trading account places buy/sell orders, and a Demat account holds securities electronically.</p></div></div>
+  <div class="market-step"><span>4</span><div><b>Read before placing an order</b><p>Understand the company, order type, charges, taxes, liquidity and the possibility of loss. Never invest borrowed money because of hype.</p></div></div>
+ </div>
+ <div class="market-section-head"><div><span class="eyebrow">05 / PROTECT YOURSELF</span><h2>Risks and common traps</h2></div></div>
+ <div class="market-risk-grid">
+  <article><span>01</span><b>Market risk</b><p>Broad economic or market events can push many shares down together.</p></article>
+  <article><span>02</span><b>Company risk</b><p>Poor execution, debt, competition or governance problems can hurt one company.</p></article>
+  <article><span>03</span><b>Liquidity & volatility</b><p>A thinly traded share may be hard to sell at a fair price; prices can move sharply.</p></article>
+  <article><span>04</span><b>Scams & manipulation</b><p>Ignore guaranteed-return claims, pump groups, fake screenshots and unsolicited tips.</p></article>
+ </div>
+ <div class="market-callout"><div class="market-callout-icon">!</div><div><b>Important: no guaranteed returns</b><p>Do not treat social-media tips, past returns or a rising chart as proof that a stock will keep rising. Diversification can reduce company-specific concentration, but it cannot remove market-wide risk. Keep emergency money separate from volatile investments.</p></div></div>
+ <div class="market-section-head"><div><span class="eyebrow">06 / KEEP LEARNING</span><h2>Trusted Indian market resources</h2><p>Start with regulators and recognized market institutions, not anonymous tip channels.</p></div></div>
+ <div class="market-resource-list">
+  <a href="https://investor.sebi.gov.in/personalsecurities.html" target="_blank" rel="noopener"><span class="market-resource-icon">SEBI</span><span><b>SEBI Investor — securities market learning</b><small>Basics, products, risk, investor rights and grievance guidance.</small></span><i>↗</i></a>
+  <a href="https://investor.sebi.gov.in/iematerial.html" target="_blank" rel="noopener"><span class="market-resource-icon">SEBI</span><span><b>SEBI investor reading material</b><small>Guides on IPOs, Demat accounts, buying and selling, mutual funds and fraud prevention.</small></span><i>↗</i></a>
+  <a href="https://www.nism.ac.in/knowledge_base/understand-the-basics-of-securities-markets" target="_blank" rel="noopener"><span class="market-resource-icon">NISM</span><span><b>NISM — understand securities markets</b><small>Structured introduction to Indian primary and secondary markets.</small></span><i>↗</i></a>
+  <a href="https://www.nseindia.com/learn" target="_blank" rel="noopener"><span class="market-resource-icon">NSE</span><span><b>NSE — investor education</b><small>Exchange learning resources and market information.</small></span><i>↗</i></a>
+  <a href="https://www.bseindia.com/" target="_blank" rel="noopener"><span class="market-resource-icon">BSE</span><span><b>BSE — official exchange</b><small>Listed company disclosures, exchange information and market data.</small></span><i>↗</i></a>
+  <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener"><span class="market-resource-icon">HELP</span><span><b>SEBI SCORES — investor complaints</b><small>Official grievance redressal platform for eligible securities-market complaints.</small></span><i>↗</i></a>
+ </div>
+ <p class="market-disclaimer">Educational content only. This is not investment advice, a stock recommendation, a live market feed or a promise of returns. Verify current rules, charges, taxes and disclosures with official sources before acting.</p>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="page-title"><div class="eyebrow">YOUR SPACE</div><h1>My Profile</h1><p>Edit your personal profile details here. Login email and password are not changed from this page.</p></div>
+ <div class="card" style="max-width:600px"><div class="form-row"><label for="profileName">Your display name</label><input class="field" id="profileName" maxlength="40" autocomplete="name" placeholder="What should we call you?"></div><div class="form-row"><label for="profileType">Student category</label><select class="field" id="profileType"><option>School student</option><option>College student</option><option>Competitive exam aspirant</option><option>Graduate / Job seeker</option><option>Other learner</option></select></div><div class="form-row"><label>Login email</label><input class="field" id="profileEmail" type="email" readonly aria-readonly="true"></div><button class="btn" id="saveProfile">Save profile</button><p class="subtle" style="margin-top:14px">Your profile details are saved to your Student Hub account when cloud sync is available, and locally on this device.</p></div>
+</section>
+<div class="footer">STUDENT HUB · LEARN BETTER. PLAN SMARTER. MOVE FORWARD.</div>
+</div></main></div><nav class="mobile-dock" aria-label="Primary navigation"><button class="active" data-page="dashboard"><span>⌂</span><span>Home</span></button><button data-page="learn"><span>▤</span><span>Learn</span></button><button data-page="planner"><span>☷</span><span>Planner</span></button><button data-page="practice"><span>✎</span><span>Practice</span></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreSheet"><span>•••</span><span>More</span></button></nav><section class="more-sheet" id="mobileMoreSheet" aria-label="More Student Hub sections"><h3>More in Student Hub</h3><div class="more-grid"><button data-page="career"><span>↗</span>Career</button><button data-page="upsc"><span>🇮🇳</span>UPSC</button><button data-page="tools"><span>⌘</span>Tools</button><button data-page="opportunities"><span>✦</span>Scholarships</button><button data-page="markets"><span>📈</span>Stocks & Markets</button><button data-page="profile"><span>◎</span>Profile</button><button id="moreMenuAll" type="button"><span>☰</span>All sections</button></div></section><div class="profile-popover-backdrop" id="profilePopover" aria-hidden="true"><section class="profile-popover" role="dialog" aria-modal="true" aria-labelledby="profilePopoverTitle"><button type="button" class="profile-popover-close" id="closeProfilePopover" aria-label="Close profile preview">×</button><div class="profile-popover-top"><div class="profile-popover-avatar" id="profilePopoverAvatar">S</div><div><span class="eyebrow">YOUR ACCOUNT</span><h2 id="profilePopoverTitle">Profile overview</h2><p id="profilePopoverName">Student</p></div></div><div class="profile-popover-details"><div><span>Account email</span><strong id="profilePopoverEmail">Not signed in</strong></div><div><span>Learning category</span><strong id="profilePopoverType">Learner</strong></div></div><div class="profile-popover-note"><span>✦</span><p>Your personal learning space. Update your details anytime; your login credentials stay protected.</p></div><button type="button" class="btn profile-popover-edit" id="editProfileFromPopover">Edit full profile <span>↗</span></button></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Visible diagnostics: prevent JavaScript failures from leaving a silent blank screen. */
+(function(){
+ function showStudentHubError(message){
+  let panel=document.getElementById('studentHubRuntimeError');
+  if(!panel){
+   panel=document.createElement('section');panel.id='studentHubRuntimeError';
+   panel.style.cssText='position:fixed;inset:16px;z-index:99999;overflow:auto;padding:24px;border:2px solid #b42318;border-radius:18px;background:#fff;color:#202124;font:14px/1.55 system-ui;box-shadow:0 20px 70px #0003';
+   document.body.appendChild(panel);
+  }
+  panel.innerHTML='<h2 style="margin:0 0 10px;color:#b42318">Student Hub encountered an error</h2><p>The page stopped while starting or signing in. This error is captured so it can be fixed instead of showing a blank screen.</p><pre id="studentHubErrorText" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:14px;border-radius:10px"></pre><button id="studentHubReload" style="padding:10px 16px;border:0;border-radius:10px;background:#176b5d;color:white;font-weight:700">Reload page</button>';
+  const out=document.getElementById('studentHubErrorText');if(out)out.textContent=String(message||'Unknown JavaScript error');
+  const btn=document.getElementById('studentHubReload');if(btn)btn.onclick=()=>location.reload();
+ }
+ window.addEventListener('error',function(e){showStudentHubError((e.message||'Script error')+'\n'+(e.filename||'')+':'+(e.lineno||''))});
+ window.addEventListener('unhandledrejection',function(e){const r=e.reason;showStudentHubError(r?.stack||r?.message||r)});
+ window.studentHubShowRuntimeError=showStudentHubError;
+})();
+ // Add your Supabase project URL and anon/public key here after creating the project.
+const SUPABASE_URL = "https://ttnsmesbgnhwhfztxoaa.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_NV5A94pZPLm8XdlbzsKkvQ_i6dfm9D7";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sh_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('sh_'+k,JSON.stringify(v));if(window.studentHubSaveCloud)window.studentHubSaveCloud()}};
+const resources=[
+['freeCodeCamp','Programming','Free coding lessons, projects and certifications in web development and programming.','https://www.freecodecamp.org/','💻'],
+['The Odin Project','Programming','Open-source full-stack web development curriculum.','https://www.theodinproject.com/','🧑‍💻'],
+['CS50 by Harvard','Programming','Computer science introduction and related courses.','https://cs50.harvard.edu/','🎓'],
+['NPTEL','Engineering','Engineering, science and management courses from Indian institutions.','https://nptel.ac.in/','🏛️'],
+['SWAYAM','Academic','Government of India online courses across disciplines.','https://swayam.gov.in/','🇮🇳'],
+['National Digital Library of India','Academic','Search learning resources from the national digital library.','https://ndl.iitkgp.ac.in/','📚'],
+
+['OpenStax','School','Free peer-reviewed textbooks for many subjects.','https://openstax.org/','📖'],
+['Khan Academy','School','Free lessons and practice in math, science and more.','https://www.khanacademy.org/','🧠'],
+['PhET Simulations','School','Interactive science and mathematics simulations.','https://phet.colorado.edu/','⚗️'],
+['MDN Web Docs','Programming','Documentation and guides for web technologies.','https://developer.mozilla.org/','🌐'],
+['Python Official Tutorial','Programming','Official Python language tutorial and documentation.','https://docs.python.org/3/tutorial/','🐍'],
+['W3Schools','Programming','Beginner-friendly web development tutorials and references.','https://www.w3schools.com/','🧩'],
+['Google Scholar','Academic','Search scholarly literature and research publications.','https://scholar.google.com/','🔎'],
+['DOAJ','Academic','Directory of open access journals.','https://doaj.org/','📰'],
+['NCERT','School','Official school textbooks and educational materials.','https://ncert.nic.in/','📘'],
+['DIKSHA','School','National digital infrastructure for school education.','https://diksha.gov.in/','📱'],
+['GeeksforGeeks','Programming','Computer science topics, tutorials and practice.','https://www.geeksforgeeks.org/','💡'],
+['SQLBolt','Programming','Interactive SQL lessons and exercises.','https://sqlbolt.com/','🗃️'],
+['GitHub Skills','Programming','Hands-on interactive courses for GitHub workflows.','https://skills.github.com/','🐙']
+];
+const careers=[
+['National Career Service','Government career portal for jobs, career services and guidance.','https://www.ncs.gov.in/','🇮🇳'],
+['AICTE Internship Portal','Explore internship opportunities listed through AICTE.','https://internship.aicte-india.org/','🎯'],
+['Internshala','Explore internships and entry-level opportunities; check listing terms.','https://internshala.com/','💼'],
+['LinkedIn Jobs','Discover jobs, internships and professional networking opportunities.','https://www.linkedin.com/jobs/','🔗'],
+['HackerRank','Practice coding and technical interview skills.','https://www.hackerrank.com/','⌨️'],
+['LeetCode','Practice data structures, algorithms and coding interviews.','https://leetcode.com/','🧩'],
+['IndiaBix','Practice aptitude, reasoning, verbal ability and technical questions.','https://www.indiabix.com/','🧠'],
+['GitHub','Build a public portfolio and collaborate on projects.','https://github.com/','🐙'],
+['Resume.io','Explore resume templates and resume-building guidance; check free-tier limits.','https://resume.io/','📄']
+];
+const opportunities=[
+['National Scholarship Portal','Official central portal for many government scholarship schemes.','https://scholarships.gov.in/','🇮🇳'],
+['National Scholarships (UGC)','University Grants Commission scholarship and fellowship information.','https://www.ugc.gov.in/','🎓'],
+['AICTE','Official technical education updates, schemes and student resources.','https://www.aicte-india.org/','🏛️'],
+['NSP OTR','Official One Time Registration and scholarship application access.','https://scholarships.gov.in/','📝'],
+['myScheme','Discover government schemes and check eligibility information.','https://www.myscheme.gov.in/','🔎'],
+['National Career Service','Career guidance, job services and employment resources.','https://www.ncs.gov.in/','💼']
+];
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#crumb').textContent=({dashboard:'Overview',learn:'Learn & Resources',career:'Career & Placements',practice:'Practice & Quizzes',planner:'Study Planner',upsc:'UPSC Preparation',tools:'Calculators & Tools',opportunities:'Scholarships',markets:'Stocks & Markets',profile:'My Profile'})[page]||'Student Hub';$('#sidebar').classList.remove('open');document.body.classList.remove('menu-open');$$('.mobile-dock [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='profile'){openProfilePopover();return}go(b.dataset.page)}));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));function toggleMobileMenu(force){const open=typeof force==='boolean'?force:!$('#sidebar').classList.contains('open');$('#sidebar').classList.toggle('open',open);document.body.classList.toggle('menu-open',open)}$('#menuBtn').onclick=()=>toggleMobileMenu();const moreSheet=$('#mobileMoreSheet'),moreBtn=$('#mobileMoreBtn');function closeMoreSheet(){moreSheet.classList.remove('open');moreBtn.setAttribute('aria-expanded','false')}moreBtn.onclick=()=>{const open=!moreSheet.classList.contains('open');moreSheet.classList.toggle('open',open);moreBtn.setAttribute('aria-expanded',String(open));if(open)toggleMobileMenu(false)};$('#moreMenuAll').onclick=()=>{closeMoreSheet();toggleMobileMenu(true)};document.querySelectorAll('#mobileMoreSheet [data-page]').forEach(b=>b.addEventListener('click',closeMoreSheet));document.addEventListener('click',e=>{if(moreSheet.classList.contains('open')&&!moreSheet.contains(e.target)&&!moreBtn.contains(e.target))closeMoreSheet()});$('#mobileScrim').onclick=()=>toggleMobileMenu(false);
+$('#today').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+function cards(data,container,kind){$(container).innerHTML=data.map((r,i)=>`<article class="feature-card" data-search="${(r.join(' ')+' '+kind).toLowerCase()}"><div class="bigicon">${r[4]||r[3]||'✦'}</div><h3>${r[0]}</h3><p>${r[2]||r[1]}</p><a class="btn secondary small" href="${r[3]||r[2]}" target="_blank" rel="noopener">Visit resource ↗</a></article>`).join('')}
+function renderResources(){let q=($('#resourceSearch').value||'').toLowerCase(),cat=$('#resourceCategory').value;let list=resources.filter(r=>(cat==='all'||r[1]===cat)&&r.join(' ').toLowerCase().includes(q));$('#resourceCards').innerHTML=list.map(r=>`<article class="feature-card"><div class="bigicon">${r[4]}</div><h3>${r[0]}</h3><p>${r[2]}</p><a class="btn secondary small" href="${r[3]}" target="_blank" rel="noopener">Visit resource ↗</a></article>`).join('')||'<div class="empty">No matching resources. Try another search.</div>'}
+$('#resourceSearch').addEventListener('input',renderResources);$('#resourceCategory').addEventListener('change',renderResources);renderResources();
+function simpleCards(data,id){$(id).innerHTML=data.map(r=>`<article class="feature-card"><div class="bigicon">${r[3]}</div><h3>${r[0]}</h3><p>${r[1]}</p><a class="btn secondary small" href="${r[2]}" target="_blank" rel="noopener">Visit official site ↗</a></article>`).join('')}
+simpleCards(careers,'#careerCards');simpleCards(opportunities,'#opportunityCards');
+let tasks=store.get('tasks',[]);
+function saveTasks(){store.set('tasks',tasks);renderTasks();updateStats()}
+function taskMarkup(t){const priority=String(t.priority||'Normal').toLowerCase()==='low'?'low':String(t.priority||'Normal').toLowerCase()==='high'?'high':'normal';const priorityLabel=priority==='high'?'High':priority==='low'?'Low':'Normal';return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''} aria-label="Complete task"><div class="task-name">${escapeHtml(t.title)} <span class="tag priority-tag priority-${priority}">${priorityLabel}</span><div class="subtle">${t.date||'No due date'}</div></div><button class="btn ghost small" data-delete="${t.id}" aria-label="Delete task">✕</button></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderTasks(){let filter=$('#taskFilter')?.value||'all',list=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));$('#taskList').innerHTML=list.map(taskMarkup).join('')||'<div class="empty">Nothing here yet. Add a task to get started.</div>';let dash=tasks.filter(t=>!t.done).slice(0,4);$('#dashboardTasks').innerHTML=dash.map(taskMarkup).join('')||'<div class="empty">No pending tasks. Add your first task in Study Planner.</div>';$$('[data-task]').forEach(el=>el.onchange=()=>{let t=tasks.find(x=>x.id===el.dataset.task);if(t)t.done=el.checked;saveTasks()});$$('[data-delete]').forEach(el=>el.onclick=()=>{tasks=tasks.filter(x=>x.id!==el.dataset.delete);saveTasks();toast('Task deleted')})}
+$('#taskForm').onsubmit=e=>{e.preventDefault();tasks.unshift({id:crypto.randomUUID(),title:$('#taskTitle').value.trim(),date:$('#taskDate').value,priority:$('#taskPriority').value,done:false});e.target.reset();saveTasks();toast('Task added')};$('#taskFilter').onchange=renderTasks;
+function updateStats(){let done=tasks.filter(t=>t.done).length,pending=tasks.length-done,percent=tasks.length?Math.round(done/tasks.length*100):0;$('#statDone').textContent=done;$('#statPending').textContent=pending;$('#progressText').textContent=percent+'%';$('#progressBar').style.width=percent+'%';$('#statSessions').textContent=store.get('sessions',0)}
+renderTasks();updateStats();
+$('#calcCgpa').onclick=()=>{let c=Number($('#cgpa').value),m=Number($('#multiplier').value);if($('#cgpa').value===''||c<0||c>10||m<=0){toast('Enter a valid CGPA (0–10) and multiplier');return}let p=c*m;$('#cgpaResult').style.display='block';$('#cgpaResult').textContent=`Estimated percentage: ${p.toFixed(2)}%`;};
+$('#calcMarks').onclick=()=>{let a=Number($('#marks').value),b=Number($('#totalMarks').value);if($('#marks').value===''||$('#totalMarks').value===''||a<0||b<=0||a>b){toast('Enter valid marks (obtained cannot exceed total)');return}$('#marksResult').style.display='block';$('#marksResult').textContent=`Percentage: ${(a/b*100).toFixed(2)}%`};
+/* Credit-weighted SGPA calculator */
+$('#calculateGpa').onclick=()=>{let weighted=0,totalCredits=0,entered=0;for(let i=1;i<=6;i++){const p=$('#gpaPoint'+i).value,c=$('#gpaCredit'+i).value;if(p===''&&c==='')continue;if(p===''||c===''||!Number.isFinite(Number(p))||!Number.isFinite(Number(c))||Number(p)<0||Number(p)>10||Number(c)<=0||Number(c)>30){toast('Complete each used course row with valid grade points and credits');return}weighted+=Number(p)*Number(c);totalCredits+=Number(c);entered++}if(!entered){toast('Enter at least one course');return}const out=$('#gpaResult');out.hidden=false;out.textContent='Credit-weighted SGPA: '+(weighted/totalCredits).toFixed(2)+' / 10 · '+totalCredits+' total credits'};
+/* Writing counter */
+const writingText=$('#writingCounterText');function updateWritingCounts(){const t=writingText.value,words=t.trim()?t.trim().split(/\s+/).length:0,sentences=t.trim()?(t.match(/[.!?]+(?=\s|$)/g)||[]).length:0;$('#writingWords').textContent=words;$('#writingCharacters').textContent=t.length;$('#writingSentences').textContent=sentences;$('#writingReadTime').textContent=words?Math.max(1,Math.ceil(words/200))+' min':'0 min'}writingText.addEventListener('input',updateWritingCounts);updateWritingCounts();
+$('#copyWritingText').onclick=async()=>{try{await navigator.clipboard.writeText(writingText.value);toast('Text copied')}catch{writingText.select();toast('Press Ctrl+C to copy the selected text')}};
+$('#clearWritingText').onclick=()=>{writingText.value='';updateWritingCounts()};
+/* Simple evenly allocated study plan. DOM nodes are used to render user input safely. */
+$('#generateStudyPlan').onclick=()=>{const subjects=$('#planSubjects').value.split(/\n/).map(v=>v.trim()).filter(Boolean),minutes=Number($('#planMinutes').value),out=$('#studyPlanResult');if(!subjects.length){toast('Enter at least one subject or task');return}if(!Number.isInteger(minutes)||minutes<15||minutes>720){toast('Choose between 15 and 720 minutes');return}const block=Math.floor(minutes/subjects.length),remainder=minutes%subjects.length;out.replaceChildren();const heading=document.createElement('strong');heading.textContent='Your study schedule · '+minutes+' minutes';out.appendChild(heading);let elapsed=0;subjects.forEach((subject,i)=>{const duration=block+(i<remainder?1:0);if(duration<=0)return;const line=document.createElement('p');line.style.margin='10px 0 0';line.textContent=(i+1)+'. '+elapsed+'–'+(elapsed+duration)+' min · '+subject+' ('+duration+' min)';out.appendChild(line);elapsed+=duration;if(i<subjects.length-1&&elapsed<minutes){const br=document.createElement('small');br.style.display='block';br.style.marginTop='4px';br.textContent='Take a 5-minute break if needed (break time is not included).';out.appendChild(br)}});out.hidden=false};
+/* Unit converter */
+const unitDefinitions={length:[['m','Meters',1],['km','Kilometers',1000],['cm','Centimeters',.01],['mm','Millimeters',.001],['mi','Miles',1609.344],['ft','Feet',.3048],['in','Inches',.0254]],mass:[['kg','Kilograms',1],['g','Grams',.001],['mg','Milligrams',.000001],['lb','Pounds',.45359237],['oz','Ounces',.028349523125]],data:[['B','Bytes',1],['KB','Kilobytes',1000],['MB','Megabytes',1000000],['GB','Gigabytes',1000000000],['TB','Terabytes',1000000000000]]};
+function populateUnits(){const category=$('#unitCategory').value,from=$('#unitFrom'),to=$('#unitTo');from.replaceChildren();to.replaceChildren();const list=unitDefinitions[category]||[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']];list.forEach((u,i)=>{const a=document.createElement('option');a.value=u[0];a.textContent=u[1]+' ('+u[0]+')';from.appendChild(a);const b=a.cloneNode(true);to.appendChild(b)});if(to.options.length>1)to.selectedIndex=1;convertUnitsNow()}
+function convertUnitsNow(){const category=$('#unitCategory').value,value=$('#unitValue').value,from=$('#unitFrom').value,to=$('#unitTo').value,out=$('#unitResult');if(value===''||!Number.isFinite(Number(value))){out.hidden=true;return}let result;if(category==='temperature'){const c=from==='C'?Number(value):from==='F'?(Number(value)-32)*5/9:Number(value)-273.15;result=to==='C'?c:to==='F'?c*9/5+32:c+273.15}else{const list=unitDefinitions[category],a=list.find(x=>x[0]===from),b=list.find(x=>x[0]===to);if(!a||!b)return;result=Number(value)*a[2]/b[2]}out.hidden=false;out.textContent=Number(value)+' '+from+' = '+Number(result.toPrecision(10))+' '+to}
+$('#unitCategory').addEventListener('change',populateUnits);$('#unitValue').addEventListener('input',convertUnitsNow);$('#unitFrom').addEventListener('change',convertUnitsNow);$('#unitTo').addEventListener('change',convertUnitsNow);$('#convertUnits').onclick=convertUnitsNow;populateUnits();
+
+/* Weighted course grade calculator */
+$('#calcWeightedGrade').onclick=()=>{const scores=[1,2,3].map(i=>$('#gradeScore'+i).value),weights=[1,2,3].map(i=>Number($('#gradeWeight'+i).value)),out=$('#weightedGradeResult');if(scores.some(v=>v===''||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100)||weights.some(v=>!Number.isFinite(v)||v<0||v>100)){toast('Enter scores and weights from 0 to 100');return}const total=weights.reduce((a,b)=>a+b,0);if(Math.abs(total-100)>.001){toast('Weights must add up to 100%');return}const grade=scores.reduce((sum,v,i)=>sum+Number(v)*weights[i]/100,0);out.hidden=false;out.textContent='Final weighted grade: '+grade.toFixed(2)+'%'};
+/* Exam countdown uses local calendar dates and saves the chosen date. */
+function renderExamCountdown(){const saved=store.get('examCountdown',null),out=$('#examCountdownResult');if(!saved||!saved.date){out.hidden=true;return}$('#examTitle').value=saved.title||'';$('#examDate').value=saved.date;const parts=saved.date.split('-').map(Number),target=new Date(parts[0],parts[1]-1,parts[2]),today=new Date();today.setHours(0,0,0,0);target.setHours(0,0,0,0);const days=Math.round((target-today)/86400000);out.hidden=false;out.textContent=days<0?(saved.title||'Your date')+' passed '+Math.abs(days)+' day'+(Math.abs(days)===1?'':'s')+' ago.':days===0?(saved.title||'Your exam')+' is today!':(saved.title||'Your exam')+' is in '+days+' day'+(days===1?'':'s')+'.'}
+$('#saveExamCountdown').onclick=()=>{const date=$('#examDate').value,title=$('#examTitle').value.trim()||'Exam / deadline';if(!date){toast('Choose your exam or deadline date');return}store.set('examCountdown',{title,date});renderExamCountdown();toast('Countdown saved')};
+$('#clearExamCountdown').onclick=()=>{store.set('examCountdown',null);$('#examDate').value='';$('#examTitle').value='';$('#examCountdownResult').hidden=true;toast('Countdown cleared')};renderExamCountdown();
+/* Attendance estimator */
+$('#calcAttendance').onclick=()=>{const h=$('#attendanceHeld').value,a=$('#attendanceAttended').value,r=Number($('#attendanceRequired').value)/100,out=$('#attendanceResult');if(h===''||a===''||!Number.isInteger(Number(h))||!Number.isInteger(Number(a))||Number(h)<1||Number(a)<0||Number(a)>Number(h)||!Number.isFinite(r)||r<=0||r>1){toast('Enter valid class counts and target from 1–100%');return}const held=Number(h),attended=Number(a),current=attended/held*100;let msg='Current attendance: '+current.toFixed(2)+'%. ';if(attended/held>=r){const canMiss=Math.max(0,Math.floor(attended/r-held+1e-9));msg+='You can miss up to '+canMiss+' more consecutive class'+(canMiss===1?'':'es')+' and remain at or above '+(r*100).toFixed(0)+'%.'}else{const need=Math.ceil((r*held-attended)/(1-r)-1e-9);msg+='Attend at least '+need+' consecutive class'+(need===1?'':'es')+' to reach '+(r*100).toFixed(0)+'%.'}out.hidden=false;out.textContent=msg};
+/* Quick notes: autosave with a short debounce. */
+const quickNotes=$('#studentQuickNotes');quickNotes.value=store.get('quickNotes','');let notesSaveTimer=null;function updateNotesMeta(){const text=quickNotes.value.trim(),words=text?text.split(/\s+/).length:0;$('#studentNotesCount').textContent=words+' word'+(words===1?'':'s')+' · '+quickNotes.value.length+' characters'}function saveQuickNotes(){store.set('quickNotes',quickNotes.value);$('#studentNotesStatus').textContent='Saved just now'}quickNotes.addEventListener('input',()=>{updateNotesMeta();$('#studentNotesStatus').textContent='Saving…';clearTimeout(notesSaveTimer);notesSaveTimer=setTimeout(saveQuickNotes,450)});updateNotesMeta();
+$('#copyStudentNotes').onclick=async()=>{try{await navigator.clipboard.writeText(quickNotes.value);toast('Notes copied')}catch{quickNotes.select();toast('Press Ctrl+C to copy the selected notes')}};
+$('#clearStudentNotes').onclick=()=>{if(!quickNotes.value)return;quickNotes.value='';updateNotesMeta();saveQuickNotes();toast('Notes cleared')};
+/* Flashcards are stored with the site's existing local/cloud data helper. */
+let flashcards=store.get('flashcards',[]),flashIndex=0,flashRevealed=false;
+function renderFlashcard(){const count=flashcards.length,face=$('#flashcardFaceText'),flip=$('#flashcardFlip');$('#flashcardCount').textContent=count?('Card '+(flashIndex+1)+' of '+count):'0 cards';const active=count?flashcards[flashIndex]:null;face.textContent=active?(flashRevealed?active.back:active.front):'Add your first flashcard above.';$('#flashcardSideLabel').textContent=active?(flashRevealed?'ANSWER':'QUESTION'):'YOUR CARDS';$('#flashcardFlipHint').textContent=active?(flashRevealed?'Tap to see the question':'Tap to reveal the answer'):'Your cards stay saved for revision';flip.disabled=!active;$('#flashcardPrevious').disabled=count<2;$('#flashcardNext').disabled=count<2;$('#flashcardDelete').disabled=!active}
+function saveFlashcards(){store.set('flashcards',flashcards);renderFlashcard()}
+$('#flashcardForm').onsubmit=e=>{e.preventDefault();const front=$('#flashcardFront').value.trim(),back=$('#flashcardBack').value.trim();if(!front||!back)return;flashcards.push({id:crypto.randomUUID(),front,back});flashIndex=flashcards.length-1;flashRevealed=false;e.target.reset();saveFlashcards();toast('Flashcard added')};
+$('#flashcardFlip').onclick=()=>{if(!flashcards.length)return;flashRevealed=!flashRevealed;renderFlashcard()};
+$('#flashcardNext').onclick=()=>{if(!flashcards.length)return;flashIndex=(flashIndex+1)%flashcards.length;flashRevealed=false;renderFlashcard()};
+$('#flashcardPrevious').onclick=()=>{if(!flashcards.length)return;flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flashRevealed=false;renderFlashcard()};
+$('#flashcardDelete').onclick=()=>{if(!flashcards.length)return;flashcards.splice(flashIndex,1);flashIndex=flashcards.length?flashIndex%flashcards.length:0;flashRevealed=false;saveFlashcards();toast('Flashcard deleted')};renderFlashcard();
+
+let focusDuration=25*60,breakDuration=5*60,seconds=focusDuration,timerId=null,timerMode='focus';
+function formatTimer(){return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function showTimer(){const value=formatTimer();$('#timer').textContent=value;const dash=$('#dashFocusTimer');if(dash)dash.textContent=value}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function resetTimer(){stopTimer();seconds=timerMode==='focus'?focusDuration:breakDuration;showTimer();$('#timerStatus').textContent=timerMode==='focus'?'Focus timer ready.':'Break timer ready.';$('#dashFocusStatus').textContent=timerMode==='focus'?'One focused block. One small win.':'Take a short break, then return refreshed.'}
+function startTimer(){if(timerId)return;$('#timerStatus').textContent=timerMode==='focus'?'Focus session in progress':'Break in progress';$('#dashFocusStatus').textContent=timerMode==='focus'?'Focus mode is on. Keep going.':'Break time. Rest your eyes.';timerId=setInterval(()=>{seconds--;showTimer();if(seconds<=0){stopTimer();if(timerMode==='focus'){store.set('sessions',store.get('sessions',0)+1);updateStats();timerMode='break';seconds=breakDuration;$('#timerStatus').textContent='Focus complete. Break time!';$('#dashFocusStatus').textContent='Focus block complete. Take your break.';toast('Focus session complete — take a break')}else{timerMode='focus';seconds=focusDuration;$('#timerStatus').textContent='Break complete. Ready to focus again?';$('#dashFocusStatus').textContent='Break complete. Ready for another focus sprint?';toast('Break complete — ready for another focus session')}showTimer()}},1000)}
+function pauseTimer(){if(!timerId)return;stopTimer();$('#timerStatus').textContent='Paused';$('#dashFocusStatus').textContent='Timer paused. Resume when ready.'}
+$('#applyTimerSettings').onclick=()=>{const f=Number($('#focusMinutes').value),b=Number($('#breakMinutes').value);if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60){toast('Focus: 1–180 min. Break: 1–60 min.');return}focusDuration=f*60;breakDuration=b*60;timerMode='focus';resetTimer();toast('Timer durations updated')};
+$('#timerStart').onclick=startTimer;$('#timerPause').onclick=pauseTimer;$('#timerReset').onclick=resetTimer;
+$('#dashTimerStart').onclick=startTimer;$('#dashTimerPause').onclick=pauseTimer;$('#dashTimerReset').onclick=resetTimer;showTimer();
+const quizBank=[['A train travels 120 km in 2 hours. What is its average speed?',['40 km/h','50 km/h','60 km/h','80 km/h'],2],['What is 15% of 200?',['15','20','30','35'],2],['Find the next number: 2, 4, 8, 16, __',['18','24','30','32'],3],['If 5 workers finish a task in 10 days, how many worker-days is the task?',['15','25','50','100'],2],['A number increased by 20% becomes 120. What was the original number?',['90','96','100','110'],2],['What is 25% of 360?',['60','80','90','120'],2],['A car covers 150 km in 3 hours. Find its average speed.',['40 km/h','45 km/h','50 km/h','60 km/h'],2],['The ratio of 2:3 is equivalent to which?',['4:6','3:5','6:8','8:9'],0],['If x + 7 = 19, what is x?',['10','11','12','13'],2],['Find the next number: 5, 10, 20, 40, __',['45','60','70','80'],3],['A shop gives 10% discount on ₹500. What is the sale price?',['₹400','₹450','₹475','₹490'],1],['The average of 8 and 14 is?',['10','11','12','13'],1],['If 12 workers complete a job in 6 days, how many worker-days are required?',['18','36','72','84'],2],['A number divided by 4 equals 9. What is the number?',['13','27','36','45'],2],['Find the odd one out: 3, 5, 7, 9, 11',['3','7','9','11'],2],['What is the simple interest on ₹1000 at 5% per year for 2 years?',['₹50','₹100','₹150','₹200'],1],['A product costs ₹800 after a 20% discount. What was its marked price?',['₹900','₹960','₹1000','₹1200'],2],['Find the next number: 1, 4, 9, 16, __',['20','24','25','36'],2],['If 3 pens cost ₹45, what is the cost of 7 pens?',['₹90','₹100','₹105','₹115'],2],['A person walks 6 km in 1.5 hours. Average speed?',['3 km/h','4 km/h','5 km/h','6 km/h'],1],['What is 40% of 250?',['75','90','100','125'],2],['If 2x = 34, then x = ?',['14','15','16','17'],3],['A class has 18 girls and 12 boys. What percentage are boys?',['30%','35%','40%','45%'],2],['Find the next number: 7, 14, 21, 28, __',['30','32','35','42'],2],['A clock shows 3:00. What is the angle between the hands?',['60°','75°','90°','120°'],2]];function pickQuiz(previous){let pool=[...quizBank],picked=[];for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}picked=pool.slice(0,5);if(previous&&picked.every((q,i)=>q===previous[i]))return pickQuiz(previous);return picked}let quiz=pickQuiz();
+let qi=0,answers={},submitted=false;function renderQuiz(){let q=quiz[qi];$('#quizCount').textContent=`Question ${qi+1} of ${quiz.length}`;$('#question').textContent=q[0];$('#options').innerHTML=q[1].map((v,i)=>`<button class="quiz-option ${answers[qi]===i?'selected':''}" data-opt="${i}">${String.fromCharCode(65+i)}. ${v}</button>`).join('');$$('[data-opt]').forEach(b=>b.onclick=()=>{if(submitted)return;answers[qi]=Number(b.dataset.opt);renderQuiz()});$('#quizFeedback').textContent=submitted?`Quiz complete. Score: ${quiz.filter((q,i)=>answers[i]===q[2]).length}/${quiz.length}`:'Choose one answer.';$('#nextQuestion').textContent=qi===quiz.length-1?(submitted?'Try again':'Finish quiz'):'Next question'}
+$('#nextQuestion').onclick=()=>{if(qi<quiz.length-1){if(answers[qi]===undefined){toast('Choose an answer first');return}qi++;renderQuiz()}else if(!submitted){if(answers[qi]===undefined){toast('Choose an answer first');return}submitted=true;renderQuiz()}else{const previous=quiz;quiz=pickQuiz(previous);qi=0;answers={};submitted=false;renderQuiz()}};renderQuiz();
+let profile=store.get('profile',{name:'',type:'College student'});$('#profileName').value=profile.name;$('#profileType').value=profile.type;$('#avatar').textContent=(profile.name||'S').trim()[0].toUpperCase();$('#profileEmail').value='';$('#avatar').onclick=openProfilePopover;
+function openProfilePopover(){const data=store.get('profile',{name:'',type:'College student'});const name=(data.name||currentUser?.user_metadata?.display_name||'Student').trim()||'Student';const email=currentUser?.email||$('#profileEmail').value||'Not signed in';$('#profilePopoverName').textContent=name;$('#profilePopoverEmail').textContent=email;$('#profilePopoverType').textContent=data.type||'Learner';$('#profilePopoverAvatar').textContent=name.charAt(0).toUpperCase();$('#profilePopover').classList.add('open');$('#profilePopover').setAttribute('aria-hidden','false');document.body.classList.add('profile-popover-open');$('#closeProfilePopover').focus()}
+function closeProfilePopover(){const pop=$('#profilePopover');if(!pop)return;pop.classList.remove('open');pop.setAttribute('aria-hidden','true');document.body.classList.remove('profile-popover-open')}
+$('#closeProfilePopover').onclick=closeProfilePopover;$('#profilePopover').addEventListener('click',e=>{if(e.target===$('#profilePopover'))closeProfilePopover()});$('#editProfileFromPopover').onclick=()=>{closeProfilePopover();go('profile');setTimeout(()=>$('#profileName').focus(),180)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#profilePopover').classList.contains('open'))closeProfilePopover()});
+$('#saveProfile').onclick=()=>{const name=$('#profileName').value.trim();if(!name){toast('Enter a display name');$('#profileName').focus();return}profile={...profile,name,type:$('#profileType').value};store.set('profile',profile);$('#avatar').textContent=(profile.name||currentUser?.email||'S').trim()[0].toUpperCase();$('#profileEmail').value=currentUser?.email||'';if(currentUser&&supabaseClient)saveCloudDataNow();toast('Profile saved')};
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){go('learn');$('#resourceSearch').value=e.target.value;renderResources();}});
+
+
+// UPSC preparation tools — locally persisted in this browser
+const upscTopics=[
+ ['GS Paper I','Ancient & Medieval India','Modern Indian history','Indian culture & heritage','World history','Indian society','Physical geography','Indian & world geography'],
+ ['GS Paper II','Constitution & polity','Governance & social justice','Parliament & state legislatures','Judiciary & constitutional bodies','International relations'],
+ ['GS Paper III','Indian economy & planning','Agriculture & food security','Science & technology','Environment & biodiversity','Disaster management','Internal security'],
+ ['GS Paper IV','Ethics & human values','Attitude & aptitude','Emotional intelligence','Probity in governance','Case-study practice']
+];
+let upscChecked=store.get('upsc_checked',{}),upscNotes=store.get('upsc_notes',[]),upscHours=store.get('upsc_hours',{target:6,done:0,date:''});
+function renderUpscSyllabus(){
+ const host=$('#upscSyllabusList');if(!host)return;
+ host.innerHTML=upscTopics.map((group,g)=>'<div style="margin:12px 0 6px;font-size:12px;font-weight:800;color:var(--brand)">'+group[0]+'</div>'+group.slice(1).map((topic,i)=>{const id=g+'-'+i;return '<label class="task '+(upscChecked[id]?'done':'')+'"><input type="checkbox" data-upsc-topic="'+id+'" '+(upscChecked[id]?'checked':'')+'><span class="task-name">'+escapeHtml(topic)+'</span></label>'}).join('')).join('');
+ const total=upscTopics.reduce((n,g)=>n+g.length-1,0),done=Object.values(upscChecked).filter(Boolean).length,pct=Math.round(done/total*100);
+ $('#upscDoneCount').textContent=done+' / '+total;$('#upscProgressLabel').textContent=pct+'% of tracked topics';$('#upscSyllabusPercent').textContent=pct+'%';$('#upscSyllabusBar').style.width=pct+'%';
+ host.querySelectorAll('[data-upsc-topic]').forEach(el=>el.onchange=()=>{upscChecked[el.dataset.upscTopic]=el.checked;store.set('upsc_checked',upscChecked);renderUpscSyllabus()});
+}
+function renderUpscNotes(){
+ const host=$('#upscNotesList');if(!host)return;
+ $('#upscNotesCount').textContent=upscNotes.length;
+ host.innerHTML=upscNotes.slice(0,8).map(n=>'<div class="resource"><div class="resource-info"><strong>'+escapeHtml(n.title)+'</strong><span>'+escapeHtml(n.date)+' · '+escapeHtml(n.subject)+'<br>'+escapeHtml(n.body).slice(0,180)+'</span></div><button class="btn ghost small" type="button" data-delete-upsc-note="'+n.id+'">Delete</button></div>').join('')||'<div class="empty">No notes saved yet. Add your first current affairs note.</div>';
+ host.querySelectorAll('[data-delete-upsc-note]').forEach(b=>b.onclick=()=>{upscNotes=upscNotes.filter(n=>n.id!==b.dataset.deleteUpscNote);store.set('upsc_notes',upscNotes);renderUpscNotes();toast('Current affairs note deleted')});
+}
+function renderUpscHours(){
+ const todayKey=new Date().toISOString().slice(0,10);
+ if(upscHours.date!==todayKey)upscHours={...upscHours,done:0,date:todayKey};
+ $('#upscTargetHours').value=upscHours.target||6;$('#upscCompletedHours').value=upscHours.done||0;
+ $('#upscHoursLabel').textContent=(upscHours.done||0)+' / '+(upscHours.target||6)+' hrs';
+ $('#upscHoursResult').textContent=(upscHours.done||0)>=(upscHours.target||6)?'Daily target achieved. Review what you learned before stopping.':Math.max(0,(upscHours.target||6)-(upscHours.done||0))+' hours remaining toward today’s target.';
+}
+$('#upscNoteDate').value=new Date().toISOString().slice(0,10);
+$('#upscNoteForm').onsubmit=e=>{e.preventDefault();upscNotes.unshift({id:crypto.randomUUID(),date:$('#upscNoteDate').value,subject:$('#upscNoteSubject').value,title:$('#upscNoteTitle').value.trim(),body:$('#upscNoteBody').value.trim()});store.set('upsc_notes',upscNotes);e.target.reset();$('#upscNoteDate').value=new Date().toISOString().slice(0,10);renderUpscNotes();toast('Current affairs note saved')};
+$('#saveUpscHours').onclick=()=>{const target=Number($('#upscTargetHours').value),done=Number($('#upscCompletedHours').value);if(!Number.isFinite(target)||target<1||target>16||!Number.isFinite(done)||done<0||done>16){toast('Enter hours between 0 and 16; target must be 1–16');return}upscHours={target,done,date:new Date().toISOString().slice(0,10)};store.set('upsc_hours',upscHours);renderUpscHours();toast('Daily study progress saved')};
+function updateUpscWordCount(){const text=$('#upscAnswerText').value.trim(),count=text?text.split(/\s+/).length:0,target=Number($('#upscAnswerTarget').value);$('#upscWordCount').textContent=count+' / '+target+' words';$('#upscWordStatus').textContent=count===0?'Not started':count<target?'Keep writing':count===target?'Target reached':'Over target'}
+$('#upscAnswerText').addEventListener('input',updateUpscWordCount);$('#upscAnswerTarget').addEventListener('change',updateUpscWordCount);
+$('#clearUpscAnswer').onclick=()=>{$('#upscAnswerPrompt').value='';$('#upscAnswerText').value='';updateUpscWordCount();toast('Answer draft cleared')};
+$$('[data-upsc-scroll]').forEach(b=>b.onclick=()=>{const target=document.getElementById(b.dataset.upscScroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
+renderUpscSyllabus();renderUpscNotes();renderUpscHours();updateUpscWordCount();
+
+let supabaseClient=null, currentUser=null, authMode='login', cloudSaveTimer=null;
+const authScreen=$('#authScreen'), studentApp=$('#studentApp');
+function authMessage(message,isError=true){const el=$('#authMessage');el.textContent=message;el.style.color=isError?'#b54708':'#16804a'}
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';$('#authName').required=signup;$('#authName').setCustomValidity('');$('#loginTab').classList.toggle('active',!signup);$('#signupTab').classList.toggle('active',signup);$('#nameRow').classList.toggle('hidden',!signup);$('#authTitle').textContent=signup?'Create your account':'Welcome back';$('#authSubtitle').textContent=signup?'Sign up to save your study plan and profile securely.':'Log in to access your student dashboard and keep your data synced.';$('#authSubmit').textContent=signup?'Create account':'Log in';$('#authPassword').autocomplete=signup?'new-password':'current-password';authMessage('')}
+$('#loginTab').addEventListener('click',e=>{e.preventDefault();setAuthMode('login')});$('#signupTab').addEventListener('click',e=>{e.preventDefault();setAuthMode('signup')});
+function showConfirmation(email){$('#confirmEmail').textContent=email;$('#confirmOverlay').classList.remove('hidden');$('#confirmDone').focus()}
+function hideConfirmation(){$('#confirmOverlay').classList.add('hidden')}
+$('#togglePassword').onclick=()=>{const field=$('#authPassword'),btn=$('#togglePassword'),visible=field.type==='password';field.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-label',visible?'Hide password':'Show password');btn.setAttribute('aria-pressed',String(visible))};
+$('#confirmClose').onclick=hideConfirmation;$('#confirmDone').onclick=hideConfirmation;
+$('#confirmOverlay').addEventListener('click',e=>{if(e.target.id==='confirmOverlay')hideConfirmation()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideConfirmation()});
+$('#resendConfirm').onclick=async()=>{const btn=$('#resendConfirm'),email=$('#confirmEmail').textContent;btn.disabled=true;btn.textContent='Sending…';try{const {error}=await supabaseClient.auth.resend({type:'signup',email});if(error)throw error;btn.textContent='Confirmation email sent';}catch(err){btn.textContent=err.message||'Could not resend';}finally{setTimeout(()=>{btn.disabled=false;btn.textContent='Resend confirmation email'},3500)}};
+
+// Mobile browsers can restore the previous scroll offset after auth reveals a previously hidden app.
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+function resetAppViewport(){
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+}
+function showSignedIn(user){
+ currentUser=user;
+ // Reveal the app without asking the browser to scroll an off-screen element into view.
+ // The authenticated shell is now in normal document flow; reset the document once.
+ try{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur()}catch(e){}
+ authScreen.classList.add('hidden');
+ studentApp.classList.remove('hidden');
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0});
+ $('#userEmail').textContent=user.email||'';
+ $('#profileEmail').value=user.email||'';
+ $('#avatar').textContent=((user.user_metadata?.display_name||profile?.name||user.email||'S').trim()[0]||'S').toUpperCase()
+}
+function showSignedOut(){currentUser=null;studentApp.classList.add('hidden');authScreen.classList.remove('hidden');$('#userEmail').textContent=''}
+async function loadCloudData(){
+ if(!currentUser)return;
+ const {data,error}=await supabaseClient.from('student_data').select('tasks, profile, sessions').eq('user_id',currentUser.id).maybeSingle();
+ if(error){toast('Could not load cloud data: '+error.message);return}
+ if(data){tasks=Array.isArray(data.tasks)?data.tasks:[];profile=data.profile&&typeof data.profile==='object'?data.profile:{name:currentUser.user_metadata?.display_name||'',type:'College student'};store.set('tasks',tasks);store.set('profile',profile);store.set('sessions',Number(data.sessions)||0);$('#profileName').value=profile.name||'';$('#profileType').value=profile.type||'College student';$('#profileEmail').value=currentUser.email||'';$('#avatar').textContent=(profile.name||currentUser.email||'S')[0].toUpperCase();renderTasks();updateStats()}
+ else {await saveCloudDataNow()}
+}
+async function saveCloudDataNow(){
+ if(!currentUser||!supabaseClient)return;
+ const payload={user_id:currentUser.id,tasks,profile,sessions:store.get('sessions',0),updated_at:new Date().toISOString()};
+ const {error}=await supabaseClient.from('student_data').upsert(payload,{onConflict:'user_id'});
+ if(error)toast('Cloud save failed: '+error.message)
+}
+window.studentHubSaveCloud=()=>{if(!currentUser)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudDataNow,500)};
+if(SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.length > 20&&window.supabase){
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ // Give auth requests a visible timeout so the form never stays in a silent waiting state.
+ async function authRequest(request){
+  let timer;
+  try{return await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Sign-in is taking too long. Check your connection and try again.')),15000)})])}
+  finally{clearTimeout(timer)}
+ }
+ $('#authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value,name=$('#authName').value.trim();
+  if(authMode==='signup'&&!name){$('#authName').setCustomValidity('Please enter your full name.');$('#authName').reportValidity();return}
+  $('#authName').setCustomValidity('');
+  $('#authSubmit').disabled=true;$('#authSubmit').textContent=authMode==='signup'?'Creating account…':'Signing in…';authMessage('Connecting securely to your account…',false);
+  try{
+   if(authMode==='signup'){
+    const {data,error}=await authRequest(supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}}));
+    if(error)throw error;
+    if(data.session&&data.user){showSignedIn(data.user);authMessage('Account created. Opening your dashboard…',false);setTimeout(()=>loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.'))),0)}
+    else{setAuthMode('login');showConfirmation(email)}
+   }else{
+    const {data,error}=await authRequest(supabaseClient.auth.signInWithPassword({email,password}));
+    if(error)throw error;
+    if(data.user){showSignedIn(data.user);authMessage('Signed in. Opening your dashboard…',false);setTimeout(()=>loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.'))),0)}
+    else throw new Error('Sign-in returned no user. Please try again.')
+   }
+  }catch(err){
+   const msg=err.message||'Authentication failed';
+   if(/email not confirmed|confirm your email|email confirmation/i.test(msg)){showConfirmation($('#authEmail').value.trim())}
+   else if(/failed to fetch|network|timeout|too long/i.test(msg)){authMessage('Could not reach the sign-in service. Check your internet connection, then try again. Details: '+msg)}
+   else{authMessage(msg)}
+  }finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='signup'?'Create account':'Log in'}
+ };
+ $('#signOutBtn').onclick=async()=>{await saveCloudDataNow();const {error}=await supabaseClient.auth.signOut();if(error)toast(error.message)};
+ // Keep the auth-state callback synchronous. Awaiting a Supabase query inside
+ // this callback can hold the auth lock and stall the app after login.
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+   showSignedIn(session.user); // Reveal the dashboard immediately.
+   if(event==='INITIAL_SESSION'){
+    setTimeout(()=>{loadCloudData().catch(err=>toast('Cloud data could not load: '+(err?.message||'Please refresh.')))},0);
+   }
+  }else showSignedOut();
+ });
+}else{
+ showSignedOut();
+ $('#authSubmit').disabled=true;
+ authMessage('Setup required: add your Supabase project URL and anon key in index.html after creating the database tables.');
+}
+
+
+/* Persistent three-mode appearance control */
+(function setupThemePicker(){const root=document.documentElement,buttons=[...document.querySelectorAll('[data-theme-choice]')];function setTheme(theme){if(!['default','day','night'].includes(theme))theme='default';root.setAttribute('data-theme',theme);try{localStorage.setItem('studentHubTheme',theme)}catch(e){}buttons.forEach(button=>{const active=button.dataset.themeChoice===theme;button.setAttribute('aria-pressed',String(active))});const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='night'?'#10141d':theme==='day'?'#fffaf0':'#101827'}buttons.forEach(button=>button.addEventListener('click',()=>setTheme(button.dataset.themeChoice)));setTheme(root.getAttribute('data-theme')||'default')})();
+</script></body></html>
