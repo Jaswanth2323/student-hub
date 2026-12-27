@@ -152,50 +152,53 @@ export function AuthPage() {
       style={{ backgroundColor: 'var(--bg)' }}
     >
       {/* Top minimal bar */}
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div
-            className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-md"
-            style={{ background: 'linear-gradient(135deg, var(--accent), #8b5cf6)' }}
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm sm:h-10 sm:w-10"
+            style={{ backgroundColor: 'var(--accent)' }}
           >
             <GraduationCap className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-[var(--text)]">Student Hub</span>
+          <span className="text-base font-bold tracking-tight text-[var(--text)] sm:text-lg">
+            Student Hub
+          </span>
         </div>
-        <ThemeSegmentedControl />
+        <div className="w-[210px] sm:w-auto">
+          <ThemeSegmentedControl fullWidth />
+        </div>
       </div>
 
       {/* Main split panel */}
-      <div className="mx-auto my-8 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-12">
+      <div className="mx-auto my-6 grid w-full max-w-6xl items-center gap-6 sm:my-8 lg:grid-cols-12 lg:gap-10">
         {/* Left value proposition */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-6"
+          className="text-center lg:col-span-6 lg:text-left"
         >
           <span
-            className="mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+            className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold sm:mb-4 sm:text-xs"
             style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}
           >
             <Sparkles className="h-3.5 w-3.5" />
             Built for students across India
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl sm:leading-[1.12]">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-4xl lg:text-5xl lg:leading-[1.1]">
             Your entire student life, cleanly organized.
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:mt-4 sm:text-base lg:mx-0">
             Study planning, Coding &amp; DSA tracks, randomized quizzes, UPSC preparation,
-            resume building, scholarships, community discussions, and academic calculators —
-            unified in one fast, distraction-free workspace.
+            resume building, scholarships, and academic calculators — in one calm workspace.
           </p>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <div className="mt-6 hidden gap-3 sm:mt-8 sm:grid sm:grid-cols-3">
             {[
               { icon: BookOpen, title: 'Curated & Free', desc: 'Verified Indian & global portals' },
               { icon: ShieldCheck, title: 'Private by Design', desc: 'Supabase Auth + PostgreSQL RLS' },
               { icon: CheckCircle2, title: 'Cross-Device', desc: 'Tasks, quizzes & goals synced' },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="glass-card p-4">
+              <div key={title} className="glass-card p-4 text-left">
                 <Icon className="mb-2 h-5 w-5" style={{ color: 'var(--accent)' }} />
                 <div className="text-sm font-semibold text-[var(--text)]">{title}</div>
                 <div className="mt-0.5 text-xs text-[var(--text-muted)]">{desc}</div>

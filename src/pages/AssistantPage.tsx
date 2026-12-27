@@ -157,13 +157,13 @@ export function AssistantPage() {
 
       {/* Main AI Interface */}
       <div className="glass-card p-5 sm:p-6">
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="h-scroll-strip mb-4">
           {MODES.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => setMode(m.id)}
-              className="rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+              className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
               style={{
                 borderColor: mode === m.id ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: mode === m.id ? 'var(--accent-soft)' : 'var(--surface-solid)',

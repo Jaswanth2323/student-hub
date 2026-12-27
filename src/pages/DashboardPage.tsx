@@ -108,150 +108,155 @@ export function DashboardPage() {
   }, [examCountdown]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Welcome Hero */}
-      <section className="glass-card relative overflow-hidden p-6 sm:p-7">
-        <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <section className="glass-card relative overflow-hidden p-5 sm:p-6">
+        <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="mb-1.5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium text-[var(--text-muted)]" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-solid)' }}>
+            <div
+              className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-subtle)' }}
+            >
               <span>
                 {new Date().toLocaleDateString('en-IN', {
-                  weekday: 'long',
+                  weekday: 'short',
                   day: 'numeric',
-                  month: 'long',
+                  month: 'short',
                 })}
               </span>
               <span>·</span>
               <span>{profile.education_level}</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+            <h1 className="text-[1.4rem] font-bold tracking-tight text-[var(--text)] sm:text-[1.75rem]">
               {greeting}, {profile.full_name || 'Student'}.
             </h1>
-            <p className="mt-1.5 max-w-xl text-sm text-[var(--text-muted)]">
+            <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
               {stats.totalTasks === 0
-                ? 'Start by adding today’s study tasks or exploring curated resources and practice quizzes.'
-                : `You have completed ${stats.completedTasks} of ${stats.totalTasks} tasks (${stats.completionPct}%) and logged ${stats.todayMinutes} focus minutes today.`}
+                ? 'Add your first study task or launch a randomized quiz to start tracking progress.'
+                : `${stats.completedTasks} of ${stats.totalTasks} tasks done (${stats.completionPct}%) · ${stats.todayMinutes} focus min today.`}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link to="/planner" className="sh-btn-primary">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:flex-nowrap sm:items-center">
+            <Link to="/planner" className="sh-btn-primary text-xs sm:text-sm">
               <Plus className="h-4 w-4" />
-              Add Study Task
+              Add Task
             </Link>
-            <Link to="/quizzes" className="sh-btn-secondary">
-              Take a Quiz
+            <Link to="/quizzes" className="sh-btn-secondary text-xs sm:text-sm">
+              Take Quiz
             </Link>
           </div>
         </div>
       </section>
 
-      {/* KPI Summary Grid */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="glass-card p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      {/* KPI Summary Grid — Crisp 2x2 above the fold even on 360px/390px phones */}
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <div className="glass-card p-3.5 sm:p-5">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] sm:text-[11px]">
               Tasks Done
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}>
-              <CheckCircle2 className="h-4.5 w-4.5" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}>
+              <CheckCircle2 className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5" />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-bold tracking-tight text-[var(--text)]">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:mt-3 sm:text-3xl">
             {stats.completedTasks}
-            <span className="ml-1 text-base font-medium text-[var(--text-muted)]">
-              / {stats.totalTasks}
+            <span className="ml-0.5 text-sm font-medium text-[var(--text-muted)] sm:ml-1 sm:text-base">
+              /{stats.totalTasks}
             </span>
           </div>
-          <div className="mt-2 text-xs text-[var(--text-muted)]">
-            {stats.totalTasks === 0 ? 'No tasks added yet' : `${stats.completionPct}% completion rate`}
+          <div className="mt-1 truncate text-[11px] text-[var(--text-muted)] sm:mt-2 sm:text-xs">
+            {stats.totalTasks === 0 ? 'No tasks yet' : `${stats.completionPct}% done`}
           </div>
         </div>
 
-        <div className="glass-card p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Today’s Focus
+        <div className="glass-card p-3.5 sm:p-5">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] sm:text-[11px]">
+              Today
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: 'var(--success-soft)', color: 'var(--success)' }}>
-              <Clock className="h-4.5 w-4.5" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl" style={{ backgroundColor: 'var(--success-soft)', color: 'var(--success)' }}>
+              <Clock className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5" />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-bold tracking-tight text-[var(--text)]">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:mt-3 sm:text-3xl">
             {stats.todayMinutes}
-            <span className="ml-1 text-base font-medium text-[var(--text-muted)]">min</span>
+            <span className="ml-0.5 text-sm font-medium text-[var(--text-muted)] sm:ml-1 sm:text-base">m</span>
           </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{ width: `${goalPct}%`, backgroundColor: 'var(--success)' }}
             />
           </div>
-          <div className="mt-1.5 text-xs text-[var(--text-muted)]">
-            {goalPct}% of {profile.daily_goal_minutes} min daily goal
+          <div className="mt-1 truncate text-[11px] text-[var(--text-muted)] sm:text-xs">
+            Goal: {profile.daily_goal_minutes}m ({goalPct}%)
           </div>
         </div>
 
-        <div className="glass-card p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Quiz Average
+        <div className="glass-card p-3.5 sm:p-5">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] sm:text-[11px]">
+              Quiz Avg
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: 'var(--warning-soft)', color: 'var(--warning)' }}>
-              <Trophy className="h-4.5 w-4.5" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl" style={{ backgroundColor: 'var(--warning-soft)', color: 'var(--warning)' }}>
+              <Trophy className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5" />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-bold tracking-tight text-[var(--text)]">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:mt-3 sm:text-3xl">
             {stats.avgQuiz !== null ? `${stats.avgQuiz}%` : '—'}
           </div>
-          <div className="mt-2 text-xs text-[var(--text-muted)]">
+          <div className="mt-1 truncate text-[11px] text-[var(--text-muted)] sm:mt-2 sm:text-xs">
             {quizAttempts.length === 0
-              ? 'Take a quiz to track accuracy'
-              : `Across ${quizAttempts.length} attempt${quizAttempts.length > 1 ? 's' : ''}`}
+              ? 'No attempts yet'
+              : `${quizAttempts.length} attempt${quizAttempts.length > 1 ? 's' : ''}`}
           </div>
         </div>
 
-        <div className="glass-card p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Focus Sessions
+        <div className="glass-card p-3.5 sm:p-5">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] sm:text-[11px]">
+              Sessions
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}>
-              <Flame className="h-4.5 w-4.5" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}>
+              <Flame className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5" />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-bold tracking-tight text-[var(--text)]">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:mt-3 sm:text-3xl">
             {stats.focusCount}
           </div>
-          <div className="mt-2 text-xs text-[var(--text-muted)]">
-            {stats.focusMinutesTotal} total minutes logged
+          <div className="mt-1 truncate text-[11px] text-[var(--text-muted)] sm:mt-2 sm:text-xs">
+            {stats.focusMinutesTotal} total mins
           </div>
         </div>
       </section>
 
       {/* Quick Actions */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
-          { to: '/resources', title: 'Learning Library', desc: `${LEARNING_RESOURCES.length} verified portals`, icon: BookOpen },
-          { to: '/coding', title: 'Coding & DSA', desc: `${stats.codingPct}% topics done`, icon: Code2 },
-          { to: '/assistant', title: 'AI Assistant', desc: 'Notes, Q&A & plans', icon: Sparkles },
-          { to: '/opportunities', title: 'Scholarships', desc: 'Indian student schemes', icon: Award },
+          { to: '/resources', title: 'Learning Library', desc: `${LEARNING_RESOURCES.length} portals`, icon: BookOpen },
+          { to: '/coding', title: 'Coding & DSA', desc: `${stats.codingPct}% done`, icon: Code2 },
+          { to: '/assistant', title: 'AI Assistant', desc: 'Notes & Q&A', icon: Sparkles },
+          { to: '/opportunities', title: 'Scholarships', desc: 'India schemes', icon: Award },
         ].map(({ to, title, desc, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            className="glass-card glass-card-hover flex items-start justify-between gap-3 p-4"
+            className="glass-card glass-card-hover flex items-center gap-3 p-3.5 sm:items-start sm:justify-between sm:p-4"
           >
-            <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-3 sm:block">
               <div
-                className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:mb-2.5"
                 style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}
               >
                 <Icon className="h-4.5 w-4.5" />
               </div>
-              <div className="text-sm font-semibold leading-snug text-[var(--text)]">{title}</div>
-              <div className="mt-0.5 text-xs text-[var(--text-muted)]">{desc}</div>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold leading-tight text-[var(--text)] sm:text-sm">{title}</div>
+                <div className="mt-0.5 text-[11px] text-[var(--text-muted)] sm:text-xs">{desc}</div>
+              </div>
             </div>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            <ArrowUpRight className="hidden h-4 w-4 shrink-0 text-[var(--text-muted)] sm:block" />
           </Link>
         ))}
       </section>
@@ -498,10 +503,10 @@ export function DashboardPage() {
 export function PriorityBadge({ priority }: { priority: 'Low' | 'Normal' | 'High' }) {
   const styles =
     priority === 'High'
-      ? 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/20'
+      ? 'bg-red-500/12 text-red-600 dark:text-red-400 border-red-500/20'
       : priority === 'Low'
-        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-        : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/20';
+        ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+        : 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/20';
   return (
     <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${styles}`}>
       {priority}

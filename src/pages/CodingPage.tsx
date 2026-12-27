@@ -66,13 +66,13 @@ export function CodingPage() {
 
       {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="h-scroll-strip">
           {CODING_TRACKS.map((tr) => (
             <button
               key={tr}
               type="button"
               onClick={() => setTrack(tr)}
-              className="rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+              className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
               style={{
                 borderColor: track === tr ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: track === tr ? 'var(--accent-soft)' : 'var(--surface-solid)',

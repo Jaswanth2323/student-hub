@@ -71,14 +71,14 @@ export function ResourcesPage() {
         </div>
       </div>
 
-      {/* Category Chips */}
-      <div className="flex flex-wrap gap-2">
+      {/* Category Chips — horizontal swipe strip on mobile */}
+      <div className="h-scroll-strip">
         {RESOURCE_CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategory(cat)}
-            className="rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+            className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
             style={{
               borderColor: category === cat ? 'var(--accent)' : 'var(--border)',
               backgroundColor: category === cat ? 'var(--accent-soft)' : 'var(--surface-solid)',

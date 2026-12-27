@@ -201,14 +201,22 @@ with sync_playwright() as p:
         ov = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
         check(f"Viewport {w}x{h} no overflow", ov["sw"] <= ov["iw"] + 1, str(ov))
         if w == 390:
-            page.screenshot(path=f"{OUT_DIR}/dashboard-mobile-390.png", full_page=True)
+            page.screenshot(path=f"{OUT_DIR}/dashboard-mobile-390.png", full_page=False)
+            page.locator('[data-theme-choice="night"]').click()
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"{OUT_DIR}/dashboard-mobile-night-390.png", full_page=False)
+            page.locator('[data-theme-choice="day"]').click()
+            page.wait_for_timeout(200)
             # Check mobile drawer opens cleanly
             page.get_by_role("button", name="Open menu").click()
             page.wait_for_timeout(250)
             check("Mobile drawer opens", page.get_by_role("button", name="Close navigation").is_visible())
             page.get_by_role("button", name="Close navigation").click()
+            page.goto(f"{BASE_URL}#/tools", wait_until="networkidle")
+            page.wait_for_timeout(200)
+            page.screenshot(path=f"{OUT_DIR}/tools-mobile-390.png", full_page=False)
         if w == 768:
-            page.screenshot(path=f"{OUT_DIR}/dashboard-tablet-768.png", full_page=True)
+            page.screenshot(path=f"{OUT_DIR}/dashboard-tablet-768.png", full_page=False)
 
     check("Zero uncaught page errors", len(page_errors) == 0, str(page_errors))
     # Ignore favicon 404 or font offline network warnings if any, report real JS errors

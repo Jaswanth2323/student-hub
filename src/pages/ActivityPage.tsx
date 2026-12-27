@@ -31,13 +31,13 @@ export function ActivityPage() {
         subtitle="A real timeline of your completed tasks, focus sessions, quiz scores, and learning milestones."
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="h-scroll-strip">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setFilter(cat)}
-            className="rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition"
+            className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition"
             style={{
               borderColor: filter === cat ? 'var(--accent)' : 'var(--border)',
               backgroundColor: filter === cat ? 'var(--accent-soft)' : 'var(--surface-solid)',

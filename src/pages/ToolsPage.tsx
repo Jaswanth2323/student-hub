@@ -176,13 +176,13 @@ export function ToolsPage() {
         }
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="h-scroll-strip">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition"
             style={{
               borderColor: tab === id ? 'var(--accent)' : 'var(--border)',
               backgroundColor: tab === id ? 'var(--accent-soft)' : 'var(--surface-solid)',
@@ -239,9 +239,9 @@ export function ToolsPage() {
                 <Plus className="h-3.5 w-3.5" /> Add Course
               </button>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {courses.map((c, i) => (
-                <div key={i} className="grid grid-cols-12 gap-2">
+                <div key={i} className="grid grid-cols-12 gap-2 rounded-2xl border p-2.5 sm:border-0 sm:p-0" style={{ borderColor: 'var(--border)' }}>
                   <input
                     value={c.name}
                     onChange={(e) => {
@@ -250,7 +250,7 @@ export function ToolsPage() {
                       setCourses(next);
                     }}
                     placeholder="Course Name"
-                    className="sh-input col-span-5"
+                    className="sh-input col-span-12 sm:col-span-5"
                   />
                   <input
                     type="number"
@@ -263,7 +263,7 @@ export function ToolsPage() {
                       setCourses(next);
                     }}
                     placeholder="Credits"
-                    className="sh-input col-span-3"
+                    className="sh-input col-span-5 sm:col-span-3"
                   />
                   <input
                     type="number"
@@ -277,12 +277,12 @@ export function ToolsPage() {
                       setCourses(next);
                     }}
                     placeholder="GP"
-                    className="sh-input col-span-3"
+                    className="sh-input col-span-5 sm:col-span-3"
                   />
                   <button
                     type="button"
                     onClick={() => setCourses(courses.filter((_, idx) => idx !== i))}
-                    className="col-span-1 flex items-center justify-center rounded-xl text-red-500 hover:bg-red-500/10"
+                    className="col-span-2 flex items-center justify-center rounded-xl text-red-500 hover:bg-red-500/10 sm:col-span-1"
                     aria-label="Remove course"
                   >
                     <Trash2 className="h-4 w-4" />

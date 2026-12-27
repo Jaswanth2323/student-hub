@@ -175,13 +175,13 @@ export function CommunityPage() {
       )}
 
       {/* Filter pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="h-scroll-strip">
         {['All', ...POST_CATEGORIES].map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategoryFilter(cat)}
-            className="rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+            className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
             style={{
               borderColor: categoryFilter === cat ? 'var(--accent)' : 'var(--border)',
               backgroundColor: categoryFilter === cat ? 'var(--accent-soft)' : 'var(--surface-solid)',

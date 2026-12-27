@@ -1,6 +1,7 @@
 import { Monitor, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useApp } from '../context/AppContext';
+import { cn } from '../lib/utils';
 import type { ThemeMode } from '../types';
 
 const OPTIONS: Array<{ value: ThemeMode; label: string; Icon: typeof Monitor }> = [
@@ -9,7 +10,7 @@ const OPTIONS: Array<{ value: ThemeMode; label: string; Icon: typeof Monitor }> 
   { value: 'night', label: 'Night', Icon: Moon },
 ];
 
-export function ThemeSegmentedControl() {
+export function ThemeSegmentedControl({ fullWidth = false }: { fullWidth?: boolean }) {
   const { themeMode, setThemeMode } = useTheme();
   const { updatePreferences, isAuthenticated } = useApp();
 
@@ -22,7 +23,7 @@ export function ThemeSegmentedControl() {
 
   return (
     <div
-      className="theme-segmented"
+      className={cn('theme-segmented', fullWidth && 'w-full')}
       role="group"
       aria-label="Appearance theme mode"
       data-testid="theme-selector"

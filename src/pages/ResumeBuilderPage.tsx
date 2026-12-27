@@ -1,10 +1,12 @@
-import { Printer, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Printer, Plus, Trash2, Edit3, Eye } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PageHeader } from '../components/ui/Common';
 import type { ResumeData } from '../types';
 
 export function ResumeBuilderPage() {
   const { workspace, updateResume } = useApp();
+  const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
   const r = workspace.resume;
 
   const set = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
@@ -12,7 +14,7 @@ export function ResumeBuilderPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div className="no-print">
         <PageHeader
           badge="Career"
@@ -25,11 +27,42 @@ export function ResumeBuilderPage() {
             </button>
           }
         />
+
+        {/* Mobile / Tablet Edit vs Preview switcher */}
+        <div
+          className="mt-4 flex rounded-xl border p-1 xl:hidden"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--seg-track)' }}
+        >
+          <button
+            type="button"
+            onClick={() => setMobileTab('edit')}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition"
+            style={
+              mobileTab === 'edit'
+                ? { backgroundColor: 'var(--seg-thumb)', color: 'var(--text)', boxShadow: 'var(--seg-thumb-shadow)' }
+                : { color: 'var(--text-muted)' }
+            }
+          >
+            <Edit3 className="h-3.5 w-3.5" /> Edit Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('preview')}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition"
+            style={
+              mobileTab === 'preview'
+                ? { backgroundColor: 'var(--seg-thumb)', color: 'var(--text)', boxShadow: 'var(--seg-thumb-shadow)' }
+                : { color: 'var(--text-muted)' }
+            }
+          >
+            <Eye className="h-3.5 w-3.5" /> Preview PDF
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Editor panel */}
-        <div className="no-print space-y-4 xl:col-span-6">
+        <div className={`no-print space-y-4 xl:col-span-6 ${mobileTab === 'preview' ? 'hidden xl:block' : 'block'}`}>
           <div className="glass-card p-5">
             <h2 className="mb-3 text-sm font-bold text-[var(--text)]">Template Style</h2>
             <div className="grid grid-cols-3 gap-2">
@@ -199,8 +232,8 @@ export function ResumeBuilderPage() {
         </div>
 
         {/* Live Print-Ready Sheet Preview */}
-        <div className="xl:col-span-6">
-          <div className="resume-print-sheet sticky top-20 rounded-2xl border bg-white p-8 text-slate-900 shadow-md">
+        <div className={`xl:col-span-6 ${mobileTab === 'edit' ? 'hidden xl:block print:block' : 'block'}`}>
+          <div className="resume-print-sheet sticky top-20 overflow-x-auto rounded-2xl border bg-white p-5 text-slate-900 shadow-md sm:p-8">
             <div
               className={`border-b pb-4 ${
                 r.template === 'academic' ? 'text-center border-slate-800' : r.template === 'modern' ? 'border-indigo-600 border-b-2' : 'border-slate-300'

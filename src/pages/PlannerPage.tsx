@@ -359,22 +359,22 @@ export function PlannerPage() {
       </div>
 
       {/* Filters & View Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'pending' | 'completed')}
-            className="sh-select w-auto"
+            className="sh-select sm:w-auto"
             aria-label="Filter by status"
           >
-            <option value="all">All Tasks ({tasks.length})</option>
+            <option value="all">All ({tasks.length})</option>
             <option value="pending">Pending ({tasks.length - completedCount})</option>
-            <option value="completed">Completed ({completedCount})</option>
+            <option value="completed">Done ({completedCount})</option>
           </select>
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as 'all' | TaskPriority)}
-            className="sh-select w-auto"
+            className="sh-select sm:w-auto"
             aria-label="Filter by priority"
           >
             <option value="all">All Priorities</option>
@@ -385,7 +385,7 @@ export function PlannerPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'newest' | 'due_date' | 'priority')}
-            className="sh-select w-auto"
+            className="sh-select col-span-2 sm:col-span-1 sm:w-auto"
             aria-label="Sort tasks"
           >
             <option value="newest">Sort: Newest</option>
