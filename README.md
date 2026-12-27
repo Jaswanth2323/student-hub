@@ -1,70 +1,78 @@
-# Student Hub — Starter Website
+# Student Hub v2 — All-in-One Student Platform
 
-A responsive, free-first student resource and productivity website.
+A production-ready, iOS-inspired React + TypeScript + Tailwind CSS + Supabase ecosystem designed for students across India.
 
-## Run locally
-1. Extract the ZIP.
-2. Open `index.html` in a modern browser.
-3. No package installation, API key, server, or paid service is required for this starter.
+## Tech Stack
 
-For local development, you can also run:
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router (`HashRouter`), Lucide React, Recharts, Framer Motion
+- **State & Validation:** TanStack Query, React Hook Form, Zod
+- **Backend & Auth:** Supabase Authentication, PostgreSQL with Row Level Security (RLS), Supabase Storage (`avatars` bucket), optional Supabase Edge Function for AI
+
+## Included Modules (18 Routes)
+
+1. **Overview:** Dashboard (real user analytics & Recharts charts), My Activity
+2. **Learn:** Learning Resources Library (search, category filters, bookmarks, recently viewed), Coding & DSA Hub (Python, Java, C, C++, JS, SQL, DSA, Interview Prep + roadmaps), Quizzes & Assessments (timed MCQs with non-repeating randomization & score analytics), AI Student Assistant (server-side Edge Function ready + honest offline study utilities), UPSC Preparation (GS I–IV tracker, official current affairs sources, answer-writing counter, revision notes)
+3. **Productivity:** Study Planner (CRUD tasks with `Low` / `Normal` / `High` priorities, weekly view, Pomodoro timer, daily goals, exam reminders), Weekly Timetable, Student Tools (CGPA, Semester GPA, Attendance, Marks, Unit Converter, Date Diff, Scientific Calculator)
+4. **Career:** Career & Placements (Freshers/Experienced tracks, HR/Tech interview prep, ATS checklist), ATS Resume Builder (3 templates, live preview, PDF print export), Scholarships & Opportunities (Indian portals with `Official Portal` vs `External Platform` badges)
+5. **Community:** Student Community (real Supabase-backed posts, comments & reporting), Updates & Official Announcements, Market Information (official NSE/BSE/SEBI portals + optional live feed proxy)
+6. **Account:** Profile (avatar upload, education details, interests, read-only email), Settings (preferences, password change, integration status)
+
+## Unified Theme Selector
+
+A **single continuous pill segmented control** (`Default | Day | Night`) governs the entire application globally and persists across refreshes:
+- **Default:** Follows system preference
+- **Day:** Forces light mode
+- **Night:** Forces dark mode
+
+## Quick Local Setup
+
 ```bash
-python -m http.server 8000
+npm install
+cp .env.example .env.local   # fill in your Supabase public URL & anon/publishable key
+npm run dev
 ```
-Then open http://localhost:8000.
 
-## Included working features
-- Responsive navigation and dashboard
-- Curated resource directory with search and category filters
-- Career, placement and opportunity links
-- Study task creation, completion, deletion and filtering
-- Local CGPA-to-percentage estimator (editable multiplier)
-- Marks percentage calculator
-- Pomodoro focus timer with local session count
-- Five-question aptitude quiz
-- Local profile preferences
-- Browser localStorage persistence
+Build & preview locally:
 
-## Important limitations
-This is a functional front-end starter, not a production multi-user platform.
-- User data is stored in the current browser only; it does not sync across devices.
-- There is no server-side authentication, shared database, admin console, AI tutor, automatic job feed, or automated resource ingestion yet.
-- External links lead to third-party providers. Their availability, fees, eligibility and terms can change.
-- The CGPA multiplier is configurable because Indian institutions do not all use the same conversion rule.
+```bash
+npm run build
+npm run preview
+```
 
-## Recommended next production steps
-1. Move to Next.js + TypeScript.
-2. Add Supabase Auth and PostgreSQL with row-level security.
-3. Add verified admin-managed resource records and link health checks.
-4. Add a secure server-side AI endpoint only after selecting an AI provider and setting a budget/usage limit.
-5. Add tests, accessibility checks, privacy policy, terms and backups.
-6. Deploy the production app and configure a custom domain.
+## Database Setup & Migrations
 
-Never place private API keys in browser JavaScript.
+1. Open your Supabase project **SQL Editor**.
+2. Run [`supabase/migrations/20261227000001_student_hub_schema.sql`](./supabase/migrations/20261227000001_student_hub_schema.sql).
+   - Preserves compatibility with the starter `student_data` table.
+   - Creates normalized tables with UUID PKs, FKs, indexes, `updated_at` triggers, and strict Row Level Security policies:
+     `profiles`, `user_preferences`, `subjects`, `study_tasks`, `study_sessions`, `timetable_entries`, `saved_resources`, `bookmarks`, `learning_progress`, `quiz_questions`, `quiz_attempts`, `quiz_answers`, `community_posts`, `community_comments`, `content_reports`, `notifications`, `user_activities`, `saved_opportunities`, `resumes`.
+   - Creates the `avatars` storage bucket with per-user upload policies.
+3. Never place a `service_role` key in frontend code or `.env` variables prefixed with `VITE_`.
 
-## Deployment
-This site is deployed with GitHub Pages using the workflow at `.github/workflows/pages.yml`. Every push to `main` triggers a deployment.
+## Optional Server-Side AI Setup
 
+Deploy the included Supabase Edge Function so provider API keys stay strictly server-side:
 
-## Supabase setup (required for accounts and cloud sync)
+```bash
+supabase functions deploy ai-assistant
+supabase secrets set GEMINI_API_KEY=your_key_here   # or OPENAI_API_KEY
+```
 
-The frontend now includes email/password sign-up and login, and syncs each signed-in user's study tasks, profile, and focus-session count to Supabase. The public GitHub Pages site will not be able to authenticate until you connect your own Supabase project.
+Then set `VITE_AI_ENDPOINT` to your deployed Edge Function URL. When unconfigured, the UI honestly notifies the user and never fabricates AI responses.
 
-1. Create a free project at https://supabase.com/.
-2. In the Supabase dashboard, open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. This creates the `student_data` table and enables row-level security so each account can access only its own row.
-3. Open **Project Settings → API** (or **Data API**) and copy the Project URL and the publishable/anon key. These are public browser credentials; never use a `service_role` or secret key in this website.
-4. In `index.html`, replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY` with those two values, then commit the change to `main`.
-5. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://jaswanth2323.github.io/student-hub/` and add that same URL to the allowed redirect URLs.
-6. In **Authentication → Providers → Email**, keep email/password enabled. For a public launch, keep email confirmation enabled and configure your SMTP provider if you need reliable production email delivery. Supabase's built-in test email service is rate-limited.
+## Optional Live Market Feed
 
-### What is synced
+Set `VITE_MARKET_API_URL` to a proxy endpoint returning `{ quotes: [{ symbol, name, price, changePercent }], updatedAt }`. When unconfigured, the page links directly to official NSE, BSE, SEBI, and NISM portals without inventing prices.
 
-- Study tasks (including completion state, due date and priority)
-- Display name and student category
-- Completed focus-session count
+## Testing
 
-The Pomodoro timer's current countdown is temporary and is not synced. Resource links and quiz content are shared static content. Do not store sensitive personal information in this starter app.
+```bash
+npm run test:unit                         # Vitest unit tests
+python3 tests/e2e_verify.py               # Playwright E2E suite (43 checks)
+```
 
-### Security note
+## Deployment (Deferred Until Review Approval)
 
-The Supabase publishable/anon key is expected to be visible in frontend code. Database security comes from Supabase Auth plus the row-level security policies in `supabase/schema.sql`. Never expose a Supabase service-role/secret key in GitHub Pages or any browser code.
+Current work is kept on the `feat/student-hub-v2` branch without pushing to `main` so GitHub Pages does not deploy automatically before review. Once approved:
+1. Update `.github/workflows/pages.yml` to run `npm ci && npm run build` and upload `./dist` with repository secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. Merge `feat/student-hub-v2` into `main` to deploy to GitHub Pages — or connect the repo to Vercel / Cloudflare Pages / Netlify for instant previews.
