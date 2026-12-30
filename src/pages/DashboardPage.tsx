@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LEARNING_RESOURCES } from '../data/resources';
-import { CODING_TOPICS } from '../data/coding';
+import { ALL_LESSONS, CURRICULUM_TRACKS } from '../data/curriculum';
 import { UPSC_SYLLABUS } from '../data/upsc';
 import { formatDate, formatRelativeTime, isOverdue, isToday, localDateISO, safeUrl } from '../lib/utils';
 
@@ -50,7 +50,9 @@ export function DashboardPage() {
       ? Math.round(quizAttempts.reduce((acc, a) => acc + a.score_percent, 0) / quizAttempts.length)
       : null;
     const upscTotal = UPSC_SYLLABUS.reduce((acc, p) => acc + p.topics.length, 0);
-    const codingPct = Math.round((codingProgress.length / CODING_TOPICS.length) * 100);
+    const validLessonIds = new Set(ALL_LESSONS.map((l) => l.id));
+    const codingDoneCount = codingProgress.filter((id) => validLessonIds.has(id)).length;
+    const codingPct = ALL_LESSONS.length ? Math.round((codingDoneCount / ALL_LESSONS.length) * 100) : 0;
     const upscPct = Math.round((upscChecked.length / upscTotal) * 100);
 
     return {
@@ -61,6 +63,7 @@ export function DashboardPage() {
       todayMinutes,
       focusCount: sessions.filter((s) => s.mode === 'focus').length,
       avgQuiz,
+      codingDoneCount,
       codingPct,
       upscPct,
     };
@@ -235,7 +238,7 @@ export function DashboardPage() {
       <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
           { to: '/resources', title: 'Learning Library', desc: `${LEARNING_RESOURCES.length} portals`, icon: BookOpen },
-          { to: '/coding', title: 'Coding & DSA', desc: `${stats.codingPct}% done`, icon: Code2 },
+          { to: '/coding', title: 'Coding & Stacks', desc: `${CURRICULUM_TRACKS.length} tracks · ${stats.codingPct}%`, icon: Code2 },
           { to: '/assistant', title: 'AI Assistant', desc: 'Notes & Q&A', icon: Sparkles },
           { to: '/opportunities', title: 'Scholarships', desc: 'India schemes', icon: Award },
         ].map(({ to, title, desc, icon: Icon }) => (
@@ -363,7 +366,7 @@ export function DashboardPage() {
           <h2 className="mb-4 text-base font-semibold text-[var(--text)]">Learning Progress</h2>
           <div className="space-y-4">
             {[
-              { label: 'Coding & DSA Topics', value: stats.codingPct, meta: `${codingProgress.length}/${CODING_TOPICS.length} completed`, color: 'var(--accent)' },
+              { label: 'Coding & Tech Stacks', value: stats.codingPct, meta: `${stats.codingDoneCount}/${ALL_LESSONS.length} lessons`, color: 'var(--accent)' },
               { label: 'UPSC GS Syllabus', value: stats.upscPct, meta: `${upscChecked.length}/${UPSC_SYLLABUS.reduce((a, b) => a + b.topics.length, 0)} topics`, color: 'var(--success)' },
               { label: 'Planner Task Completion', value: stats.completionPct, meta: `${stats.completedTasks}/${stats.totalTasks} tasks`, color: '#d97706' },
             ].map((item) => (

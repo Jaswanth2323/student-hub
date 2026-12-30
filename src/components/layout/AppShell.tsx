@@ -55,7 +55,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Learn',
     items: [
       { to: '/resources', label: 'Learning Resources', icon: BookOpen },
-      { to: '/coding', label: 'Coding & DSA', icon: Code2 },
+      { to: '/coding', label: 'Coding & Tech Stacks', icon: Code2 },
       { to: '/quizzes', label: 'Quizzes', icon: ClipboardCheck },
       { to: '/assistant', label: 'AI Assistant', icon: Sparkles },
       { to: '/upsc', label: 'UPSC Preparation', icon: Landmark },

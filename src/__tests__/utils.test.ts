@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { shuffle, isToday, isOverdue, getInitials, safeUrl, localDateISO } from '../lib/utils';
 import { QUIZ_BANK, QUIZ_CATEGORIES } from '../data/quizzes';
+import { CURRICULUM_TRACKS, ALL_LESSONS } from '../data/curriculum';
 
 describe('Student Hub utilities', () => {
   it('computes initials correctly', () => {
@@ -52,6 +53,21 @@ describe('Student Hub utilities', () => {
         const count = pool.filter((q) => q.difficulty === diff).length;
         expect(count, `${cat} · ${diff} should have >= 2 questions`).toBeGreaterThanOrEqual(2);
       }
+    }
+  });
+
+  it('self-contained curriculum covers languages and IT stacks with complete lessons', () => {
+    const names = CURRICULUM_TRACKS.map((t) => t.name);
+    for (const required of ['Python', 'Java', 'C', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'DSA', 'DevOps', 'AI & GenAI', 'SAP', 'Cloud (AWS/Azure)', 'Cybersecurity']) {
+      expect(names).toContain(required);
+    }
+    const ids = new Set(ALL_LESSONS.map((l) => l.id));
+    expect(ids.size).toBe(ALL_LESSONS.length);
+    for (const lesson of ALL_LESSONS) {
+      expect(lesson.explanation.length).toBeGreaterThanOrEqual(1);
+      expect(lesson.code.trim().length).toBeGreaterThan(5);
+      expect(lesson.practicePrompt.trim().length).toBeGreaterThan(5);
+      expect(lesson.practiceSolution.trim().length).toBeGreaterThan(5);
     }
   });
 });
