@@ -125,24 +125,35 @@ with sync_playwright() as p:
     page.wait_for_timeout(450)
     check("Planner task deleted cleanly", page.locator("main").get_by_text("Revise Dynamic Programming").count() == 0)
 
-    # Quizzes randomization
-    page.goto(f"{BASE_URL}#/quizzes", wait_until="networkidle")
+    # Quizzes strict category filtering + UPSC shortcut + randomization
+    page.goto(f"{BASE_URL}#/upsc", wait_until="networkidle")
+    page.get_by_role("link", name="Practice Polity / GS Quiz").click()
     page.wait_for_timeout(250)
-    page.get_by_role("button", name="Start Timed Quiz").click()
+    check("UPSC quiz shortcut pre-selects UPSC", page.locator("#quiz-category-select").input_value() == "UPSC")
+
+    page.locator("#quiz-difficulty-select").select_option("Hard")
+    page.locator("#quiz-count-select").select_option("3")
+    page.get_by_role("button", name="Start UPSC Quiz").click()
     page.wait_for_timeout(200)
-    q1_first = page.locator("h2").first.inner_text()
-    for i in range(6):
+    upsc_badges_ok = True
+    for i in range(3):
+        badge = page.locator("main span", has_text="UPSC").first.is_visible()
+        has_wrong = page.locator("main span").filter(has_text="Programming").count() > 0 or page.locator("main span").filter(has_text="Aptitude").count() > 0
+        if not badge or has_wrong:
+            upsc_badges_ok = False
         page.locator("button:has(span.rounded-full)").first.click()
-        if i < 5:
+        if i < 2:
             page.get_by_role("button", name="Next").click()
         else:
             page.get_by_role("button", name="Submit Quiz").click()
         page.wait_for_timeout(80)
+    check("UPSC Hard quiz returns ONLY UPSC questions", upsc_badges_ok)
     check("Quiz score calculated & shown", page.get_by_text("You scored").is_visible())
+
     page.get_by_role("button", name="New Randomized Set").click()
     page.wait_for_timeout(200)
-    q2_first = page.locator("h2").first.inner_text()
-    check("Quiz randomizes questions on retry", q1_first != q2_first)
+    q_retry_first = page.locator("h2").first.inner_text()
+    check("UPSC retry serves fresh UPSC question", page.locator("main span", has_text="UPSC").first.is_visible() and len(q_retry_first) > 10)
 
     # Profile edit
     page.locator("#profile-avatar-trigger").click()

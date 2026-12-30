@@ -29,16 +29,22 @@ export function formatRelativeTime(isoString: string): string {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
 
+export function localDateISO(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export function isToday(dateStr?: string | null): boolean {
   if (!dateStr) return false;
-  const today = new Date().toISOString().slice(0, 10);
-  return dateStr.slice(0, 10) === today;
+  const parsed = dateStr.includes('T') ? localDateISO(new Date(dateStr)) : dateStr.slice(0, 10);
+  return parsed === localDateISO();
 }
 
 export function isOverdue(dateStr?: string | null, completed = false): boolean {
   if (!dateStr || completed) return false;
-  const today = new Date().toISOString().slice(0, 10);
-  return dateStr.slice(0, 10) < today;
+  return dateStr.slice(0, 10) < localDateISO();
 }
 
 export function getInitials(name: string): string {

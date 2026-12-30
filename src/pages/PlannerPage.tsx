@@ -16,7 +16,7 @@ import { useApp } from '../context/AppContext';
 import { PageHeader, EmptyState, ConfirmDialog } from '../components/ui/Common';
 import { Modal } from '../components/ui/Modal';
 import { PriorityBadge } from './DashboardPage';
-import { formatDate, isOverdue, isToday } from '../lib/utils';
+import { formatDate, isOverdue, isToday, localDateISO } from '../lib/utils';
 import type { StudyTask, TaskPriority } from '../types';
 
 export function PlannerPage() {
@@ -43,6 +43,13 @@ export function PlannerPage() {
   const [examLabel, setExamLabel] = useState(examCountdown?.label || '');
   const [examDate, setExamDate] = useState(examCountdown?.date || '');
 
+  useEffect(() => {
+    if (examCountdown) {
+      setExamLabel(examCountdown.label || '');
+      setExamDate(examCountdown.date || '');
+    }
+  }, [examCountdown?.label, examCountdown?.date]);
+
   // Pomodoro timer state
   const [focusMins, setFocusMins] = useState(workspace.preferences.pomodoro_focus_minutes || 25);
   const [breakMins, setBreakMins] = useState(workspace.preferences.pomodoro_break_minutes || 5);
@@ -53,6 +60,17 @@ export function PlannerPage() {
 
   useEffect(() => {
     if (!running) {
+      const nextFocus = workspace.preferences.pomodoro_focus_minutes || 25;
+      const nextBreak = workspace.preferences.pomodoro_break_minutes || 5;
+      setFocusMins(nextFocus);
+      setBreakMins(nextBreak);
+      setSecondsLeft((timerMode === 'focus' ? nextFocus : nextBreak) * 60);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workspace.preferences.pomodoro_focus_minutes, workspace.preferences.pomodoro_break_minutes]);
+
+  useEffect(() => {
+    if (!running) {
       if (intervalRef.current) {
         window.clearInterval(intervalRef.current);
         intervalRef.current = null;
@@ -60,21 +78,23 @@ export function PlannerPage() {
       return;
     }
     intervalRef.current = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setRunning(false);
-          void recordSession(timerMode === 'focus' ? focusMins : breakMins, timerMode);
-          const nextMode = timerMode === 'focus' ? 'break' : 'focus';
-          setTimerMode(nextMode);
-          return (nextMode === 'focus' ? focusMins : breakMins) * 60;
-        }
-        return prev - 1;
-      });
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => {
       if (intervalRef.current) window.clearInterval(intervalRef.current);
     };
-  }, [running, timerMode, focusMins, breakMins, recordSession]);
+  }, [running]);
+
+  // Handle timer completion cleanly outside state updater (prevents StrictMode double-logging)
+  useEffect(() => {
+    if (running && secondsLeft === 0) {
+      setRunning(false);
+      void recordSession(timerMode === 'focus' ? focusMins : breakMins, timerMode);
+      const nextMode = timerMode === 'focus' ? 'break' : 'focus';
+      setTimerMode(nextMode);
+      setSecondsLeft((nextMode === 'focus' ? focusMins : breakMins) * 60);
+    }
+  }, [running, secondsLeft, timerMode, focusMins, breakMins, recordSession]);
 
   const resetTimer = (mode: 'focus' | 'break' = timerMode) => {
     setRunning(false);
@@ -163,7 +183,7 @@ export function PlannerPage() {
     for (let i = 0; i < 7; i += 1) {
       const d = new Date();
       d.setDate(d.getDate() + i);
-      const iso = d.toISOString().slice(0, 10);
+      const iso = localDateISO(d);
       out.push({
         date: iso,
         label: i === 0 ? 'Today' : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' }),
@@ -198,7 +218,7 @@ export function PlannerPage() {
                 type="button"
                 onClick={() => resetTimer('focus')}
                 className="rounded-full px-3 py-1 transition"
-                style={timerMode === 'focus' ? { backgroundColor: 'var(--accent)', color: '#fff' } : { color: 'var(--text-muted)' }}
+                style={timerMode === 'focus' ? { backgroundColor: 'var(--accent)', color: 'var(--bg-elevated)' } : { color: 'var(--text-muted)' }}
               >
                 Focus
               </button>
@@ -206,7 +226,7 @@ export function PlannerPage() {
                 type="button"
                 onClick={() => resetTimer('break')}
                 className="rounded-full px-3 py-1 transition"
-                style={timerMode === 'break' ? { backgroundColor: 'var(--success)', color: '#fff' } : { color: 'var(--text-muted)' }}
+                style={timerMode === 'break' ? { backgroundColor: 'var(--success)', color: 'var(--bg-elevated)' } : { color: 'var(--text-muted)' }}
               >
                 Break
               </button>

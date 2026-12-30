@@ -34,7 +34,7 @@ export function UpscPage() {
         title="UPSC & Government Exam Prep"
         subtitle="GS Paper I–IV syllabus tracker, official current-affairs portals, mains answer-writing counter, and personal revision notes."
         actions={
-          <Link to="/quizzes" className="sh-btn-primary">
+          <Link to="/quizzes?category=UPSC" className="sh-btn-primary">
             Practice Polity / GS Quiz
           </Link>
         }

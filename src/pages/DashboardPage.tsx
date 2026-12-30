@@ -28,7 +28,7 @@ import { useApp } from '../context/AppContext';
 import { LEARNING_RESOURCES } from '../data/resources';
 import { CODING_TOPICS } from '../data/coding';
 import { UPSC_SYLLABUS } from '../data/upsc';
-import { formatDate, formatRelativeTime, isOverdue, isToday, safeUrl } from '../lib/utils';
+import { formatDate, formatRelativeTime, isOverdue, isToday, localDateISO, safeUrl } from '../lib/utils';
 
 export function DashboardPage() {
   const { workspace, updateTask, markResourceViewed } = useApp();
@@ -72,13 +72,13 @@ export function DashboardPage() {
     for (let i = 6; i >= 0; i -= 1) {
       const d = new Date();
       d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
+      const key = localDateISO(d);
       const label = d.toLocaleDateString('en-IN', { weekday: 'short' });
       const minutes = sessions
-        .filter((s) => s.mode === 'focus' && s.completed_at.slice(0, 10) === key)
+        .filter((s) => s.mode === 'focus' && localDateISO(new Date(s.completed_at)) === key)
         .reduce((acc, s) => acc + s.duration_minutes, 0);
       const done = tasks.filter(
-        (t) => t.completed && t.completed_at && t.completed_at.slice(0, 10) === key
+        (t) => t.completed && t.completed_at && localDateISO(new Date(t.completed_at)) === key
       ).length;
       days.push({ key, label, minutes, tasks: done });
     }
@@ -391,7 +391,12 @@ export function DashboardPage() {
                   {examCountdown.label}
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  {daysUntilExam >= 0 ? `${daysUntilExam} days remaining` : 'Target date passed'} ({formatDate(examCountdown.date)})
+                  {daysUntilExam === 0
+                    ? 'Today!'
+                    : daysUntilExam > 0
+                      ? `${daysUntilExam} day${daysUntilExam === 1 ? '' : 's'} remaining`
+                      : 'Target date passed'}{' '}
+                  ({formatDate(examCountdown.date)})
                 </div>
               </div>
             </div>

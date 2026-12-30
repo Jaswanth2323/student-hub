@@ -26,11 +26,14 @@ const MODES: Array<{ id: AiMode; label: string; placeholder: string }> = [
 
 // Real deterministic extractive summarizer (explicitly labeled as local text utility, NOT AI)
 function localExtractiveSummary(text: string): string[] {
-  const sentences = text
+  const cleaned = text.trim();
+  if (!cleaned) return [];
+  const sentences = cleaned
     .replace(/\n+/g, ' ')
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
     .filter((s) => s.length > 20);
+  if (sentences.length === 0) return [cleaned];
   if (sentences.length <= 3) return sentences;
 
   const stop = new Set(['the', 'is', 'at', 'which', 'on', 'and', 'a', 'an', 'of', 'to', 'in', 'for', 'with', 'as', 'by', 'that', 'this', 'are', 'be', 'from', 'it', 'or']);

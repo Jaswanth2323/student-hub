@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Trash2, Calculator, ArrowLeftRight, Calendar, Percent, GraduationCap, Clock } from 'lucide-react';
 import { PageHeader } from '../components/ui/Common';
+import { localDateISO } from '../lib/utils';
 
 type ToolTab = 'cgpa' | 'gpa' | 'attendance' | 'marks' | 'units' | 'dates' | 'scientific';
 
@@ -91,11 +92,11 @@ export function ToolsPage() {
   const [unitTo, setUnitTo] = useState('m');
 
   // Dates
-  const [startDate, setStartDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [startDate, setStartDate] = useState(() => localDateISO());
   const [endDate, setEndDate] = useState(() => {
     const d = new Date();
     d.setDate(d.getDate() + 30);
-    return d.toISOString().slice(0, 10);
+    return localDateISO(d);
   });
 
   // Scientific calculator

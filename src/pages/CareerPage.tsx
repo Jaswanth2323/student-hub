@@ -114,7 +114,7 @@ export function CareerPage() {
                   className="rounded-lg px-2.5 py-1 transition"
                   style={
                     prepTab === t.id
-                      ? { backgroundColor: 'var(--accent)', color: '#fff' }
+                      ? { backgroundColor: 'var(--accent)', color: 'var(--bg-elevated)' }
                       : { color: 'var(--text-muted)' }
                   }
                 >
